@@ -43,9 +43,8 @@ const TEST_SHOWCASE_PITS = [
   { id: 'pit_abyss', startX: 351.8, endX: 360.8, floorH: -8.5, wallWidth: 0.45, triggerDropM: 1.8, label: 'دره نهایی' }
 ];
 
-// JSON Level Definitions (Standard Stages + Story / Friday Chapters)
-export const LEVELS = [
-  {
+// Bonus Playground Stage (accessible from Debug panel for free obstacle/gear testing)
+export const BONUS_SHOWCASE_LEVEL = {
     id: 'test_showcase',
     mode: 'standard',
     isShowcase: true,
@@ -224,42 +223,52 @@ export const LEVELS = [
       }
       return applyPitsToHeight(baseH, x, TEST_SHOWCASE_PITS);
     }
-  },
+};
+
+// JSON Level Definitions — 5 Core Balanced Phase-2 Stages (3 Standard + 2 Story/Friday)
+export const LEVELS = [
   {
     id: 'stage_1',
     mode: 'standard',
-    dayLabel: 'مرحله ۱ · محله نعمت‌آباد',
-    title: 'گرم کردن با سی‌جی',
-    desc: 'مسیر تمرینی با تپه‌های نرم و اولین رمپ پرش. سکه‌ها رو جمع کن و تعادلت رو امتحان کن.',
+    nextUnlockId: 'stage_2',
+    dayLabel: 'مراحلی ۱ · آسفالت محله',
+    title: 'کوچه‌پس‌کوچه‌های محل',
+    desc: 'مسیر آسفالت با سرعت‌گیرها و رمپ‌های ملایم؛ ایده‌آل برای شروع با سی‌جی فابریک و پژمان تپل!',
     surface: 'asphalt',
     spawnX: 10,
-    finishX: 168,
-    starTimes: [17, 23, 32],
+    finishX: 165,
+    starTimes: [16, 22, 30],
     rewardCoins: 110,
-    objective: { type: 'finish', target: 1, label: 'رسیدن به خط پایان' },
-    checkpoints: [68, 122],
+    objective: { type: 'finish', target: 1, label: 'رسیدن به خط پایان محله' },
+    checkpoints: [66, 118],
     coinRows: [
-      { startX: 28, count: 5, stepX: 3.5, height: 1.1 },
-      { startX: 74, count: 4, stepX: 4.0, height: 1.6 },
-      { startX: 132, count: 4, stepX: 2.5, height: 2.8 }
+      { startX: 26, count: 4, stepX: 3.2, height: 1.05 },
+      { startX: 72, count: 4, stepX: 4.0, height: 1.45 },
+      { startX: 126, count: 4, stepX: 2.5, height: 2.7 }
     ],
     heightFn: (x) => {
       if (x < 0) return 0.05 * x * x;
-      if (x <= 48) return 0;
-      if (x <= 92) {
-        const w = smoothstep(48, 56, x) * (1 - smoothstep(84, 92, x));
-        return w * 1.15 * (1 - Math.cos((2 * Math.PI * (x - 48)) / 22));
+      if (x <= 32) return 0;
+      if (x <= 56) {
+        // Gentle neighborhood speed bumps
+        const env = smoothstep(32, 35, x) * (1 - smoothstep(53, 56, x));
+        return env * 0.16 * (1 - Math.cos((2 * Math.PI * (x - 32)) / 8.0));
       }
-      if (x <= 116) return 0;
-      if (x <= 146) {
+      if (x <= 64) return 0;
+      if (x <= 104) {
+        const w = smoothstep(64, 71, x) * (1 - smoothstep(97, 104, x));
+        return w * 1.05 * (1 - Math.cos((2 * Math.PI * (x - 64)) / 20));
+      }
+      if (x <= 114) return 0;
+      if (x <= 145) {
         return evalKnotSpline([
-          { x: 116, h: 0, m: 0 },
-          { x: 126, h: 1.9, m: 0.55 },
-          { x: 130, h: 1.9, m: -0.45 },
-          { x: 146, h: 0, m: 0 }
+          { x: 114, h: 0, m: 0 },
+          { x: 124, h: 1.80, m: 0.50 },
+          { x: 129, h: 1.80, m: -0.42 },
+          { x: 145, h: 0, m: 0 }
         ], x);
       }
-      if (x > 176) return 0.08 * (x - 176) * (x - 176);
+      if (x > 175) return 0.08 * (x - 175) * (x - 175);
       return 0;
     }
   },
@@ -267,32 +276,84 @@ export const LEVELS = [
   {
     id: 'stage_2',
     mode: 'standard',
-    dayLabel: 'مرحله ۲ · پیست خاکی',
-    title: 'دست‌انداز و شیب ۳۵ درجه',
-    desc: 'چالش واقعی کمک‌فنر و قدرت انجین! از دست‌اندازها رد شو و سربالایی تند آخر مسیر رو فتح کن.',
+    nextUnlockId: 'stage_3',
+    dayLabel: 'مراحلی ۲ · پیست خاکی حاشیه',
+    title: 'تپه‌های حاشیه شهر',
+    desc: 'تپه‌های پیوسته، رمپ پرش استاندارد برای پشتک زدن و سربالایی متوسط (انجین و لاستیک رو آپگرید کن!).',
     surface: 'dirt',
     spawnX: 10,
-    finishX: 245,
-    starTimes: [24, 32, 44],
-    rewardCoins: 180,
-    objective: { type: 'finish', target: 1, label: 'فتح قله ۳۵ درجه' },
-    checkpoints: [95, 175],
+    finishX: 215,
+    starTimes: [21, 28, 39],
+    rewardCoins: 175,
+    objective: { type: 'finish', target: 1, label: 'پشتک روی رمپ میانی و فتح تپه خاکی' },
+    checkpoints: [84, 148],
     coinRows: [
-      { startX: 36, count: 5, stepX: 4.2, height: 1.2 },
-      { startX: 115, count: 5, stepX: 4.0, height: 1.5 },
-      { startX: 196, count: 5, stepX: 3.5, height: 1.3 }
+      { startX: 34, count: 4, stepX: 3.8, height: 1.2 },
+      { startX: 104, count: 5, stepX: 2.5, height: 3.3 },
+      { startX: 162, count: 5, stepX: 3.6, height: 1.3 }
     ],
     heightFn: (x) => {
       if (x < 0) return 0.05 * x * x;
-      if (x <= 45) return 0;
-      if (x <= 88) {
-        const w = smoothstep(45, 52, x) * (1 - smoothstep(81, 88, x));
-        return w * 2.1 * (1 - Math.cos((2 * Math.PI * (x - 45)) / 21.5));
+      if (x <= 34) return 0;
+      if (x <= 80) {
+        const w = smoothstep(34, 42, x) * (1 - smoothstep(72, 80, x));
+        return w * 1.55 * (1 - Math.cos((2 * Math.PI * (x - 34)) / 23));
       }
-      if (x <= 105) return 0;
-      if (x <= 155) {
-        const env = smoothstep(105, 110, x) * (1 - smoothstep(150, 155, x));
-        return env * 0.18 * (1 - Math.cos((2 * Math.PI * (x - 105)) / 4.2));
+      if (x <= 92) return 0;
+      if (x <= 136) {
+        // Big clean kicker ramp for backflips!
+        return evalKnotSpline([
+          { x: 92.0, h: 0.00, m: 0.00 },
+          { x: 101.0, h: 1.15, m: 0.42 },
+          { x: 105.0, h: 2.75, m: 0.65 },
+          { x: 112.0, h: 1.85, m: -0.30 },
+          { x: 122.0, h: 0.55, m: -0.18 },
+          { x: 136.0, h: 0.00, m: 0.00 }
+        ], x);
+      }
+      if (x <= 152) return 0;
+      return evalKnotSpline([
+        { x: 152.0, h: 0.00, m: 0.00 },
+        { x: 160.0, h: 1.35, m: 0.36 },
+        { x: 184.0, h: 10.20, m: 0.40 },
+        { x: 194.0, h: 11.80, m: 0.00 },
+        { x: 226.0, h: 11.80, m: 0.00 },
+        { x: 240.0, h: 16.50, m: 0.65 }
+      ], x);
+    }
+  },
+
+  {
+    id: 'stage_3',
+    mode: 'standard',
+    nextUnlockId: null,
+    dayLabel: 'مراحلی ۳ · پیست فنی و گردنه',
+    title: 'پیست دست‌انداز و گردنه',
+    desc: 'بخش فنی Whoops، پرش‌های ترکیبی و شیب تند ۳۵ درجه! نیازمند آپگرید جدی موتور یا باشگاه پژمان.',
+    surface: 'dirt',
+    spawnX: 10,
+    finishX: 255,
+    starTimes: [25, 34, 46],
+    rewardCoins: 260,
+    objective: { type: 'finish', target: 1, label: 'عبور از Whoops و صعود گردنه ۳۵ درجه' },
+    checkpoints: [95, 174],
+    coinRows: [
+      { startX: 38, count: 5, stepX: 4.0, height: 1.25 },
+      { startX: 114, count: 5, stepX: 4.2, height: 1.5 },
+      { startX: 196, count: 5, stepX: 3.5, height: 1.35 }
+    ],
+    heightFn: (x) => {
+      if (x < 0) return 0.05 * x * x;
+      if (x <= 42) return 0;
+      if (x <= 90) {
+        const w = smoothstep(42, 49, x) * (1 - smoothstep(83, 90, x));
+        return w * 2.1 * (1 - Math.cos((2 * Math.PI * (x - 42)) / 24));
+      }
+      if (x <= 104) return 0;
+      if (x <= 156) {
+        // Technical MX Whoops
+        const env = smoothstep(104, 109, x) * (1 - smoothstep(151, 156, x));
+        return env * 0.21 * (1 - Math.cos((2 * Math.PI * (x - 104)) / 4.2));
       }
       if (x <= 178) return 0;
       return evalKnotSpline([
@@ -300,8 +361,8 @@ export const LEVELS = [
         { x: 184.0, h: 2.10,  m: 0.700 },
         { x: 208.0, h: 18.90, m: 0.700 },
         { x: 216.0, h: 21.70, m: 0.000 },
-        { x: 252.0, h: 21.70, m: 0.000 },
-        { x: 264.0, h: 27.50, m: 0.800 }
+        { x: 262.0, h: 21.70, m: 0.000 },
+        { x: 274.0, h: 27.50, m: 0.800 }
       ], x);
     }
   },
@@ -309,35 +370,43 @@ export const LEVELS = [
   {
     id: 'story_1',
     mode: 'story',
-    dayLabel: 'بخش داستانی · کل‌کل سر کوچه',
-    title: 'شرط‌بندی با ممد ویگو',
-    desc: 'ممد میگه با این شکم و سی‌جی فابریک نمی‌تونی ۴ ثانیه تک‌چرخ بزنی! حالش رو جا بیار.',
+    nextUnlockId: 'story_friday_1',
+    dayLabel: 'داستانی ۱ (پنج‌شنبه) · کل‌کل سر کوچه',
+    title: 'کل‌کل سر کوچه با ممد ویگو',
+    desc: 'پنج‌شنبه شده و ممد ویگو سر کوچه رجز می‌خونه! توی کورس خیابانی ازش جلو بزن و اول به خط پایان برس.',
     surface: 'asphalt',
     spawnX: 10,
-    finishX: 195,
-    starTimes: [20, 28, 38],
-    rewardCoins: 240,
-    objective: { type: 'wheelieTime', target: 4.0, label: 'ثبت ۴ ثانیه تک‌چرخ تا خط پایان' },
-    checkpoints: [95],
+    finishX: 205,
+    starTimes: [19, 25, 34],
+    rewardCoins: 290,
+    objective: { type: 'race', target: 1, label: 'اول شدن در کورس مقابل ممد ویگو' },
+    ghostRacer: {
+      name: 'ممد ویگو',
+      skin: 'wego',
+      color: '#0ea5e9',
+      baseSpeedMs: 10.4,
+      finishX: 205
+    },
+    checkpoints: [100],
     coinRows: [
-      { startX: 40, count: 6, stepX: 4.5, height: 1.4 },
-      { startX: 115, count: 6, stepX: 4.5, height: 1.4 }
+      { startX: 40, count: 5, stepX: 4.5, height: 1.3 },
+      { startX: 120, count: 5, stepX: 4.5, height: 1.4 }
     ],
     introDialog: [
-      { speaker: 'ممد ویگو', text: 'پژمان! با این کلاه باباکرمی و وزن سنگینت، چرخ جلو سی‌جی اصلاً از زمین کنده نمیشه!' },
-      { speaker: 'پژمان تک‌چرخ', text: 'بشین تماشا کن ممد! الان ۴ ثانیه رو یک چرخ برات رژه میرم!' }
+      { speaker: 'ممد ویگو', text: 'پژمان! با این وزن و کلاه باباکرمی و سی‌جی فابریک که به گرد اسکوتر ویگوی منم نمی‌رسی!' },
+      { speaker: 'پژمان تک‌چرخ', text: 'حرف نزن ممد، گاز بده! تا انتهای خیابون معلوم میشه کی جلوتره!' }
     ],
     outroDialog: [
-      { speaker: 'ممد ویگو', text: 'دمت گرم بابا! عجب تعادلی داری، ولی جمعه تو پیست اکبر آپاچی منتظرته!' }
+      { speaker: 'ممد ویگو', text: 'ایول عجب شتابی گرفت سی‌جی! ولی فردا جمعه تو پیست خاکی اکبر آپاچی منتظرته!' }
     ],
     heightFn: (x) => {
       if (x < 0) return 0.05 * x * x;
-      if (x <= 75) return 0;
-      if (x <= 112) {
-        const w = smoothstep(75, 82, x) * (1 - smoothstep(105, 112, x));
-        return w * 0.95 * (1 - Math.cos((2 * Math.PI * (x - 75)) / 18.5));
+      if (x <= 68) return 0;
+      if (x <= 116) {
+        const w = smoothstep(68, 76, x) * (1 - smoothstep(108, 116, x));
+        return w * 1.15 * (1 - Math.cos((2 * Math.PI * (x - 68)) / 24));
       }
-      if (x > 205) return 0.08 * (x - 205) * (x - 205);
+      if (x > 216) return 0.08 * (x - 216) * (x - 216);
       return 0;
     }
   },
@@ -345,33 +414,41 @@ export const LEVELS = [
   {
     id: 'story_friday_1',
     mode: 'story',
-    dayLabel: 'جمعه · دورهمی و کورس در پیست',
-    title: 'مسابقه جمعه با اکبر آپاچی',
-    desc: 'جمعه شده و بچه‌ها جمع شدن تو پیست! از روی رمپ بپر، پشتک بزن و زودتر از اکبر به خط پایان برس.',
+    nextUnlockId: null,
+    dayLabel: 'داستانی ۲ (رویداد جمعه!) · دورهمی پیست خاکی',
+    title: 'دورهمی جمعه در پیست خاکی',
+    desc: 'جمعه رفقا جمعن! در حضور اکبر آپاچی زیر ۲۸ ثانیه تمام کن و حداقل ۳ ثانیه تک‌چرخ یا ۱ پشتک سالم بزن!',
     surface: 'dirt',
     spawnX: 10,
-    finishX: 230,
+    finishX: 235,
     starTimes: [21, 27, 36],
-    rewardCoins: 350,
-    objective: { type: 'race', target: 1, label: 'بردن کورس مقابل اکبر آپاچی' },
+    rewardCoins: 380,
+    objective: {
+      type: 'friday_combo',
+      maxTimeSec: 28.0,
+      minWheelieSec: 3.0,
+      minFlips: 1,
+      label: 'زیر ۲۸ ثانیه + ۳ ثانیه تک‌چرخ یا ۱ پشتک سالم'
+    },
     ghostRacer: {
       name: 'اکبر آپاچی',
+      skin: 'apache',
       color: '#ef4444',
       baseSpeedMs: 11.4,
-      finishX: 230
+      finishX: 235
     },
-    checkpoints: [110, 170],
+    checkpoints: [110, 172],
     coinRows: [
       { startX: 45, count: 4, stepX: 4.0, height: 1.3 },
       { startX: 128, count: 5, stepX: 2.6, height: 3.4 },
       { startX: 185, count: 4, stepX: 4.0, height: 1.3 }
     ],
     introDialog: [
-      { speaker: 'اکبر آپاچی (جمعه در پیست)', text: 'جمعه بخیر پژمان! ببینم امروز حریف آپاچی میشی یا باز جا می‌مونی؟' },
-      { speaker: 'پژمان تک‌چرخ', text: 'پرچم بالاست اکبر! از رمپ وسط پیست یه پشتک هم برات می‌زنم!' }
+      { speaker: 'اکبر آپاچی (جمعه در پیست)', text: 'جمعه بخیر پژمان! شرط امروز هم سرعته هم نمایش؛ زیر ۲۸ ثانیه برس و یا ۳ ثانیه تک‌چرخ بزن یا یه پشتک!' },
+      { speaker: 'پژمان تک‌چرخ', text: 'پرچم بالاست اکبر! بچرخ تا بچرخیم!' }
     ],
     outroDialog: [
-      { speaker: 'اکبر آپاچی', text: 'عجب مسابقه‌ای بود! سکه هات رو ببر گاراژ و باشگاه که هفته بعد پیست سخت‌تره!' }
+      { speaker: 'اکبر آپاچی', text: 'دمت گرم سلطان! سکه‌هات رو ببر گاراژ و باشگاه پژمان که دیگه کسی جلودارت نیست!' }
     ],
     heightFn: (x) => {
       if (x < 0) return 0.05 * x * x;
@@ -398,7 +475,7 @@ export const LEVELS = [
         const env = smoothstep(170, 175, x) * (1 - smoothstep(207, 212, x));
         return env * 0.16 * (1 - Math.cos((2 * Math.PI * (x - 170)) / 4.2));
       }
-      if (x > 242) return 0.08 * (x - 242) * (x - 242);
+      if (x > 246) return 0.08 * (x - 246) * (x - 246);
       return 0;
     }
   }

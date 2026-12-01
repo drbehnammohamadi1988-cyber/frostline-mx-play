@@ -1,20 +1,35 @@
-const STORAGE_KEY = 'pejman_tak_charkh_save_v1';
+import { BIKE_ORDER } from './bikes.js';
 
-export const UPGRADE_COSTS = [120, 240, 420, 680, 1000];
-export const PEJMAN_PHASE_COSTS = { 2: 350, 3: 750, 4: 1400 };
+const STORAGE_KEY = 'pejman_tak_charkh_save_v2';
+const LEGACY_KEY = 'pejman_tak_charkh_save_v1';
+
+export const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه!'];
+export const UPGRADE_COSTS = [90, 180, 320, 520, 800];
+export const PEJMAN_PHASE_COSTS = { 2: 320, 3: 680, 4: 1250 };
+
+function ensureUpgradeMap(existing = {}) {
+  const out = {};
+  for (const bId of BIKE_ORDER) {
+    const cur = existing[bId] || {};
+    out[bId] = {
+      engine: cur.engine || 0,
+      suspension: cur.suspension || 0,
+      tires: cur.tires || 0,
+      chassis: cur.chassis || 0
+    };
+  }
+  return out;
+}
 
 function createDefaultSave() {
   return {
-    coins: 250,
+    coins: 80,
     selectedBike: 'cg125',
     unlockedBikes: ['cg125'],
-    upgrades: {
-      cg125:  { engine: 0, suspension: 0, tires: 0, chassis: 0 },
-      wego:   { engine: 0, suspension: 0, tires: 0, chassis: 0 },
-      apache: { engine: 0, suspension: 0, tires: 0, chassis: 0 },
-      mx450:  { engine: 0, suspension: 0, tires: 0, chassis: 0 }
-    },
+    upgrades: ensureUpgradeMap(),
     pejmanPhase: 1,
+    weekdayIndex: 0,
+    unlockedLevels: ['stage_1', 'story_1'],
     levelProgress: {}
   };
 }
@@ -23,14 +38,23 @@ let state = loadFromDisk();
 
 function loadFromDisk() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
     if (!raw) return createDefaultSave();
     const parsed = JSON.parse(raw);
     const def = createDefaultSave();
+    const unlockedSet = new Set(Array.isArray(parsed.unlockedLevels) ? parsed.unlockedLevels : def.unlockedLevels);
+    unlockedSet.add('stage_1');
+    unlockedSet.add('story_1');
     return {
       ...def,
       ...parsed,
-      upgrades: { ...def.upgrades, ...(parsed.upgrades || {}) },
+      unlockedBikes: Array.isArray(parsed.unlockedBikes) && parsed.unlockedBikes.length > 0
+        ? Array.from(new Set(['cg125', ...parsed.unlockedBikes]))
+        : def.unlockedBikes,
+      upgrades: ensureUpgradeMap(parsed.upgrades),
+      pejmanPhase: Math.min(4, Math.max(1, Number(parsed.pejmanPhase) || 1)),
+      weekdayIndex: ((Number(parsed.weekdayIndex) || 0) % WEEKDAYS.length + WEEKDAYS.length) % WEEKDAYS.length,
+      unlockedLevels: Array.from(unlockedSet),
       levelProgress: { ...(parsed.levelProgress || {}) }
     };
   } catch {
@@ -47,7 +71,18 @@ export function saveState() {
 }
 
 export function getSave() {
+  state.upgrades = ensureUpgradeMap(state.upgrades);
   return state;
+}
+
+export function getWeekdayLabel() {
+  return WEEKDAYS[state.weekdayIndex % WEEKDAYS.length];
+}
+
+export function advanceWeekday(steps = 1) {
+  state.weekdayIndex = (state.weekdayIndex + steps) % WEEKDAYS.length;
+  saveState();
+  return getWeekdayLabel();
 }
 
 export function addCoins(amount) {
@@ -74,9 +109,7 @@ export function buyBike(bikeId, price) {
 
 export function upgradeBikePart(bikeId, partKey) {
   if (!state.unlockedBikes.includes(bikeId)) return false;
-  if (!state.upgrades[bikeId]) {
-    state.upgrades[bikeId] = { engine: 0, suspension: 0, tires: 0, chassis: 0 };
-  }
+  state.upgrades = ensureUpgradeMap(state.upgrades);
   const curLvl = state.upgrades[bikeId][partKey] || 0;
   if (curLvl >= 5) return false;
   const cost = UPGRADE_COSTS[curLvl];
@@ -98,12 +131,41 @@ export function upgradePejmanFitness() {
   return true;
 }
 
-export function recordLevelCompletion(levelId, stars, timeSec) {
+export function isLevelUnlocked(levelId) {
+  return state.unlockedLevels.includes(levelId);
+}
+
+export function unlockLevel(levelId) {
+  if (levelId && !state.unlockedLevels.includes(levelId)) {
+    state.unlockedLevels.push(levelId);
+    saveState();
+  }
+}
+
+export function unlockAllLevels(allIds) {
+  state.unlockedLevels = Array.from(new Set([...state.unlockedLevels, ...allIds]));
+  saveState();
+}
+
+export function recordLevelCompletion(levelId, stars, timeSec, earnedCoins = 0, nextUnlockId = null) {
   const prev = state.levelProgress[levelId];
   state.levelProgress[levelId] = {
     completed: true,
     stars: prev ? Math.max(prev.stars, stars) : stars,
     bestTime: prev ? Math.min(prev.bestTime, timeSec) : timeSec
   };
+  if (earnedCoins > 0) {
+    state.coins = Math.max(0, Math.round(state.coins + earnedCoins));
+  }
+  if (nextUnlockId && !state.unlockedLevels.includes(nextUnlockId)) {
+    state.unlockedLevels.push(nextUnlockId);
+  }
+  state.weekdayIndex = (state.weekdayIndex + 1) % WEEKDAYS.length;
   saveState();
+}
+
+export function resetSaveForNewPlayer() {
+  state = createDefaultSave();
+  saveState();
+  return state;
 }

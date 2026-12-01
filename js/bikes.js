@@ -2,6 +2,17 @@ const DEG2RAD = Math.PI / 180;
 
 export const BIKE_ORDER = ['cg125', 'wego', 'apache', 'mx450'];
 
+// Future motorcycles (XL 125, Pulsar NS, Trial, Benelli, etc.) can register directly via registerBikePreset()
+export function getBikePreset(bikeId) {
+  return BIKE_PRESETS[bikeId] || BIKE_PRESETS.cg125;
+}
+
+export function registerBikePreset(preset) {
+  if (!preset || !preset.id) return;
+  BIKE_PRESETS[preset.id] = preset;
+  if (!BIKE_ORDER.includes(preset.id)) BIKE_ORDER.push(preset.id);
+}
+
 export const UPGRADE_META = [
   { key: 'engine',     label: 'انجین (شتاب و سرعت)',     desc: 'افزایش گشتاور سربالایی و سقف سرعت' },
   { key: 'suspension', label: 'کمک‌فنر (نرمی و بازیابی)', desc: 'کورس کمک بیشتر و ریکاوری سریع‌تر پرش' },

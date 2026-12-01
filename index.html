@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>پژمان تک‌چرخ — Pejman Wheelie</title>
+  <title>پژمان تک‌چرخ — Pejman Tak-Charkh</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30'%3E🏍️%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -13,43 +13,43 @@
   <!-- In-Game Telemetry & Objective HUD -->
   <div id="hud">
     <div class="pill"><span id="speedVal">0</span><span class="unit">KM/H</span></div>
-    <div class="pill coin-pill">🪙 <span id="hudCoins">0</span></div>
+    <div class="pill coin-pill">🪙 <span id="hudCoins">80</span></div>
     <div class="pill time-pill">⏱ <span id="hudTimer">0.0s</span></div>
     <div class="pill" id="objBadge">هدف: خط پایان</div>
   </div>
+  <div class="pill" id="pendingBadge"></div>
   <div class="pill" id="statusBadge"></div>
 
   <!-- Top-Right Quick Actions -->
   <div id="topRight">
-    <button class="top-btn" id="btnToggleTestBar" type="button" dir="rtl">تست سریع ▾</button>
-    <button class="top-btn" id="btnMenu" type="button" dir="rtl">مراحل</button>
+    <button class="top-btn" id="btnHome" type="button" dir="rtl">منو</button>
     <button class="top-btn" id="btnGarage" type="button" dir="rtl">گاراژ</button>
     <button class="top-btn" id="btnCheckpoint" type="button" title="بازگشت به چک‌پوینت">CP</button>
     <button class="top-btn" id="btnRestart" type="button" title="شروع مجدد (R)">↻</button>
-    <button class="top-btn" id="btnDebug" type="button" title="نمایش اسکلت و مفاصل (B)">Debug</button>
+    <button class="top-btn" id="btnDebugToggle" type="button" title="پنل Debug و Tune">Debug ▾</button>
   </div>
 
-  <!-- 1-Click Live Bike / Pejman Phase / Section Test Switcher Bar -->
-  <div id="quickTestBar" dir="rtl">
-    <div class="qt-row">
-      <div class="qt-group" id="qtBikes">
-        <span class="qt-label">موتور:</span>
-        <button class="qt-btn active" type="button" data-bike="cg125">CG 125</button>
-        <button class="qt-btn" type="button" data-bike="wego">ویگو</button>
-        <button class="qt-btn" type="button" data-bike="apache">آپاچی</button>
-        <button class="qt-btn" type="button" data-bike="mx450">کراس ۴۵۰</button>
-      </div>
-      <div class="qt-sep"></div>
-      <div class="qt-group" id="qtPhases">
-        <span class="qt-label">پژمان:</span>
-        <button class="qt-btn active" type="button" data-phase="1">فاز ۱ (تپل)</button>
-        <button class="qt-btn" type="button" data-phase="2">فاز ۲ (باشگاه)</button>
-        <button class="qt-btn" type="button" data-phase="3">فاز ۳ (روی فرم)</button>
-        <button class="qt-btn" type="button" data-phase="4">فاز ۴ (سلطان)</button>
-      </div>
+  <!-- Collapsible Debug & Physics Tune Drawer -->
+  <div id="debugPanel" dir="rtl">
+    <div class="dbg-head">
+      <strong>ابزار تست و پایش فیزیک</strong>
+      <button id="btnDebugClose" class="dbg-x" type="button">✕</button>
     </div>
-    <div class="qt-row qt-zone-wrap">
-      <div class="qt-group" id="qtZones"></div>
+    <div class="dbg-actions">
+      <button class="dbg-btn" id="btnToggleSkeleton" type="button">نمایش اسکلت و مفاصل (B)</button>
+      <button class="dbg-btn gold" id="btnAddTestCoins" type="button">+۵۰۰۰ سکه تست 🪙</button>
+      <button class="dbg-btn" id="btnUnlockAllStages" type="button">باز کردن همه مراحل</button>
+      <button class="dbg-btn accent" id="btnLaunchSandbox" type="button">پیست آزمایشی موانع و چرخ‌دنده</button>
+    </div>
+    <div class="dbg-tune">
+      <div class="tune-row"><span>گرانش (<b id="tvGravity">14.4</b>)</span><input id="slGravity" type="range" min="9" max="20" step="0.2" value="14.4" /></div>
+      <div class="tune-row"><span>سقف سرعت (<b id="tvSpeed">45</b>)</span><input id="slSpeed" type="range" min="30" max="80" step="1" value="45" /></div>
+      <div class="tune-row"><span>فرکانس کمک (<b id="tvSusp">3.1</b>)</span><input id="slSusp" type="range" min="1.6" max="4.6" step="0.05" value="3.05" /></div>
+      <div class="tune-row"><span>قدرت پرش (<b id="tvHop">3.4</b>)</span><input id="slHop" type="range" min="2.0" max="6.5" step="0.1" value="3.35" /></div>
+      <div class="dbg-foot">
+        <button class="dbg-btn small" id="btnResetTune" type="button">ریست Tune</button>
+        <button class="dbg-btn small danger" id="btnResetSave" type="button">شروع بازیکن جدید</button>
+      </div>
     </div>
   </div>
 
@@ -84,10 +84,52 @@
   <div id="crashBanner" class="overlay-center">
     <div class="crash-card" dir="rtl">
       <h3 id="crashReasonTitle">آخ! کله پژمان خورد زمین!</h3>
-      <p>از آخرین چک‌پوینت ادامه میدی یا از اول مرحله؟</p>
+      <p id="crashBurnText">از آخرین چک‌پوینت ادامه میدی یا از اول مرحله؟</p>
       <div class="btn-row">
         <button id="btnCrashCp" class="primary-btn" type="button">ادامه از چک‌پوینت</button>
         <button id="btnCrashRestart" class="secondary-btn" type="button">شروع مجدد (R)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MENU OVERLAY (Live Pejman & Bike Showcase visible on the Left!) -->
+  <div id="mainMenuModal" class="main-menu-backdrop open" dir="rtl">
+    <div class="main-menu-card">
+      <div class="mm-brand">
+        <span class="mm-badge" id="mmWeekdayBadge">📅 امروز: شنبه</span>
+        <h1>پژمان تک‌چرخ 🏍️</h1>
+        <p class="mm-sub" id="mmLoadoutLine">هوندا CG 125 · فاز ۱: پژمان فابریک (تپل)</p>
+      </div>
+
+      <div class="mm-stats-bar">
+        <span class="mm-stat coin">🪙 <b id="mmCoinsVal">80</b> سکه</span>
+        <span class="mm-stat star" id="mmStarsVal">⭐ 0 / 15 ستاره</span>
+      </div>
+
+      <div class="mm-actions">
+        <button id="btnMainStandard" class="mm-btn primary" type="button">
+          <span class="mm-btn-ico">🏁</span>
+          <span class="mm-btn-txt">
+            <strong>بخش مراحلی</strong>
+            <small>رکوردزنی، تک‌چرخ، پشتک و گرفتن ۳ ستاره</small>
+          </span>
+        </button>
+
+        <button id="btnMainStory" class="mm-btn story" type="button">
+          <span class="mm-btn-ico">📖</span>
+          <span class="mm-btn-txt">
+            <strong>بخش داستانی و جمعه‌ها</strong>
+            <small id="mmStorySub">پنج‌شنبه کل‌کل با ممد ← جمعه دورهمی پیست!</small>
+          </span>
+        </button>
+
+        <button id="btnMainGarage" class="mm-btn garage" type="button">
+          <span class="mm-btn-ico">🔧</span>
+          <span class="mm-btn-txt">
+            <strong>گاراژ و باشگاه پژمان</strong>
+            <small>خرید موتور، ۴ آپگرید فنی و ۴ فاز لاغری پژمان</small>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -97,11 +139,12 @@
     <div class="modal-box wide">
       <div class="modal-header">
         <div>
-          <h2>پژمان تک‌چرخ 🏍️</h2>
-          <span class="sub-info" id="menuWalletInfo">موجودی: 0 سکه | فاز پژمان: ۱</span>
+          <h2 id="stageSelectTitle">انتخاب مرحله</h2>
+          <span class="sub-info" id="menuWalletInfo">موجودی: 80 سکه</span>
         </div>
         <div class="modal-header-actions">
-          <button id="btnOpenGarageFromMenu" class="accent-btn" type="button">گاراژ و باشگاه پژمان</button>
+          <button id="btnOpenGarageFromMenu" class="accent-btn" type="button">گاراژ و باشگاه</button>
+          <button id="btnBackHomeFromStages" class="secondary-btn" type="button">منوی اصلی</button>
           <button id="btnCloseMenu" class="close-btn" type="button">✕</button>
         </div>
       </div>
@@ -121,33 +164,32 @@
       <div class="modal-header">
         <div>
           <h2>گاراژ و باشگاه پژمان</h2>
-          <span class="sub-info" id="garageWalletInfo">موجودی: 0 سکه</span>
+          <span class="sub-info" id="garageWalletInfo">موجودی: 80 سکه</span>
         </div>
         <div class="modal-header-actions">
-          <button id="btnBackToStages" class="secondary-btn" type="button">انتخاب مرحله</button>
-          <button id="btnCloseGarage" class="close-btn" type="button">ادامه بازی ◀</button>
+          <button id="btnBackToStages" class="secondary-btn" type="button">مراحل</button>
+          <button id="btnGarageHome" class="secondary-btn" type="button">منوی اصلی</button>
+          <button id="btnCloseGarage" class="close-btn" type="button">ادامه سواری ◀</button>
         </div>
       </div>
 
       <div class="garage-layout">
-        <!-- Left/Top: Bike Selector & 4 Upgrades -->
         <div class="garage-section">
-          <div class="section-title">۱. انتخاب و تیونینگ موتور</div>
+          <div class="section-title">۱. گاراژ موتورها (۴ بخش آپگرید ۵-سطحی)</div>
           <div id="garageBikeTabs" class="bike-selector"></div>
           <div id="garageBikeAction" class="bike-buy-bar"></div>
           <div id="upgradeList" class="upgrade-list"></div>
         </div>
 
-        <!-- Right/Bottom: Pejman 4 Fitness Phases -->
         <div class="garage-section pejman-club">
-          <div class="section-title">۲. باشگاه پژمان (کاهش وزن و افزایش تعادل)</div>
+          <div class="section-title">۲. باشگاه پژمان (تحول بدنی ۴ فازی + کمیک)</div>
           <div id="pejmanClubCard" class="club-card"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Micro-Comic & Story Dialog Modal -->
+  <!-- 3-Frame Illustrated Micro-Comic & Story Dialog Modal -->
   <div id="comicModal" class="modal-backdrop" dir="rtl">
     <div class="modal-box comic-box">
       <div class="modal-header">
@@ -168,15 +210,16 @@
       <div id="resStars" class="stars-row">⭐⭐⭐</div>
       <div id="resBreakdown" class="res-stats"></div>
       <div class="btn-row">
-        <button id="btnResNext" class="primary-btn" type="button">مرحله بعدی</button>
-        <button id="btnResGarage" class="accent-btn" type="button">گاراژ و باشگاه</button>
+        <button id="btnResNext" class="primary-btn" type="button">مرحله بعد</button>
         <button id="btnResReplay" class="secondary-btn" type="button">تکرار</button>
+        <button id="btnResGarage" class="accent-btn" type="button">گاراژ و باشگاه</button>
+        <button id="btnResHome" class="secondary-btn" type="button">منوی اصلی</button>
       </div>
     </div>
   </div>
 
   <div id="keyHint">
-    D/→ Gas · A/← Brake/Stoppie · W/↑ Back · S/↓ Fwd · Space Hop · R Restart · B Debug
+    D/→ Gas · A/← Brake/Stoppie · W/↑ Back · S/↓ Fwd · Space Hop · R Restart · B Skeleton
   </div>
 
   <script type="module" src="./js/main.js"></script>

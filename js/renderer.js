@@ -3,6 +3,7 @@ import {
   bike, frontWheel, rearWheel, suspState, riderState, gameplay,
   RIDER_BY_ID, RIDER_JOINTS, riderLocalToWorld, solveRearGeometry
 } from './physics.js';
+import { stuntState } from './stunts.js';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -19,8 +20,13 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 let canvas = null, ctx = null, levelRuntime = null;
 let vw = 0, vh = 0, dpr = 1;
+let menuPreviewMode = false;
 
 export const cam = { x: 10, y: -0.5, scalePxPerM: 120, shakeX: 0, shakeY: 0 };
+
+export function setMenuPreviewMode(enabled) {
+  menuPreviewMode = Boolean(enabled);
+}
 
 export function initRenderer(canvasEl) {
   canvas = canvasEl;
@@ -43,6 +49,12 @@ export function setRendererLevel(rt) {
 
 function computeTargetCamera() {
   const baseScale = clamp((vh * 0.255) / 1.66, 42, 165);
+  if (menuPreviewMode) {
+    const targetScale = baseScale * 1.18;
+    const targetCamX = bike.cx + (0.5 - 0.24) * (vw / targetScale);
+    const targetCamY = bike.cy - 0.14;
+    return { targetScale, targetCamX, targetCamY };
+  }
   const lowestY = Math.max(frontWheel.y, rearWheel.y) + RIG.wheelRadiusM;
   const surfBike = levelRuntime.sampleAt(bike.cx);
   const altitude = Math.max(0, surfBike.y - lowestY);
@@ -143,6 +155,9 @@ function drawWheelSkin(wheel, isRear) {
   ctx.beginPath(); ctx.arc(0, 0, R - (style === 'knobby' ? 3 : 0), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
   const rimR = R - rimInset;
+  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const rotorR = chasUpgraded ? rimR * 0.62 : rimR * 0.44;
+
   if (style === 'sport' || style === 'scooter') {
     ctx.fillStyle = '#0c111a';
     ctx.strokeStyle = style === 'sport' ? '#dc2626' : '#94a3b8';
@@ -169,7 +184,20 @@ function drawWheelSkin(wheel, isRear) {
     ctx.stroke();
   }
 
-  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8;
+  // Enlarged Drilled Petal Brake Disc Rotor (grows + glows gold/red at Chassis L3+!)
+  ctx.fillStyle = chasUpgraded ? 'rgba(226, 232, 240, 0.25)' : 'rgba(148, 163, 184, 0.16)';
+  ctx.strokeStyle = chasUpgraded ? '#fbbf24' : '#94a3b8';
+  ctx.lineWidth = chasUpgraded ? 2.6 : 1.6;
+  ctx.beginPath(); ctx.arc(0, 0, rotorR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  if (chasUpgraded) {
+    ctx.fillStyle = '#dc2626';
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * rotorR * 0.72, Math.sin(a) * rotorR * 0.72, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = '#334155'; ctx.strokeStyle = chasUpgraded ? '#fbbf24' : '#cbd5e1'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.arc(0, 0, style === 'scooter' ? 11 : 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
@@ -253,6 +281,8 @@ function drawFrontForkSkin() {
   const A = RIG.anchorsDesign;
   const F = RIG.fork;
   const skin = activeConfig.skin;
+  const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
+  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
 
   ctx.save();
   ctx.translate(A.headTube.x, A.headTube.y);
@@ -262,26 +292,35 @@ function drawFrontForkSkin() {
   const sealY = F.bumpStopY + (1 - normForkU) * F.travel;
   const axleY = sealY + F.lowerLegLen;
 
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = suspUpgraded ? '#fde68a' : '#cbd5e1';
   ctx.fillRect(-F.stanchionW / 2, F.stanchionTop, F.stanchionW, F.stanchionBot - F.stanchionTop);
 
   if (skin === 'mx450') {
     ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
     ctx.fillRect(-6, 30, 12, Math.max(0, sealY - 30));
-    drawCoilSpringDesign(0, 32, 0, Math.max(36, sealY - 1), 5.2, 7, 2.2, '#38d39f');
+    drawCoilSpringDesign(0, 32, 0, Math.max(36, sealY - 1), 5.2, 7, 2.2, suspUpgraded ? '#fbbf24' : '#38d39f');
   } else if (skin === 'cg125') {
-    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2;
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = suspUpgraded ? '#fbbf24' : '#334155'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.roundRect(-F.stanchionW / 2 - 2, 24, F.stanchionW + 4, Math.max(6, sealY - 24), 3);
     ctx.fill(); ctx.stroke();
+  } else if (suspUpgraded) {
+    drawCoilSpringDesign(0, 28, 0, Math.max(34, sealY - 1), 4.5, 5, 2.0, '#fbbf24');
   }
 
-  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8;
+  ctx.fillStyle = suspUpgraded ? '#b45309' : '#334155';
+  ctx.strokeStyle = suspUpgraded ? '#fef08a' : '#cbd5e1'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.roundRect(-12, -26, 24, 52, 5); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = skin === 'cg125' ? '#94a3b8' : '#334155';
-  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+  ctx.strokeStyle = suspUpgraded ? '#f59e0b' : '#64748b'; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.roundRect(-F.sliderW / 2, sealY + 9, F.sliderW, F.lowerLegLen - 12, [3, 3, 7, 7]);
   ctx.fill(); ctx.stroke();
+
+  if (chasUpgraded) {
+    // Anodized Red Racing Brake Caliper at Axle
+    ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(-14, axleY - 18, 12, 18, 4); ctx.fill(); ctx.stroke();
+  }
 
   if (skin === 'cg125' || skin === 'apache') {
     ctx.strokeStyle = skin === 'cg125' ? '#e2e8f0' : '#dc2626';
@@ -300,33 +339,38 @@ function drawChassisSkin() {
   const A = RIG.anchorsDesign;
   const skin = activeConfig.skin;
   const engUpgraded = (activeConfig.upgrades?.engine || 0) >= 3;
+  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
 
   if (skin === 'mx450') {
-    ctx.fillStyle = '#141e30'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.8;
+    ctx.fillStyle = '#141e30'; ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#475569'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.roundRect(-36, 12, 86, 62, 16); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#1b273d'; ctx.strokeStyle = '#64748b';
     ctx.beginPath(); ctx.moveTo(-4, 14); ctx.lineTo(42, 14); ctx.lineTo(48, -32); ctx.lineTo(8, -32); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Exhaust pipe on MX450 (Gold/Titanium sport exhaust on Engine >= 3)
+    ctx.fillStyle = engUpgraded ? '#18181b' : '#475569';
+    ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#94a3b8'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-22, -24); ctx.lineTo(-148, -48); ctx.lineTo(-152, -32); ctx.lineTo(-28, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
     drawTubeDesign(A.shockTop.x, A.shockTop.y, -158, -60, 8, '#64748b', '#1e293b');
     drawTubeDesign(A.swingarmPivot.x, A.swingarmPivot.y - 6, -104, -44, 7, '#64748b', '#1e293b');
     ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b';
     ctx.beginPath(); ctx.roundRect(A.seat.x - 42, A.seat.y - 4, 82, 13, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#e2e8f0';
+    ctx.fillStyle = chasUpgraded ? '#fef3c7' : '#cbd5e1'; ctx.strokeStyle = chasUpgraded ? '#f59e0b' : '#e2e8f0';
     ctx.beginPath();
     ctx.moveTo(A.headTube.x - 12, A.headTube.y - 16); ctx.lineTo(A.headTube.x + 6, A.headTube.y + 10);
     ctx.lineTo(A.shockTop.x + 12, A.shockTop.y + 16); ctx.lineTo(A.swingarmPivot.x + 12, A.swingarmPivot.y + 4);
     ctx.lineTo(A.swingarmPivot.x - 8, A.swingarmPivot.y - 12); ctx.lineTo(A.shockTop.x - 6, A.shockTop.y - 12);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    drawTubeDesign(A.headTube.x, A.headTube.y + 8, 96, 46, 11, '#94a3b8', '#334155');
+    drawTubeDesign(A.headTube.x, A.headTube.y + 8, 96, 46, 11, chasUpgraded ? '#f59e0b' : '#94a3b8', '#334155');
     drawTubeDesign(96, 46, 62, 84, 11, '#94a3b8', '#334155');
     drawTubeDesign(62, 84, -48, 84, 12, '#cbd5e1', '#1e293b');
     drawTubeDesign(108, -104, A.handlebars.x, A.handlebars.y, 7, '#94a3b8', '#475569');
   } else if (skin === 'cg125') {
-    drawTubeDesign(A.headTube.x, A.headTube.y, -26, -34, 8, '#475569', '#0f172a');
-    drawTubeDesign(A.headTube.x, A.headTube.y + 6, 74, 46, 8, '#475569', '#0f172a');
+    drawTubeDesign(A.headTube.x, A.headTube.y, -26, -34, 8, chasUpgraded ? '#f59e0b' : '#475569', '#0f172a');
+    drawTubeDesign(A.headTube.x, A.headTube.y + 6, 74, 46, 8, chasUpgraded ? '#fbbf24' : '#475569', '#0f172a');
     drawTubeDesign(74, 46, -42, 46, 8, '#475569', '#0f172a');
     drawTubeDesign(-26, -34, -148, -32, 7, '#475569', '#0f172a');
 
-    ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+    ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#cbd5e1'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.roundRect(-24, 16, 70, 48, 12); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569';
     ctx.beginPath(); ctx.roundRect(12, -26, 36, 46, 4); ctx.fill(); ctx.stroke();
@@ -355,13 +399,14 @@ function drawChassisSkin() {
     ctx.beginPath(); ctx.roundRect(108, -74, 24, 24, [10, 4, 4, 10]); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fef08a'; ctx.fillRect(129, -71, 5, 18);
   } else if (skin === 'apache') {
-    ctx.fillStyle = '#141e30'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.8;
+    ctx.fillStyle = '#141e30'; ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#475569'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.roundRect(-28, 12, 82, 58, 14); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#f87171';
     ctx.beginPath(); ctx.moveTo(-26, 70); ctx.lineTo(64, 76); ctx.lineTo(84, 52); ctx.lineTo(44, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#94a3b8';
+    ctx.fillStyle = engUpgraded ? '#0f172a' : '#1e293b';
+    ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#94a3b8';
     ctx.beginPath(); ctx.moveTo(-22, 52); ctx.lineTo(-142, 16); ctx.lineTo(-146, 30); ctx.lineTo(-26, 62); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.8;
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = chasUpgraded ? '#fbbf24' : '#dc2626'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(-162, -58); ctx.lineTo(-88, -42); ctx.lineTo(-34, -34); ctx.lineTo(-68, -16); ctx.lineTo(-148, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#0f172a';
     ctx.beginPath(); ctx.moveTo(-142, -56); ctx.lineTo(-96, -48); ctx.lineTo(-84, -40); ctx.lineTo(-18, -42); ctx.lineTo(-22, -32); ctx.lineTo(-140, -44); ctx.closePath(); ctx.fill();
@@ -371,10 +416,14 @@ function drawChassisSkin() {
     ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#dc2626';
     ctx.beginPath(); ctx.moveTo(104, -84); ctx.lineTo(136, -62); ctx.lineTo(128, -36); ctx.lineTo(102, -46); ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (skin === 'wego') {
-    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8;
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = chasUpgraded ? '#fbbf24' : '#64748b'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.roundRect(-42, 60, 126, 16, 6); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#f8fafc';
     ctx.beginPath(); ctx.moveTo(-148, -16); ctx.lineTo(-14, -22); ctx.lineTo(-6, 58); ctx.lineTo(-56, 58); ctx.quadraticCurveTo(-96, 14, -142, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (engUpgraded) {
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(-132, 42, 74, 14, 6); ctx.fill(); ctx.stroke();
+    }
     ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(-136, -4); ctx.lineTo(-24, 6); ctx.stroke();
     ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.8;
@@ -796,6 +845,28 @@ function drawLevelWorld(nowSec) {
   }
   ctx.stroke();
 
+  // Surface texture accents (Asphalt dashed stripe vs Dirt pebbles)
+  if (isAsphalt) {
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([28, 34]);
+    ctx.beginPath();
+    for (let i = iStart; i <= iEnd; i++) {
+      const px = pts[i].x * UNITS_PER_METER, py = pts[i].y * UNITS_PER_METER - crustOffsetDesign + 22;
+      if (i === iStart) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    ctx.fillStyle = 'rgba(180, 130, 88, 0.35)';
+    for (let i = iStart; i <= iEnd; i += 3) {
+      const p = pts[i];
+      ctx.beginPath();
+      ctx.arc(p.x * UNITS_PER_METER, p.y * UNITS_PER_METER - crustOffsetDesign + 19 + (i % 5) * 3, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
   // Draw Pit Warning Rim Markers & Canyon Floor Spikes
   if (pits && pits.length > 0) {
     for (const pit of pits) {
@@ -936,18 +1007,61 @@ function drawLevelWorld(nowSec) {
     ctx.fillText('FINISH', sx, sy - 245);
   }
 
-  // Kinematic Ghost Racer (for Friday / Story races)
+  // Kinematic Ghost Racer (for Story / Friday races — zero physics cost!)
   if (ghost && ghost.x >= leftVisM - 4 && ghost.x <= rightVisM + 4) {
     ctx.save();
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = 0.65;
     ctx.translate(ghost.x * UNITS_PER_METER, ghost.y * UNITS_PER_METER);
     ctx.rotate(ghost.angle);
-    ctx.fillStyle = ghost.color;
-    ctx.beginPath(); ctx.roundRect(-110, -45, 220, 75, 24); ctx.fill();
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath(); ctx.arc(-95, 55, 68, 0, Math.PI * 2); ctx.arc(95, 55, 68, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '700 24px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(ghost.name, 0, -65);
+    const isScooter = ghost.skin === 'wego';
+    const wR = isScooter ? 50 : 66;
+    const axX = isScooter ? 128 : 148;
+    // Translucent Wheels
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = ghost.color; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(-axX, 55, wR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(axX, 55, wR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Stylized Silhouette Body
+    ctx.fillStyle = ghost.color; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3;
+    if (isScooter) {
+      ctx.beginPath(); ctx.roundRect(-122, -26, 224, 58, 22); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(-140, -30); ctx.lineTo(42, -55); ctx.lineTo(132, -25); ctx.lineTo(80, 28); ctx.lineTo(-105, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    // Rider Silhouette + Helmet
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = ghost.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(-45, -130, 56, 95, 20); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-5, -158, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Label
+    ctx.fillStyle = '#f8fafc'; ctx.font = '800 26px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(`👻 ${ghost.name}`, 0, -200);
+    ctx.restore();
+  }
+
+  // World Coin Popups (+10, Banked Stunts, etc.)
+  for (const p of stuntState.popups) {
+    const t = p.age / p.life;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - t * t);
+    ctx.translate(p.x * UNITS_PER_METER, p.y * UNITS_PER_METER);
+    ctx.font = '900 34px system-ui';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#0f172a';
+    ctx.strokeText(p.text, 0, 0);
+    ctx.fillStyle = p.color;
+    ctx.fillText(p.text, 0, 0);
+    ctx.restore();
+  }
+
+  // Finish Celebration Confetti
+  for (const cf of stuntState.confetti) {
+    const alpha = Math.max(0, 1 - cf.age / cf.life);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cf.x * UNITS_PER_METER, cf.y * UNITS_PER_METER);
+    ctx.rotate(cf.rot);
+    ctx.fillStyle = cf.color;
+    ctx.fillRect(-cf.size, -cf.size * 0.45, cf.size * 2, cf.size * 0.9);
     ctx.restore();
   }
 }
