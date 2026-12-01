@@ -1,0 +1,184 @@
+// =========================================================================
+// TIGHT-TRIMMED WEBP SPRITE REGISTRY & BLUEPRINT CALIBRATION SPECS
+// Every pivot (u, v) is measured on the visible non-transparent element bbox
+// (assets/sprites/*.webp), mapped directly onto bikes.js / physics.js anchors.
+// =========================================================================
+
+const SPRITE_KEYS = [
+  'cg125_chassis', 'wego_chassis', 'apache_chassis', 'mx450_chassis',
+  'cg125_wheel', 'wego_wheel', 'apache_wheel', 'mx450_wheel',
+  'urban_fork_upper', 'urban_fork_lower', 'mx450_fork_upper', 'mx450_fork_lower',
+  'urban_swingarm', 'wego_cvt', 'urban_shock', 'mx450_swingarm', 'mx450_shock',
+  'pejman_head', 'pejman_torso', 'pejman_upperArm', 'pejman_forearm',
+  'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot'
+];
+
+export const SPRITES = Object.create(null);
+let preloadStarted = false;
+
+export function preloadGameSprites() {
+  if (preloadStarted) return;
+  preloadStarted = true;
+  for (const key of SPRITE_KEYS) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `./assets/sprites/${key}.webp`;
+    SPRITES[key] = img;
+  }
+}
+
+export function getReadySprite(key) {
+  const img = SPRITES[key];
+  return img && img.complete && img.naturalWidth > 0 ? img : null;
+}
+
+// Calibrated per-bike chassis & wheel alignment against RIG.anchorsDesign
+export const BIKE_SPRITE_SPECS = {
+  cg125: {
+    wheelKey: 'cg125_wheel',
+    wheelCx: 0.4992,
+    wheelCy: 0.4996,
+    wheelOuterRNorm: 0.496,
+    chassisKey: 'cg125_chassis',
+    p0Anchor: 'swingarmPivot',
+    p1Anchor: 'headTube',
+    p0Uv: [0.390, 0.805],
+    p1Uv: [0.840, 0.265],
+    forkType: 'urban',
+    rearType: 'urban'
+  },
+  wego: {
+    wheelKey: 'wego_wheel',
+    wheelCx: 0.4989,
+    wheelCy: 0.4994,
+    wheelOuterRNorm: 0.496,
+    chassisKey: 'wego_chassis',
+    p0Anchor: 'seat',
+    p1Anchor: 'headTube',
+    p0Uv: [0.290, 0.365],
+    p1Uv: [0.865, 0.350],
+    forkType: 'urban',
+    rearType: 'wego'
+  },
+  apache: {
+    wheelKey: 'apache_wheel',
+    wheelCx: 0.5000,
+    wheelCy: 0.4996,
+    wheelOuterRNorm: 0.496,
+    chassisKey: 'apache_chassis',
+    p0Anchor: 'swingarmPivot',
+    p1Anchor: 'headTube',
+    p0Uv: [0.435, 0.785],
+    p1Uv: [0.835, 0.180],
+    forkType: 'urban',
+    rearType: 'urban'
+  },
+  mx450: {
+    wheelKey: 'mx450_wheel',
+    wheelCx: 0.5123,
+    wheelCy: 0.4996,
+    wheelOuterRNorm: 0.4787,
+    chassisKey: 'mx450_chassis',
+    p0Anchor: 'swingarmPivot',
+    p1Anchor: 'headTube',
+    p0Uv: [0.425, 0.805],
+    p1Uv: [0.865, 0.195],
+    forkType: 'mx450',
+    rearType: 'mx450'
+  }
+};
+
+export const FORK_SPRITE_SPECS = {
+  urban: {
+    upperKey: 'urban_fork_upper',
+    upperPinU: 0.500,
+    upperPinV: 0.145,
+    upperBotV: 0.990,
+    upperExtraBotU: 10,
+    lowerKey: 'urban_fork_lower',
+    lowerAxleU: 0.500,
+    lowerAxleV: 0.895,
+    fenderArchSpanV: 0.750,
+    fenderClearanceU: 9.0
+  },
+  mx450: {
+    upperKey: 'mx450_fork_upper',
+    upperPinU: 0.500,
+    upperPinV: 0.100,
+    upperBotV: 0.980,
+    upperExtraBotU: 18,
+    upperWidthScale: 0.92,
+    lowerKey: 'mx450_fork_lower',
+    lowerAxleU: 0.590,
+    lowerAxleV: 0.915,
+    lowerTopV: 0.040,
+    lowerExtraTopU: 48
+  }
+};
+
+export const REAR_SPRITE_SPECS = {
+  urban: {
+    shockKey: 'urban_shock',
+    shockTopUv: [0.335, 0.060],
+    shockBotUv: [0.320, 0.935],
+    armKey: 'urban_swingarm',
+    armAxleUv: [0.091, 0.570],
+    armPivotUv: [0.916, 0.490]
+  },
+  wego: {
+    shockKey: 'urban_shock',
+    shockTopUv: [0.335, 0.060],
+    shockBotUv: [0.320, 0.935],
+    armKey: 'wego_cvt',
+    armAxleUv: [0.125, 0.610],
+    armPivotUv: [0.895, 0.610]
+  },
+  mx450: {
+    shockKey: 'mx450_shock',
+    shockTopUv: [0.340, 0.062],
+    shockBotUv: [0.345, 0.942],
+    armKey: 'mx450_swingarm',
+    armAxleUv: [0.095, 0.510],
+    armPivotUv: [0.915, 0.500]
+  }
+};
+
+// Pejman Phase 1 articulated body specs in segment-local coordinates (x0..x1)
+export const PEJMAN_P1_SPECS = {
+  pelvis:   { key: 'pejman_pelvis',   drawH: 68.0,  pinU: 0.45, pinV: 0.50, rotOffset: Math.PI / 2 - 0.14 },
+  torso:    { key: 'pejman_torso',    drawH: 126.0, pinU: 0.34, pinV: 0.54, rotOffset: Math.PI / 2 },
+  head:     { key: 'pejman_head',     drawH: 74.0,  pinU: 0.41, pinV: 0.68, rotOffset: Math.PI / 2 - 0.04 },
+  boot:     { key: 'pejman_boot',     off0: [-8, -3], off1: [8, 2],  u0: 0.25, v0: 0.34, u1: 0.84, v1: 0.66, perpScale: 0.92 },
+  shin:     { key: 'pejman_shin',     off0: [-5, 0],  off1: [-2, 0], u0: 0.10, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.64 },
+  thigh:    { key: 'pejman_thigh',    off0: [-2, 3],  off1: [6, 1],  u0: 0.14, v0: 0.50, u1: 0.88, v1: 0.54, perpScale: 0.64 },
+  upperArm: { key: 'pejman_upperArm', off0: [-11, -1], off1: [5, 0], u0: 0.15, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.82 },
+  forearm:  { key: 'pejman_forearm',  off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.78 }
+};
+
+/** Draw sprite so normalized point (u, v) sits on (ax, ay) at drawW x drawH, rotated by angleRad. */
+export function drawPinnedSprite(ctx, img, ax, ay, u, v, drawW, drawH, angleRad) {
+  ctx.save();
+  ctx.translate(ax, ay);
+  if (angleRad !== 0) ctx.rotate(angleRad);
+  ctx.drawImage(img, -u * drawW, -v * drawH, drawW, drawH);
+  ctx.restore();
+}
+
+/** Draw sprite spanning two blueprint anchors (ax, ay) -> (bx, by) matching normalized UVs (u0, v0) -> (u1, v1). */
+export function drawTwoPointSprite(ctx, img, ax, ay, bx, by, u0, v0, u1, v1, perpScale = 1.0) {
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const sDx = (u1 - u0) * iw;
+  const sDy = (v1 - v0) * ih;
+  const sLen = Math.hypot(sDx, sDy);
+  const tDx = bx - ax;
+  const tDy = by - ay;
+  const tLen = Math.hypot(tDx, tDy);
+  if (sLen < 1e-4 || tLen < 1e-4) return;
+  const sc = tLen / sLen;
+  const drawW = iw * sc;
+  const drawH = ih * sc * perpScale;
+  const sAng = Math.atan2((v1 - v0) * drawH, (u1 - u0) * drawW);
+  const tAng = Math.atan2(tDy, tDx);
+  drawPinnedSprite(ctx, img, ax, ay, u0, v0, drawW, drawH, tAng - sAng);
+}

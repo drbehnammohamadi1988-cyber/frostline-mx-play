@@ -4,6 +4,11 @@ import {
   RIDER_BY_ID, RIDER_JOINTS, riderLocalToWorld, solveRearGeometry
 } from './physics.js';
 import { stuntState } from './stunts.js';
+import {
+  preloadGameSprites, getReadySprite,
+  BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_P1_SPECS,
+  drawPinnedSprite, drawTwoPointSprite
+} from './sprites.js';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -31,6 +36,7 @@ export function setMenuPreviewMode(enabled) {
 export function initRenderer(canvasEl) {
   canvas = canvasEl;
   ctx = canvas.getContext('2d');
+  preloadGameSprites();
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = window.innerWidth;
@@ -133,10 +139,31 @@ function drawWheelSkin(wheel, isRear) {
   const R = RIG.wheelRadiusDesign;
   const style = activeConfig.treadStyle;
   const tireUpgraded = (activeConfig.upgrades?.tires || 0) >= 3;
+  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
+  const wheelImg = bSpec ? getReadySprite(bSpec.wheelKey) : null;
 
   ctx.save();
   ctx.translate(wheel.x * UNITS_PER_METER, wheel.y * UNITS_PER_METER);
   ctx.rotate(wheel.spinAngle);
+
+  if (wheelImg) {
+    const drawW = R / bSpec.wheelOuterRNorm;
+    const drawH = drawW * (wheelImg.naturalHeight / wheelImg.naturalWidth);
+    drawPinnedSprite(ctx, wheelImg, 0, 0, bSpec.wheelCx, bSpec.wheelCy, drawW, drawH, 0);
+    if (tireUpgraded) {
+      ctx.strokeStyle = 'rgba(56, 211, 159, 0.55)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.78, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (chasUpgraded) {
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.44, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
 
   if (style === 'knobby' || tireUpgraded) {
     ctx.fillStyle = '#0b1019';
@@ -155,7 +182,6 @@ function drawWheelSkin(wheel, isRear) {
   ctx.beginPath(); ctx.arc(0, 0, R - (style === 'knobby' ? 3 : 0), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
   const rimR = R - rimInset;
-  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
   const rotorR = chasUpgraded ? rimR * 0.62 : rimR * 0.44;
 
   if (style === 'sport' || style === 'scooter') {
@@ -207,9 +233,43 @@ function drawRearSuspensionSkin(rig) {
   const pvX = A.swingarmPivot.x, pvY = A.swingarmPivot.y;
   const skin = activeConfig.skin;
   const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
+  const bSpec = BIKE_SPRITE_SPECS[skin];
+  const rSpec = bSpec ? REAR_SPRITE_SPECS[bSpec.rearType] : null;
+  const shockImg = rSpec ? getReadySprite(rSpec.shockKey) : null;
+  const armImg = rSpec ? getReadySprite(rSpec.armKey) : null;
 
   ctx.save();
   ctx.translate(pvX, pvY);
+
+  if (shockImg && armImg) {
+    drawTwoPointSprite(
+      ctx, shockImg,
+      RIG.rearTopX, RIG.rearTopY, rig.shockBotX, rig.shockBotY,
+      rSpec.shockTopUv[0], rSpec.shockTopUv[1],
+      rSpec.shockBotUv[0], rSpec.shockBotUv[1],
+      1.0
+    );
+    if (suspUpgraded) {
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(RIG.rearTopX, RIG.rearTopY);
+      ctx.lineTo(rig.shockBotX, rig.shockBotY);
+      ctx.stroke();
+    }
+    drawTwoPointSprite(
+      ctx, armImg,
+      rig.axleX, rig.axleY, 0, 0,
+      rSpec.armAxleUv[0], rSpec.armAxleUv[1],
+      rSpec.armPivotUv[0], rSpec.armPivotUv[1],
+      1.0
+    );
+    if (suspState.rearLockFlash > 0.05) {
+      drawBoltDesign(rig.shockBotX, rig.shockBotY, 8, '#ef4444');
+    }
+    ctx.restore();
+    return;
+  }
 
   if (RIG.rear.type === 'linkage') {
     const L = rig.shockLen;
@@ -277,12 +337,41 @@ function drawRearSuspensionSkin(rig) {
   ctx.restore();
 }
 
-function drawFrontForkSkin() {
+function drawFrontForkUpperSprite() {
+  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
+  const fSpec = bSpec ? FORK_SPRITE_SPECS[bSpec.forkType] : null;
+  const upperImg = fSpec ? getReadySprite(fSpec.upperKey) : null;
+  if (!upperImg) return false;
+
+  const A = RIG.anchorsDesign;
+  const F = RIG.fork;
+  const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
+  const drawH = (F.stanchionBot + fSpec.upperExtraBotU) / (fSpec.upperBotV - fSpec.upperPinV);
+  const drawW = drawH * (upperImg.naturalWidth / upperImg.naturalHeight) * (fSpec.upperWidthScale || 1.0);
+
+  ctx.save();
+  ctx.translate(A.headTube.x, A.headTube.y);
+  ctx.rotate(-RIG.rakeRad);
+  drawPinnedSprite(ctx, upperImg, 0, 0, fSpec.upperPinU, fSpec.upperPinV, drawW, drawH, 0);
+  if (suspUpgraded) {
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+    ctx.lineWidth = 2.4;
+    ctx.strokeRect(-drawW * 0.42, -4, drawW * 0.84, 18);
+  }
+  ctx.restore();
+  return true;
+}
+
+function drawFrontForkSkin(upperAlreadyDrawn = false) {
   const A = RIG.anchorsDesign;
   const F = RIG.fork;
   const skin = activeConfig.skin;
   const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
   const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const bSpec = BIKE_SPRITE_SPECS[skin];
+  const fSpec = bSpec ? FORK_SPRITE_SPECS[bSpec.forkType] : null;
+  const lowerImg = fSpec ? getReadySprite(fSpec.lowerKey) : null;
+  const upperImg = fSpec ? getReadySprite(fSpec.upperKey) : null;
 
   ctx.save();
   ctx.translate(A.headTube.x, A.headTube.y);
@@ -291,6 +380,32 @@ function drawFrontForkSkin() {
   const normForkU = suspState.uFork / RIG.forkTravelM;
   const sealY = F.bumpStopY + (1 - normForkU) * F.travel;
   const axleY = sealY + F.lowerLegLen;
+
+  if (lowerImg && upperImg) {
+    if (!upperAlreadyDrawn) {
+      const upperH = (F.stanchionBot + fSpec.upperExtraBotU) / (fSpec.upperBotV - fSpec.upperPinV);
+      const upperW = upperH * (upperImg.naturalWidth / upperImg.naturalHeight) * (fSpec.upperWidthScale || 1.0);
+      drawPinnedSprite(ctx, upperImg, 0, 0, fSpec.upperPinU, fSpec.upperPinV, upperW, upperH, 0);
+      if (suspUpgraded) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(-upperW * 0.42, -4, upperW * 0.84, 18);
+      }
+    }
+    const lowerH = bSpec.forkType === 'mx450'
+      ? (F.lowerLegLen + fSpec.lowerExtraTopU) / (fSpec.lowerAxleV - fSpec.lowerTopV)
+      : (RIG.wheelRadiusDesign + fSpec.fenderClearanceU) / fSpec.fenderArchSpanV;
+    const lowerW = lowerH * (lowerImg.naturalWidth / lowerImg.naturalHeight);
+    drawPinnedSprite(ctx, lowerImg, 0, axleY, fSpec.lowerAxleU, fSpec.lowerAxleV, lowerW, lowerH, 0);
+    if (chasUpgraded) {
+      ctx.fillStyle = '#dc2626';
+      ctx.strokeStyle = '#fca5a5';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(-14, axleY - 18, 12, 18, 4); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
 
   ctx.fillStyle = suspUpgraded ? '#fde68a' : '#cbd5e1';
   ctx.fillRect(-F.stanchionW / 2, F.stanchionTop, F.stanchionW, F.stanchionBot - F.stanchionTop);
@@ -340,6 +455,34 @@ function drawChassisSkin() {
   const skin = activeConfig.skin;
   const engUpgraded = (activeConfig.upgrades?.engine || 0) >= 3;
   const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const bSpec = BIKE_SPRITE_SPECS[skin];
+  const chasImg = bSpec ? getReadySprite(bSpec.chassisKey) : null;
+
+  if (chasImg) {
+    const p0 = A[bSpec.p0Anchor];
+    const p1 = A[bSpec.p1Anchor];
+    drawTwoPointSprite(
+      ctx, chasImg,
+      p0.x, p0.y, p1.x, p1.y,
+      bSpec.p0Uv[0], bSpec.p0Uv[1],
+      bSpec.p1Uv[0], bSpec.p1Uv[1],
+      1.0
+    );
+    if (engUpgraded) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+      ctx.beginPath(); ctx.arc(A.swingarmPivot.x - 86, A.swingarmPivot.y + 4, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    if (chasUpgraded) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(A.swingarmPivot.x, A.swingarmPivot.y, 7.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    return;
+  }
 
   if (skin === 'mx450') {
     ctx.fillStyle = '#141e30'; ctx.strokeStyle = engUpgraded ? '#fbbf24' : '#475569'; ctx.lineWidth = 1.8;
@@ -507,6 +650,27 @@ function drawRiderSegmentVisual(seg) {
   ctx.save();
   ctx.translate(seg.x, seg.y);
   ctx.rotate(seg.angle);
+
+  if (outfit === 'plaid_babakarmi') {
+    const pSpec = PEJMAN_P1_SPECS[seg.id];
+    const pImg = pSpec ? getReadySprite(pSpec.key) : null;
+    if (pImg) {
+      if (pSpec.drawH !== undefined) {
+        const drawW = pSpec.drawH * (pImg.naturalWidth / pImg.naturalHeight);
+        drawPinnedSprite(ctx, pImg, 0, 0, pSpec.pinU, pSpec.pinV, drawW, pSpec.drawH, pSpec.rotOffset);
+      } else {
+        drawTwoPointSprite(
+          ctx, pImg,
+          x0 + pSpec.off0[0], pSpec.off0[1],
+          x1 + pSpec.off1[0], pSpec.off1[1],
+          pSpec.u0, pSpec.v0, pSpec.u1, pSpec.v1,
+          pSpec.perpScale
+        );
+      }
+      ctx.restore();
+      return;
+    }
+  }
 
   switch (seg.id) {
     case 'boot': {
@@ -1094,8 +1258,10 @@ export function renderFrame(frameDt, nowMs, debugMode) {
 
   const rig = solveRearGeometry(suspState.alphaRear);
   drawRearSuspensionSkin(rig);
+  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
+  const urbanForkUpperDrawn = bSpec?.forkType !== 'mx450' && drawFrontForkUpperSprite();
   drawChassisSkin();
-  drawFrontForkSkin();
+  drawFrontForkSkin(urbanForkUpperDrawn);
 
   if (!riderState.crashed) {
     for (const id of RIDER_DRAW_ORDER) drawRiderSegmentVisual(RIDER_BY_ID[id]);
