@@ -19,7 +19,7 @@ const SPRITE_KEYS = [
   'pejman4_pelvis', 'pejman4_thigh', 'pejman4_shin', 'pejman4_boot'
 ];
 
-const SPRITE_VERSION = '20261202m';
+const SPRITE_VERSION = '20261202n';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -218,13 +218,13 @@ export const PEJMAN_P3_SPECS = {
 // Pejman Phase 4 (Sultan of Wheelies / Black Formal Boss Suit & Sunglasses) calibrated specs
 export const PEJMAN_P4_SPECS = {
   pelvis:   { key: 'pejman4_pelvis',   drawH: 67.0,  pinU: 0.405,  pinV: 0.48,   rotOffset: Math.PI / 2 - 0.12 },
-  torso:    { key: 'pejman4_torso',    drawH: 121.0, pinU: 0.438,  pinV: 0.422,  rotOffset: Math.PI / 2 + 0.02 },
-  head:     { key: 'pejman4_head',     drawH: 85.0,  pinU: 0.460,  pinV: 0.652,  rotOffset: Math.PI / 2 + 0.21 },
+  torso:    { key: 'pejman4_torso',    drawH: 121.0, pinU: 0.397,  pinV: 0.422,  rotOffset: Math.PI / 2 + 0.02 },
+  head:     { key: 'pejman4_head',     drawH: 85.0,  pinU: 0.365,  pinV: 0.640,  rotOffset: Math.PI / 2 + 0.24 },
   boot:     { key: 'pejman4_boot',     off0: [-9, -3],  off1: [8, 2],  u0: 0.27, v0: 0.30, u1: 0.84, v1: 0.68, perpScale: 0.92 },
   shin:     { key: 'pejman4_shin',     off0: [-1, 0],   off1: [4, 2],  u0: 0.14, v0: 0.50, u1: 0.90, v1: 0.50, perpScale: 0.85 },
   thigh:    { key: 'pejman4_thigh',    off0: [-6, -2],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.87, v1: 0.50, perpScale: 0.65 },
-  upperArm: { key: 'pejman4_upperArm', off0: [-7, 4],   off1: [5, 0],  u0: 0.16, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.39 },
-  forearm:  { key: 'pejman4_forearm',  off0: [-10, 0],  off1: [5, 2],  u0: 0.14, v0: 0.48, u1: 0.86, v1: 0.52, perpScale: 0.68 }
+  upperArm: { key: 'pejman4_upperArm', off0: [-4, 4],   off1: [6, 0],  u0: 0.16, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.39 },
+  forearm:  { key: 'pejman4_forearm',  off0: [-2, 0],   off1: [5, 2],  u0: 0.14, v0: 0.50, u1: 0.85, v1: 0.52, perpScale: 0.59 }
 };
 
 export const PEJMAN_SPRITES_BY_OUTFIT = {
