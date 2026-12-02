@@ -117,10 +117,11 @@ export const PEJMAN_PHASES = {
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
+export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId, boosters = {}) {
   const preset = BIKE_PRESETS[bikeId] || BIKE_PRESETS.cg125;
   const phase = PEJMAN_PHASES[pejmanPhaseId] || PEJMAN_PHASES[1];
   const u = upgrades || { engine: 0, suspension: 0, tires: 0, chassis: 0 };
+  const b = boosters || {};
 
   const tEng  = (u.engine || 0) / 5;
   const tSusp = (u.suspension || 0) / 5;
@@ -130,11 +131,14 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
   const baseMass = lerp(preset.base.mass, preset.max.mass, tChas);
   const finalMass = baseMass * phase.chassisMassMult;
 
-  const topSpeedMult = phase.topSpeedMult ?? 1.0;
+  const topSpeedMult = (phase.topSpeedMult ?? 1.0) * (b.wheelieBoost ? 1.05 : 1.0);
   const bikeWheelieForceMult = 1.0 + 0.07 * tEng + 0.05 * tChas;
   const bikeWheelieRateMult = 1.0 + 0.05 * tEng + 0.05 * tChas;
-  const wheelieForceMult = (phase.wheelieForceMult ?? 1.0) * bikeWheelieForceMult;
-  const wheelieRateMult = (phase.wheelieRateMult ?? 1.0) * bikeWheelieRateMult;
+  const boosterWheelieMult = b.wheelieBoost ? 1.10 : 1.0;
+  const wheelieForceMult = (phase.wheelieForceMult ?? 1.0) * bikeWheelieForceMult * boosterWheelieMult;
+  const wheelieRateMult = (phase.wheelieRateMult ?? 1.0) * bikeWheelieRateMult * (b.wheelieBoost ? 1.06 : 1.0);
+  const driveMult = b.superFuel ? 1.10 : 1.0;
+  const tireMult = b.proGrip ? 1.15 : 1.0;
 
   return {
     id: preset.id,
@@ -159,13 +163,13 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
     frontWeightShare: preset.frontWeightShare,
     torsoLeanDeg: preset.torsoLeanDeg,
 
-    driveForce: lerp(preset.base.driveForce, preset.max.driveForce, tEng),
+    driveForce: lerp(preset.base.driveForce, preset.max.driveForce, tEng) * driveMult,
     topSpeedKmh: lerp(preset.base.topSpeedKmh, preset.max.topSpeedKmh, tEng) * topSpeedMult,
     lowEndRatio: lerp(preset.base.lowEndRatio, preset.max.lowEndRatio, tEng),
     engineBraking: lerp(preset.base.engineBraking, preset.max.engineBraking, tEng),
 
     brakeScale: lerp(preset.base.brakeScale, preset.max.brakeScale, tChas),
-    tireFriction: lerp(preset.base.tireFriction, preset.max.tireFriction, tTire),
+    tireFriction: lerp(preset.base.tireFriction, preset.max.tireFriction, tTire) * tireMult,
 
     suspensionHz: lerp(preset.base.suspensionHz, preset.max.suspensionHz, tSusp),
     compDamping: preset.base.compDamping || 0.32,

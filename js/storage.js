@@ -6,6 +6,7 @@ const LEGACY_KEY = 'pejman_tak_charkh_save_v1';
 export const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه!'];
 export const UPGRADE_COSTS = [90, 180, 320, 520, 800];
 export const PEJMAN_PHASE_COSTS = { 2: 320, 3: 680, 4: 1250 };
+export const MENU_PALETTES = ['cinema', 'psycho', 'turquoise'];
 
 function ensureUpgradeMap(existing = {}) {
   const out = {};
@@ -30,7 +31,11 @@ function createDefaultSave() {
     pejmanPhase: 1,
     weekdayIndex: 0,
     unlockedLevels: ['stage_1', 'story_1'],
-    levelProgress: {}
+    levelProgress: {},
+    menuPalette: 'cinema',
+    touchControlsMode: 'auto',
+    shopBoosters: { superFuel: false, proGrip: false, wheelieBoost: false },
+    dailyGiftDayIndex: -1
   };
 }
 
@@ -55,7 +60,11 @@ function loadFromDisk() {
       pejmanPhase: Math.min(4, Math.max(1, Number(parsed.pejmanPhase) || 1)),
       weekdayIndex: ((Number(parsed.weekdayIndex) || 0) % WEEKDAYS.length + WEEKDAYS.length) % WEEKDAYS.length,
       unlockedLevels: Array.from(unlockedSet),
-      levelProgress: { ...(parsed.levelProgress || {}) }
+      levelProgress: { ...(parsed.levelProgress || {}) },
+      menuPalette: MENU_PALETTES.includes(parsed.menuPalette) ? parsed.menuPalette : 'cinema',
+      touchControlsMode: ['auto', 'always', 'hidden'].includes(parsed.touchControlsMode) ? parsed.touchControlsMode : 'auto',
+      shopBoosters: { ...def.shopBoosters, ...(parsed.shopBoosters || {}) },
+      dailyGiftDayIndex: Number.isInteger(parsed.dailyGiftDayIndex) ? parsed.dailyGiftDayIndex : -1
     };
   } catch {
     return createDefaultSave();
@@ -162,6 +171,46 @@ export function recordLevelCompletion(levelId, stars, timeSec, earnedCoins = 0, 
   }
   state.weekdayIndex = (state.weekdayIndex + 1) % WEEKDAYS.length;
   saveState();
+}
+
+export function setMenuPalette(paletteId) {
+  state.menuPalette = MENU_PALETTES.includes(paletteId) ? paletteId : 'cinema';
+  saveState();
+}
+
+export function setTouchControlsMode(mode) {
+  state.touchControlsMode = ['auto', 'always', 'hidden'].includes(mode) ? mode : 'auto';
+  saveState();
+}
+
+export function buyShopBooster(key, cost) {
+  if (!state.shopBoosters || !(key in state.shopBoosters)) return false;
+  if (state.shopBoosters[key]) return false;
+  if (state.coins < cost) return false;
+  state.coins -= cost;
+  state.shopBoosters[key] = true;
+  saveState();
+  return true;
+}
+
+export function consumeActiveShopBoosters() {
+  if (!state.shopBoosters) return;
+  let changed = false;
+  for (const k of Object.keys(state.shopBoosters)) {
+    if (state.shopBoosters[k]) {
+      state.shopBoosters[k] = false;
+      changed = true;
+    }
+  }
+  if (changed) saveState();
+}
+
+export function claimDailyShopGift(amount = 150) {
+  if (state.dailyGiftDayIndex === state.weekdayIndex) return false;
+  state.dailyGiftDayIndex = state.weekdayIndex;
+  state.coins = Math.max(0, Math.round(state.coins + amount));
+  saveState();
+  return true;
 }
 
 export function resetSaveForNewPlayer() {

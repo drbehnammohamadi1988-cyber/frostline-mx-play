@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261202n';
+} from './sprites.js?v=20261202p';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -1543,4 +1543,71 @@ export function renderFrame(frameDt, nowMs, debugMode) {
   }
 
   ctx.restore();
+}
+
+/** Render the parked selected motorcycle cleanly (no rider) onto the Main Menu showcase canvas. */
+export function drawMenuBikeShowcase(targetCanvas) {
+  if (!targetCanvas || !activeConfig) return;
+  const cw = targetCanvas.clientWidth || 560;
+  const ch = targetCanvas.clientHeight || 340;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  if (targetCanvas.width !== Math.round(cw * ratio) || targetCanvas.height !== Math.round(ch * ratio)) {
+    targetCanvas.width = Math.round(cw * ratio);
+    targetCanvas.height = Math.round(ch * ratio);
+  }
+  const bCtx = targetCanvas.getContext('2d');
+  if (!bCtx) return;
+
+  bCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  bCtx.clearRect(0, 0, cw, ch);
+
+  const midX = 0.5 * (rearWheel.x + frontWheel.x) * UNITS_PER_METER;
+  const groundDesignY = (Math.max(rearWheel.y, frontWheel.y) + RIG.wheelRadiusM) * UNITS_PER_METER;
+  const wheelSpanDesign = Math.max(260, (frontWheel.x - rearWheel.x + RIG.wheelRadiusM * 2.25) * UNITS_PER_METER);
+  const scale = Math.min((cw * 0.88) / wheelSpanDesign, (ch * 0.82) / 260);
+  const floorY = ch * 0.91;
+
+  // Ground contact shadow beneath parked tires
+  bCtx.save();
+  const grad = bCtx.createRadialGradient(cw * 0.50, floorY, 10, cw * 0.50, floorY, cw * 0.44);
+  grad.addColorStop(0, 'rgba(10, 8, 7, 0.56)');
+  grad.addColorStop(0.65, 'rgba(10, 8, 7, 0.25)');
+  grad.addColorStop(1, 'rgba(10, 8, 7, 0)');
+  bCtx.fillStyle = grad;
+  bCtx.beginPath();
+  bCtx.ellipse(cw * 0.50, floorY, cw * 0.44, Math.max(8, ch * 0.055), 0, 0, Math.PI * 2);
+  bCtx.fill();
+  bCtx.restore();
+
+  const prevCtx = ctx;
+  ctx = bCtx;
+  try {
+    ctx.save();
+    ctx.translate(cw * 0.50 - midX * scale, floorY - groundDesignY * scale);
+    ctx.scale(scale, scale);
+
+    drawWheelSkin(rearWheel, true);
+    drawWheelSkin(frontWheel, false);
+
+    ctx.translate(bike.cx * UNITS_PER_METER, bike.cy * UNITS_PER_METER);
+    ctx.rotate(bike.angle);
+    ctx.translate(-RIG.com.x, -RIG.com.y);
+
+    const rig = solveRearGeometry(suspState.alphaRear);
+    drawRearSuspensionSkin(rig);
+    const fSpec = BIKE_SPRITE_SPECS[activeConfig.skin]
+      ? FORK_SPRITE_SPECS[BIKE_SPRITE_SPECS[activeConfig.skin].forkType]
+      : null;
+    if (fSpec?.drawBehindChassis) {
+      drawFrontForkSkin(false);
+      drawChassisSkin();
+    } else {
+      const upperForkDrawn = drawFrontForkUpperSprite();
+      drawChassisSkin();
+      drawFrontForkSkin(upperForkDrawn);
+    }
+    ctx.restore();
+  } finally {
+    ctx = prevCtx;
+  }
 }

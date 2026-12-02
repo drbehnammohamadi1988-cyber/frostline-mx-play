@@ -172,62 +172,237 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .crash-card h3 { color: #fca5a5; font-size: 16px; margin-bottom: 6px; }
 .crash-card p { color: #cbd5e1; font-size: 12px; margin-bottom: 14px; }
 
-/* MAIN MENU OVERLAY (Side-docked RTL so live Pejman shines on the Left!) */
+/* =========================================================================
+   MAIN MENU OVERLAY (Blueprint Layout + 3 Exact Comic Palettes)
+   ========================================================================= */
 .main-menu-backdrop {
   position: fixed; inset: 0; z-index: 48; display: none;
-  align-items: center; justify-content: flex-start;
-  padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 16px;
-  background: linear-gradient(to left, rgba(8, 13, 24, 0.90) 0%, rgba(8, 13, 24, 0.70) 50%, rgba(8, 13, 24, 0.10) 100%);
+  align-items: center; justify-content: center;
+  background-color: #141110;
+  background-image:
+    linear-gradient(to left, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.22) 48%, rgba(20, 17, 16, 0.08) 100%),
+    url('./assets/sprites/menu_garage_bg.webp?v=20261202p');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   touch-action: auto;
+  overflow: hidden;
 }
 .main-menu-backdrop.open { display: flex; }
-.main-menu-card {
-  width: min(410px, 56vw);
-  max-height: 92vh; overflow-y: auto;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1.5px solid rgba(56, 189, 248, 0.36);
-  border-radius: 18px; padding: 14px 16px;
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.75);
-  display: flex; flex-direction: column; gap: 10px;
-}
-@media (max-width: 620px) {
-  .main-menu-backdrop { justify-content: center; }
-  .main-menu-card { width: min(390px, 92vw); }
-}
-.mm-badge {
-  display: inline-block; font-size: 11px; font-weight: 800; color: #38bdf8;
-  background: rgba(14, 116, 144, 0.35); border: 1px solid rgba(56, 189, 248, 0.4);
-  padding: 2px 9px; border-radius: 999px; margin-bottom: 4px;
-}
-.mm-badge.friday { color: #fef08a; background: rgba(180, 83, 9, 0.45); border-color: #fbbf24; }
-.mm-brand h1 { font-size: 20px; color: #f8fafc; margin-bottom: 2px; }
-.mm-sub { font-size: 11.5px; color: #94a3b8; font-weight: 600; }
 
-.mm-stats-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-.mm-stat {
-  flex: 1; padding: 6px 10px; border-radius: 10px;
-  background: #162033; border: 1px solid rgba(100, 116, 139, 0.3);
-  font-size: 12px; font-weight: 700; text-align: center;
+/* Palette 1: گاراژی و سینمایی (پیش‌فرض) */
+.main-menu-backdrop[data-menu-palette="cinema"] {
+  --bp-gas-bg: #D63229; --bp-gas-fg: #FFF8EB;
+  --bp-mid-bg: #23201E; --bp-mid-fg: #F5EBD6;
+  --bp-util-bg: #36302C; --bp-util-fg: #E6DCC8;
+  --bp-shop-accent: #F7B538;
+  --bp-hover-bg: #F7B538; --bp-hover-fg: #141110;
 }
-.mm-stat.coin { color: #fbbf24; border-color: rgba(245, 158, 11, 0.38); }
-.mm-stat.star { color: #a7f3d0; border-color: rgba(56, 211, 159, 0.35); }
 
-.mm-actions { display: flex; flex-direction: column; gap: 8px; }
-.mm-btn {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; border-radius: 13px; text-align: right; cursor: pointer;
-  border: 1.5px solid rgba(100, 116, 139, 0.4);
-  background: #162033; color: #f8fafc;
-  transition: transform 0.1s ease, border-color 0.15s ease;
+/* Palette 2: زرد «کله‌خراب» و مشکی */
+.main-menu-backdrop[data-menu-palette="psycho"] {
+  --bp-gas-bg: #FFC700; --bp-gas-fg: #121212;
+  --bp-mid-bg: #1A1A1D; --bp-mid-fg: #F4F4F5;
+  --bp-util-bg: #1E4E79; --bp-util-fg: #FFFFFF;
+  --bp-shop-accent: #FFC700;
+  --bp-hover-bg: #E63946; --bp-hover-fg: #FFFFFF;
 }
-.mm-btn:active { transform: scale(0.98); }
-.mm-btn.primary { border-color: rgba(56, 211, 159, 0.65); background: linear-gradient(135deg, rgba(6, 78, 59, 0.72), rgba(15, 23, 42, 0.95)); }
-.mm-btn.story { border-color: rgba(245, 158, 11, 0.65); background: linear-gradient(135deg, rgba(120, 53, 15, 0.62), rgba(15, 23, 42, 0.95)); }
-.mm-btn.garage { border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(135deg, rgba(12, 74, 110, 0.62), rgba(15, 23, 42, 0.95)); }
-.mm-btn-ico { font-size: 21px; flex-shrink: 0; }
-.mm-btn-txt { display: flex; flex-direction: column; gap: 2px; }
-.mm-btn-txt strong { font-size: 13.5px; color: #fff; }
-.mm-btn-txt small { font-size: 10.5px; color: #cbd5e1; }
+
+/* Palette 3: فیروزه‌ای و آجری */
+.main-menu-backdrop[data-menu-palette="turquoise"] {
+  --bp-gas-bg: #E05A2B; --bp-gas-fg: #FFF9EE;
+  --bp-mid-bg: #135D66; --bp-mid-fg: #FAF3E0;
+  --bp-util-bg: #162635; --bp-util-fg: #E2E8F0;
+  --bp-shop-accent: #F4A261;
+  --bp-hover-bg: #F4A261; --bp-hover-fg: #171210;
+}
+
+.bp-menu-layout {
+  width: min(1180px, 100%);
+  height: min(680px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(290px, 0.88fr);
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 34px);
+}
+
+/* Left Half: Parked Motorcycle + Standing Pejman */
+.bp-showcase-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  height: 100%; max-height: 540px;
+  padding-bottom: clamp(4px, 2vh, 18px);
+}
+.bp-rig-stage {
+  position: relative;
+  width: min(560px, 48vw);
+  aspect-ratio: 1.48 / 1;
+  flex-shrink: 0;
+}
+#mmBikeCanvas {
+  position: absolute; left: 2%; bottom: 5%;
+  width: 96%; height: 68%;
+  pointer-events: none; z-index: 1;
+}
+.bp-pejman-shadow {
+  position: absolute; left: 22%; bottom: 1%;
+  width: 34%; height: 6.5%;
+  background: radial-gradient(ellipse at center, rgba(14, 11, 10, 0.62) 0%, rgba(14, 11, 10, 0) 72%);
+  pointer-events: none; z-index: 2;
+}
+#mmPejmanStand {
+  position: absolute; left: 19%; bottom: 2.5%;
+  height: 92%; width: auto; max-width: 52%;
+  object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 5px 8px rgba(14, 11, 10, 0.42));
+  pointer-events: none; z-index: 3; user-select: none; -webkit-user-drag: none;
+}
+.bp-loadout-pill {
+  margin-top: 6px;
+  padding: 5px 14px; border-radius: 10px;
+  background: rgba(20, 17, 16, 0.86);
+  border: 2.5px solid #141110;
+  box-shadow: 0 3px 0 #141110;
+  color: #FFF8EB; font-size: clamp(11px, 1.35vw, 13px); font-weight: 800;
+  text-align: center; white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Right Half: Blueprint Buttons Stack */
+.bp-controls-col {
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.4vh, 14px);
+  width: 100%; max-width: 440px; justify-self: center;
+}
+.bp-status-strip {
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;
+}
+.bp-stat-chip {
+  flex: 1; min-width: 82px;
+  padding: 5px 9px; border-radius: 9px;
+  background: rgba(20, 17, 16, 0.88);
+  border: 2.5px solid #141110;
+  box-shadow: 0 3px 0 #141110;
+  color: #FFF8EB; font-size: clamp(11px, 1.3vw, 12.5px); font-weight: 800;
+  text-align: center; white-space: nowrap;
+}
+.bp-stat-chip.coin { color: #F7B538; }
+.bp-stat-chip.star { color: #6ee7b7; }
+.bp-stat-chip.day.friday { color: #fef08a; border-color: #F7B538; }
+
+.bp-buttons-stack {
+  display: flex; flex-direction: column; gap: clamp(9px, 1.8vh, 14px);
+}
+.bp-btn-row2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(9px, 1.8vh, 14px);
+}
+.bp-btn {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: clamp(10px, 2vh, 16px) 14px;
+  border-radius: 12px;
+  border: 3.5px solid #141110;
+  box-shadow: 0 5px 0 #141110;
+  font-size: clamp(14.5px, 2vw, 19px);
+  font-weight: 900; line-height: 1.2;
+  cursor: pointer; user-select: none;
+  transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.bp-btn.bp-gas {
+  background: var(--bp-gas-bg); color: var(--bp-gas-fg);
+  padding: clamp(13px, 2.5vh, 21px) 16px;
+  font-size: clamp(17px, 2.4vw, 22px);
+}
+.bp-btn.bp-mid { background: var(--bp-mid-bg); color: var(--bp-mid-fg); }
+.bp-btn.bp-util, .bp-btn.bp-shop {
+  background: var(--bp-util-bg); color: var(--bp-util-fg);
+  font-size: clamp(13.5px, 1.8vw, 17px);
+}
+.bp-btn.bp-shop {
+  box-shadow: 0 5px 0 #141110, inset 0 0 0 2px var(--bp-shop-accent);
+}
+.bp-shop-ico { color: var(--bp-shop-accent); font-size: 1.05em; }
+.bp-btn:hover, .bp-btn:focus-visible {
+  background: var(--bp-hover-bg); color: var(--bp-hover-fg);
+  box-shadow: 0 6px 0 #141110;
+  outline: none;
+}
+.bp-btn:hover .bp-shop-ico, .bp-btn:focus-visible .bp-shop-ico { color: var(--bp-hover-fg); }
+.bp-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #141110;
+  background: var(--bp-hover-bg); color: var(--bp-hover-fg);
+}
+
+/* Portrait & Compact Height Responsive Reflow */
+@media (max-aspect-ratio: 1 / 1), (max-width: 720px) and (orientation: portrait) {
+  .main-menu-backdrop {
+    background-image:
+      linear-gradient(to top, rgba(20, 17, 16, 0.78) 0%, rgba(20, 17, 16, 0.25) 48%, rgba(20, 17, 16, 0.04) 100%),
+      url('./assets/sprites/menu_garage_bg.webp?v=20261202p');
+    background-position: 34% bottom;
+    align-items: stretch; padding: 10px 14px 16px;
+  }
+  .bp-menu-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: end;
+    height: 100%; gap: 14px;
+  }
+  .bp-showcase-col { max-height: 46vh; padding-bottom: 0; justify-content: flex-end; }
+  .bp-rig-stage { width: min(390px, 92vw); }
+  .bp-controls-col { max-width: 420px; width: 100%; }
+  .bp-btn { padding: 10px 12px; font-size: 15px; }
+  .bp-btn.bp-gas { padding: 13px 14px; font-size: 17.5px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .bp-menu-layout { grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr); gap: 12px; }
+  .bp-showcase-col { max-height: 92vh; padding-bottom: 0; }
+  .bp-rig-stage { width: min(410px, 46vw); }
+  .bp-controls-col { gap: 6px; }
+  .bp-buttons-stack, .bp-btn-row2 { gap: 6px; }
+  .bp-btn { padding: 7px 10px; font-size: 13.5px; border-width: 3px; box-shadow: 0 4px 0 #141110; }
+  .bp-btn.bp-gas { padding: 9px 12px; font-size: 15.5px; }
+}
+
+/* Shop & Settings Modals */
+.shop-box, .settings-box { width: min(640px, 95vw); }
+.shop-daily-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 11px 13px; border-radius: 13px; margin-bottom: 12px;
+  background: linear-gradient(135deg, rgba(247, 181, 56, 0.16), rgba(30, 41, 59, 0.92));
+  border: 1.5px solid rgba(247, 181, 56, 0.55);
+}
+.shop-daily-card h4 { font-size: 13.5px; color: #fde68a; margin-bottom: 2px; }
+.shop-daily-card p { font-size: 11px; color: #cbd5e1; }
+.shop-boosters-grid { display: flex; flex-direction: column; gap: 8px; }
+.shop-item-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: #162033; border: 1.5px solid rgba(100, 116, 139, 0.32);
+}
+.shop-item-row.active { border-color: rgba(56, 211, 159, 0.65); }
+.shop-item-info strong { display: block; font-size: 13px; color: #f8fafc; margin-bottom: 2px; }
+.shop-item-info span { font-size: 11px; color: #94a3b8; }
+
+.settings-section { margin-bottom: 14px; }
+.settings-section:last-child { margin-bottom: 0; }
+.settings-title { font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 7px; }
+.palette-picker-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+}
+.pal-opt-btn {
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-start;
+  padding: 9px 11px; border-radius: 11px; cursor: pointer;
+  background: #162033; border: 1.5px solid rgba(100, 116, 139, 0.38); color: #e2e8f0;
+  text-align: right;
+}
+.pal-opt-btn.active { border-color: #F7B538; background: rgba(247, 181, 56, 0.14); color: #fff; }
+.pal-swatches { display: flex; gap: 5px; }
+.pal-dot { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid #141110; }
+.settings-reset-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 11px;
+  background: #162033; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 11.5px; color: #cbd5e1;
+}
 
 /* Standard Modals */
 .modal-backdrop {

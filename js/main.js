@@ -3,15 +3,19 @@ import {
   applyEffectiveBikeConfig, setActiveLevelRuntime, spawnAt, stepPhysicsFrame
 } from './physics.js';
 import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js?v=20261202l';
-import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202m';
+import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202p';
 import { renderComicPanelVisual } from './comics.js';
 import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
-import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js?v=20261202n';
+import {
+  initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
+  setMenuPreviewMode, drawMenuBikeShowcase
+} from './renderer.js?v=20261202p';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
-  isLevelUnlocked, unlockAllLevels, recordLevelCompletion, resetSaveForNewPlayer
-} from './storage.js?v=20261202l';
+  isLevelUnlocked, unlockAllLevels, recordLevelCompletion, resetSaveForNewPlayer,
+  setMenuPalette, setTouchControlsMode, buyShopBooster, consumeActiveShopBoosters, claimDailyShopGift
+} from './storage.js?v=20261202p';
 import { stuntState, resetStunts, stepStuntsPhysics, stepStuntVisuals } from './stunts.js';
 
 let currentLevelDef = LEVELS[0];
@@ -38,7 +42,8 @@ function applyPlayerLoadout(levelDef = currentLevelDef) {
   const effective = computeEffectiveBikeConfig(
     bikeId,
     save.upgrades[bikeId],
-    save.pejmanPhase
+    save.pejmanPhase,
+    save.shopBoosters
   );
   // Road surface friction differentiation via config injection (never mutating physics.js)
   if (levelDef) {
@@ -60,11 +65,20 @@ function updateHUDVisibility(showGameplayHud) {
   const touchL = document.getElementById('touchLeft');
   const touchR = document.getElementById('touchRight');
   const keyHint = document.getElementById('keyHint');
+  const touchMode = getSave().touchControlsMode || 'auto';
   const disp = showGameplayHud ? '' : 'none';
   hud.style.display = disp;
   topRight.style.display = disp;
-  touchL.style.display = disp;
-  touchR.style.display = disp;
+  if (!showGameplayHud || touchMode === 'hidden') {
+    touchL.style.display = 'none';
+    touchR.style.display = 'none';
+  } else if (touchMode === 'always') {
+    touchL.style.display = 'flex';
+    touchR.style.display = 'flex';
+  } else {
+    touchL.style.display = '';
+    touchR.style.display = '';
+  }
   if (keyHint) keyHint.style.display = disp;
   if (!showGameplayHud) {
     document.getElementById('pendingBadge').style.display = 'none';
@@ -119,18 +133,19 @@ function closeAllModals() {
   document.querySelectorAll('.modal-backdrop, .main-menu-backdrop').forEach((m) => m.classList.remove('open'));
 }
 
-function openMainMenu() {
-  paused = true;
-  finishSlowMoTimer = 0;
-  clearInputs();
-  closeAllModals();
-  document.getElementById('crashBanner').classList.remove('show');
-  loadLevelPreview(LEVELS[0]);
-  setMenuPreviewMode(true);
-  snapCameraImmediate();
-  updateHUDVisibility(false);
+const mmModalEl = document.getElementById('mainMenuModal');
+const mmBikeCanvasEl = document.getElementById('mmBikeCanvas');
+const mmPejmanStandEl = document.getElementById('mmPejmanStand');
 
+function syncMainMenuShowcase() {
   const save = getSave();
+  mmModalEl.dataset.menuPalette = save.menuPalette || 'cinema';
+
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202p`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202p`)) {
+    mmPejmanStandEl.src = targetSrc;
+  }
+
   const weekday = getWeekdayLabel();
   const badge = document.getElementById('mmWeekdayBadge');
   badge.textContent = `📅 امروز: ${weekday}`;
@@ -145,13 +160,24 @@ function openMainMenu() {
   for (const lvl of LEVELS) {
     totalStars += save.levelProgress[lvl.id]?.stars || 0;
   }
-  document.getElementById('mmStarsVal').textContent = `⭐ ${totalStars} / ${LEVELS.length * 3} ستاره`;
+  document.getElementById('mmStarsVal').textContent = `⭐ ${totalStars} / ${LEVELS.length * 3}`;
 
-  document.getElementById('mmStorySub').textContent = weekday.includes('جمعه')
-    ? 'امروز جمعه است! رویداد دورهمی پیست آماده است 🏁'
-    : 'پنج‌شنبه کل‌کل با ممد ← جمعه دورهمی پیست!';
+  drawMenuBikeShowcase(mmBikeCanvasEl);
+}
 
-  document.getElementById('mainMenuModal').classList.add('open');
+function openMainMenu() {
+  paused = true;
+  finishSlowMoTimer = 0;
+  clearInputs();
+  closeAllModals();
+  document.getElementById('crashBanner').classList.remove('show');
+  loadLevelPreview(LEVELS[0]);
+  setMenuPreviewMode(true);
+  snapCameraImmediate();
+  updateHUDVisibility(false);
+
+  syncMainMenuShowcase();
+  mmModalEl.classList.add('open');
 }
 
 function openStageMenu(defaultTab = activeMenuTab) {
@@ -402,6 +428,7 @@ function handleStageFinished() {
 
   const nextUnlock = objectiveMet ? currentLevelDef.nextUnlockId : null;
   recordLevelCompletion(currentLevelDef.id, stars, t, totalEarned, nextUnlock);
+  if (objectiveMet) consumeActiveShopBoosters();
 
   const showOutroAndResult = () => {
     updateHUDVisibility(false);
@@ -541,10 +568,134 @@ function restartFullStage() {
   startLevel(currentLevelDef, false);
 }
 
+const SHOP_BOOSTERS = [
+  { key: 'superFuel',    title: '⛽ بنزین سوپر اکتان',         desc: '۱۰٪ گشتاور و شتاب بیشتر روی سربالایی‌ها تا برد بعدی', cost: 80 },
+  { key: 'proGrip',      title: '🛞 اسپری چسبندگی لاستیک',     desc: '۱۵٪ چسبندگی بهتر روی خاک و آسفالت تا برد بعدی',     cost: 90 },
+  { key: 'wheelieBoost', title: '🔥 تقویت تک‌چرخ و سقف سرعت',  desc: '۱۰٪ قدرت تک‌چرخ بیشتر و ۵٪ سقف سرعت تا برد بعدی',   cost: 110 }
+];
+
+const PALETTE_DEFS = [
+  { id: 'cinema',    label: '۱. گاراژی و سینمایی (پیش‌فرض)', dots: ['#D63229', '#23201E', '#36302C', '#F7B538'] },
+  { id: 'psycho',    label: '۲. زرد «کله‌خراب» و مشکی',     dots: ['#FFC700', '#1A1A1D', '#1E4E79', '#E63946'] },
+  { id: 'turquoise', label: '۳. فیروزه‌ای و آجری',           dots: ['#E05A2B', '#135D66', '#162635', '#F4A261'] }
+];
+
+const TOUCH_MODES = [
+  { id: 'auto',   label: 'خودکار (موبایل/لمسی)' },
+  { id: 'always', label: 'همیشه نمایش داده شود' },
+  { id: 'hidden', label: 'مخفی (فقط کیبورد)' }
+];
+
+function renderShop() {
+  const save = getSave();
+  document.getElementById('shopWalletInfo').textContent = `موجودی: ${save.coins} سکه | ${getWeekdayLabel()}`;
+  const giftClaimed = save.dailyGiftDayIndex === save.weekdayIndex;
+  const dailyEl = document.getElementById('shopDailyCard');
+  dailyEl.innerHTML = `
+    <div>
+      <h4>🎁 هدیه روزانه ${getWeekdayLabel()}</h4>
+      <p>هر روز با سر زدن به فروشگاه گاراژ، ۱۵۰ سکه رایگان دریافت کن!</p>
+    </div>
+    <button id="btnClaimDaily" class="primary-btn" type="button" ${giftClaimed ? 'disabled' : ''}>
+      ${giftClaimed ? 'دریافت شد ✓' : 'دریافت +۱۵۰ 🪙'}
+    </button>
+  `;
+  dailyEl.querySelector('#btnClaimDaily').addEventListener('click', () => {
+    if (claimDailyShopGift(150)) renderShop();
+  });
+
+  const gridEl = document.getElementById('shopBoostersGrid');
+  gridEl.innerHTML = '';
+  for (const item of SHOP_BOOSTERS) {
+    const owned = Boolean(save.shopBoosters?.[item.key]);
+    const row = document.createElement('div');
+    row.className = `shop-item-row ${owned ? 'active' : ''}`;
+    row.innerHTML = `
+      <div class="shop-item-info">
+        <strong>${item.title}</strong>
+        <span>${item.desc}</span>
+      </div>
+      <button class="primary-btn" type="button" ${(owned || save.coins < item.cost) ? 'disabled' : ''}>
+        ${owned ? 'فعال ✓' : `${item.cost} 🪙`}
+      </button>
+    `;
+    row.querySelector('button').addEventListener('click', () => {
+      if (buyShopBooster(item.key, item.cost)) {
+        applyPlayerLoadout(currentLevelDef);
+        renderShop();
+      }
+    });
+    gridEl.appendChild(row);
+  }
+}
+
+function openShopModal() {
+  paused = true;
+  clearInputs();
+  closeAllModals();
+  updateHUDVisibility(false);
+  renderShop();
+  document.getElementById('shopModal').classList.add('open');
+}
+
+function renderSettings() {
+  const save = getSave();
+  const palEl = document.getElementById('palettePickerGrid');
+  palEl.innerHTML = '';
+  for (const pal of PALETTE_DEFS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `pal-opt-btn ${save.menuPalette === pal.id ? 'active' : ''}`;
+    btn.innerHTML = `
+      <strong style="font-size:12px;">${pal.label}</strong>
+      <span class="pal-swatches">${pal.dots.map((c) => `<i class="pal-dot" style="background:${c}"></i>`).join('')}</span>
+    `;
+    btn.addEventListener('click', () => {
+      setMenuPalette(pal.id);
+      mmModalEl.dataset.menuPalette = pal.id;
+      renderSettings();
+    });
+    palEl.appendChild(btn);
+  }
+
+  const touchEl = document.getElementById('touchModeRow');
+  touchEl.innerHTML = '';
+  for (const tm of TOUCH_MODES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `pal-opt-btn ${save.touchControlsMode === tm.id ? 'active' : ''}`;
+    btn.innerHTML = `<strong style="font-size:12px;">${tm.label}</strong>`;
+    btn.addEventListener('click', () => {
+      setTouchControlsMode(tm.id);
+      renderSettings();
+    });
+    touchEl.appendChild(btn);
+  }
+}
+
+function openSettingsModal() {
+  paused = true;
+  clearInputs();
+  closeAllModals();
+  updateHUDVisibility(false);
+  renderSettings();
+  document.getElementById('settingsModal').classList.add('open');
+}
+
 // Navigation Listeners
-document.getElementById('btnMainStandard').addEventListener('click', () => openStageMenu('standard'));
-document.getElementById('btnMainStory').addEventListener('click', () => openStageMenu('story'));
+document.getElementById('btnMainGas').addEventListener('click', () => openStageMenu('standard'));
+document.getElementById('btnMainLife').addEventListener('click', () => openStageMenu('story'));
 document.getElementById('btnMainGarage').addEventListener('click', openGarageModal);
+document.getElementById('btnMainShop').addEventListener('click', openShopModal);
+document.getElementById('btnMainSettings').addEventListener('click', openSettingsModal);
+
+document.getElementById('btnCloseShop').addEventListener('click', openMainMenu);
+document.getElementById('btnShopToGarage').addEventListener('click', openGarageModal);
+document.getElementById('btnCloseSettings').addEventListener('click', openMainMenu);
+document.getElementById('btnSettingsReset').addEventListener('click', () => {
+  resetSaveForNewPlayer();
+  openMainMenu();
+});
 
 document.getElementById('btnHome').addEventListener('click', openMainMenu);
 document.getElementById('btnGarage').addEventListener('click', openGarageModal);
@@ -809,6 +960,9 @@ function gameLoop(nowMs) {
 
   updateHUD();
   renderFrame(rawDt, nowMs, debugMode);
+  if (mmModalEl.classList.contains('open')) {
+    drawMenuBikeShowcase(mmBikeCanvasEl);
+  }
   requestAnimationFrame(gameLoop);
 }
 
