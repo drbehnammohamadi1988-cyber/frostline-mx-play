@@ -1505,9 +1505,17 @@ export function renderFrame(frameDt, nowMs, debugMode) {
 
   const rig = solveRearGeometry(suspState.alphaRear);
   drawRearSuspensionSkin(rig);
-  const upperForkDrawn = drawFrontForkUpperSprite();
-  drawChassisSkin();
-  drawFrontForkSkin(upperForkDrawn);
+  const fSpec = BIKE_SPRITE_SPECS[activeConfig.skin]
+    ? FORK_SPRITE_SPECS[BIKE_SPRITE_SPECS[activeConfig.skin].forkType]
+    : null;
+  if (fSpec?.drawBehindChassis) {
+    drawFrontForkSkin(false);
+    drawChassisSkin();
+  } else {
+    const upperForkDrawn = drawFrontForkUpperSprite();
+    drawChassisSkin();
+    drawFrontForkSkin(upperForkDrawn);
+  }
 
   if (!riderState.crashed) {
     for (const id of RIDER_DRAW_ORDER) drawRiderSegmentVisual(RIDER_BY_ID[id]);

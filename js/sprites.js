@@ -112,8 +112,9 @@ export const FORK_SPRITE_SPECS = {
     lowerAxleU: 0.500,
     lowerAxleV: 0.895,
     fenderArchSpanV: 0.750,
-    fenderClearanceU: 5.0,
-    lowerWidthScale: 0.90
+    fenderClearanceU: 4.0,
+    lowerWidthScale: 0.88,
+    drawBehindChassis: true
   },
   apache: {
     upperKey: 'urban_fork_upper',
