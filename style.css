@@ -173,15 +173,15 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .crash-card p { color: #cbd5e1; font-size: 12px; margin-bottom: 14px; }
 
 /* =========================================================================
-   MAIN MENU OVERLAY (Blueprint Layout + 3 Exact Comic Palettes)
+   MAIN MENU OVERLAY (Blueprint Layout + 9-Slice Riveted Metal Plate Buttons)
    ========================================================================= */
 .main-menu-backdrop {
   position: fixed; inset: 0; z-index: 48; display: none;
   align-items: center; justify-content: center;
   background-color: #141110;
   background-image:
-    linear-gradient(to left, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.22) 48%, rgba(20, 17, 16, 0.08) 100%),
-    url('./assets/sprites/menu_garage_bg.webp?v=20261202p');
+    linear-gradient(to left, rgba(20, 17, 16, 0.42) 0%, rgba(20, 17, 16, 0.16) 48%, rgba(20, 17, 16, 0.05) 100%),
+    url('./assets/sprites/menu_garage_bg.webp?v=20261202q');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -190,33 +190,6 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   overflow: hidden;
 }
 .main-menu-backdrop.open { display: flex; }
-
-/* Palette 1: گاراژی و سینمایی (پیش‌فرض) */
-.main-menu-backdrop[data-menu-palette="cinema"] {
-  --bp-gas-bg: #D63229; --bp-gas-fg: #FFF8EB;
-  --bp-mid-bg: #23201E; --bp-mid-fg: #F5EBD6;
-  --bp-util-bg: #36302C; --bp-util-fg: #E6DCC8;
-  --bp-shop-accent: #F7B538;
-  --bp-hover-bg: #F7B538; --bp-hover-fg: #141110;
-}
-
-/* Palette 2: زرد «کله‌خراب» و مشکی */
-.main-menu-backdrop[data-menu-palette="psycho"] {
-  --bp-gas-bg: #FFC700; --bp-gas-fg: #121212;
-  --bp-mid-bg: #1A1A1D; --bp-mid-fg: #F4F4F5;
-  --bp-util-bg: #1E4E79; --bp-util-fg: #FFFFFF;
-  --bp-shop-accent: #FFC700;
-  --bp-hover-bg: #E63946; --bp-hover-fg: #FFFFFF;
-}
-
-/* Palette 3: فیروزه‌ای و آجری */
-.main-menu-backdrop[data-menu-palette="turquoise"] {
-  --bp-gas-bg: #E05A2B; --bp-gas-fg: #FFF9EE;
-  --bp-mid-bg: #135D66; --bp-mid-fg: #FAF3E0;
-  --bp-util-bg: #162635; --bp-util-fg: #E2E8F0;
-  --bp-shop-accent: #F4A261;
-  --bp-hover-bg: #F4A261; --bp-hover-fg: #171210;
-}
 
 .bp-menu-layout {
   width: min(1180px, 100%);
@@ -267,26 +240,11 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   text-align: center; white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* Right Half: Blueprint Buttons Stack */
+/* Right Half: Blueprint Metal Plaque Buttons Stack */
 .bp-controls-col {
-  display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.4vh, 14px);
+  display: flex; flex-direction: column; justify-content: center;
   width: 100%; max-width: 440px; justify-self: center;
 }
-.bp-status-strip {
-  display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;
-}
-.bp-stat-chip {
-  flex: 1; min-width: 82px;
-  padding: 5px 9px; border-radius: 9px;
-  background: rgba(20, 17, 16, 0.88);
-  border: 2.5px solid #141110;
-  box-shadow: 0 3px 0 #141110;
-  color: #FFF8EB; font-size: clamp(11px, 1.3vw, 12.5px); font-weight: 800;
-  text-align: center; white-space: nowrap;
-}
-.bp-stat-chip.coin { color: #F7B538; }
-.bp-stat-chip.star { color: #6ee7b7; }
-.bp-stat-chip.day.friday { color: #fef08a; border-color: #F7B538; }
 
 .bp-buttons-stack {
   display: flex; flex-direction: column; gap: clamp(9px, 1.8vh, 14px);
@@ -296,48 +254,51 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 }
 .bp-btn {
   width: 100%;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: clamp(10px, 2vh, 16px) 14px;
-  border-radius: 12px;
-  border: 3.5px solid #141110;
-  box-shadow: 0 5px 0 #141110;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: clamp(16px, 2.7vh, 21px) clamp(18px, 2.8vw, 24px);
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261202q');
+  border-image-slice: 104 118 104 118 fill;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 5px 0 #141110);
+  padding: 2px 6px;
+  min-height: clamp(56px, 9.8vh, 72px);
+  color: #FFF8EB;
+  text-shadow: 0 2px 0 #141110, 0 0 8px rgba(10, 14, 18, 0.45);
   font-size: clamp(14.5px, 2vw, 19px);
-  font-weight: 900; line-height: 1.2;
+  font-weight: 900; line-height: 1.15;
   cursor: pointer; user-select: none;
-  transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: transform 0.09s ease, filter 0.12s ease;
 }
 .bp-btn.bp-gas {
-  background: var(--bp-gas-bg); color: var(--bp-gas-fg);
-  padding: clamp(13px, 2.5vh, 21px) 16px;
-  font-size: clamp(17px, 2.4vw, 22px);
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261202q');
+  border-image-slice: 106 118 106 118 fill;
+  min-height: clamp(66px, 11.6vh, 84px);
+  color: #141110;
+  text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.55);
+  font-size: clamp(17.5px, 2.45vw, 22.5px);
 }
-.bp-btn.bp-mid { background: var(--bp-mid-bg); color: var(--bp-mid-fg); }
 .bp-btn.bp-util, .bp-btn.bp-shop {
-  background: var(--bp-util-bg); color: var(--bp-util-fg);
   font-size: clamp(13.5px, 1.8vw, 17px);
 }
-.bp-btn.bp-shop {
-  box-shadow: 0 5px 0 #141110, inset 0 0 0 2px var(--bp-shop-accent);
-}
-.bp-shop-ico { color: var(--bp-shop-accent); font-size: 1.05em; }
 .bp-btn:hover, .bp-btn:focus-visible {
-  background: var(--bp-hover-bg); color: var(--bp-hover-fg);
-  box-shadow: 0 6px 0 #141110;
+  filter: drop-shadow(0 6px 0 #141110) brightness(1.09) saturate(1.06);
+  transform: translateY(-1px);
   outline: none;
 }
-.bp-btn:hover .bp-shop-ico, .bp-btn:focus-visible .bp-shop-ico { color: var(--bp-hover-fg); }
 .bp-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #141110;
-  background: var(--bp-hover-bg); color: var(--bp-hover-fg);
+  filter: drop-shadow(0 2px 0 #141110) brightness(0.95);
 }
 
 /* Portrait & Compact Height Responsive Reflow */
 @media (max-aspect-ratio: 1 / 1), (max-width: 720px) and (orientation: portrait) {
   .main-menu-backdrop {
     background-image:
-      linear-gradient(to top, rgba(20, 17, 16, 0.78) 0%, rgba(20, 17, 16, 0.25) 48%, rgba(20, 17, 16, 0.04) 100%),
-      url('./assets/sprites/menu_garage_bg.webp?v=20261202p');
+      linear-gradient(to top, rgba(20, 17, 16, 0.65) 0%, rgba(20, 17, 16, 0.20) 48%, rgba(20, 17, 16, 0.04) 100%),
+      url('./assets/sprites/menu_garage_bg.webp?v=20261202q');
     background-position: 34% bottom;
     align-items: stretch; padding: 10px 14px 16px;
   }
@@ -350,17 +311,31 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bp-showcase-col { max-height: 46vh; padding-bottom: 0; justify-content: flex-end; }
   .bp-rig-stage { width: min(390px, 92vw); }
   .bp-controls-col { max-width: 420px; width: 100%; }
-  .bp-btn { padding: 10px 12px; font-size: 15px; }
-  .bp-btn.bp-gas { padding: 13px 14px; font-size: 17.5px; }
+  .bp-btn {
+    min-height: 54px;
+    border-width: 15px 18px;
+    font-size: 15px;
+  }
+  .bp-btn.bp-gas {
+    min-height: 62px;
+    font-size: 18px;
+  }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .bp-menu-layout { grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr); gap: 12px; }
   .bp-showcase-col { max-height: 92vh; padding-bottom: 0; }
   .bp-rig-stage { width: min(410px, 46vw); }
-  .bp-controls-col { gap: 6px; }
   .bp-buttons-stack, .bp-btn-row2 { gap: 6px; }
-  .bp-btn { padding: 7px 10px; font-size: 13.5px; border-width: 3px; box-shadow: 0 4px 0 #141110; }
-  .bp-btn.bp-gas { padding: 9px 12px; font-size: 15.5px; }
+  .bp-btn {
+    min-height: 44px;
+    border-width: 12px 15px;
+    font-size: 13.5px;
+    filter: drop-shadow(0 4px 0 #141110);
+  }
+  .bp-btn.bp-gas {
+    min-height: 52px;
+    font-size: 16px;
+  }
 }
 
 /* Shop & Settings Modals */

@@ -17,7 +17,8 @@ const SPRITE_KEYS = [
   'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot',
   'pejman4_head', 'pejman4_torso', 'pejman4_upperArm', 'pejman4_forearm',
   'pejman4_pelvis', 'pejman4_thigh', 'pejman4_shin', 'pejman4_boot',
-  'menu_garage_bg', 'pejman_menu_1', 'pejman_menu_2', 'pejman_menu_3', 'pejman_menu_4'
+  'menu_garage_bg', 'pejman_menu_1', 'pejman_menu_2', 'pejman_menu_3', 'pejman_menu_4',
+  'btn_plate_gold', 'btn_plate_teal'
 ];
 
 export const MENU_PEJMAN_KEYS = {
@@ -27,7 +28,7 @@ export const MENU_PEJMAN_KEYS = {
   4: 'pejman_menu_4'
 };
 
-const SPRITE_VERSION = '20261202p';
+const SPRITE_VERSION = '20261202q';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 

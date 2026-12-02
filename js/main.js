@@ -9,12 +9,12 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261202p';
+} from './renderer.js?v=20261202q';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
   isLevelUnlocked, unlockAllLevels, recordLevelCompletion, resetSaveForNewPlayer,
-  setMenuPalette, setTouchControlsMode, buyShopBooster, consumeActiveShopBoosters, claimDailyShopGift
+  setTouchControlsMode, buyShopBooster, consumeActiveShopBoosters, claimDailyShopGift
 } from './storage.js?v=20261202p';
 import { stuntState, resetStunts, stepStuntsPhysics, stepStuntVisuals } from './stunts.js';
 
@@ -139,28 +139,15 @@ const mmPejmanStandEl = document.getElementById('mmPejmanStand');
 
 function syncMainMenuShowcase() {
   const save = getSave();
-  mmModalEl.dataset.menuPalette = save.menuPalette || 'cinema';
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202p`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202p`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202q`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202q`)) {
     mmPejmanStandEl.src = targetSrc;
   }
-
-  const weekday = getWeekdayLabel();
-  const badge = document.getElementById('mmWeekdayBadge');
-  badge.textContent = `📅 امروز: ${weekday}`;
-  badge.classList.toggle('friday', weekday.includes('جمعه'));
 
   const bp = getBikePreset(save.selectedBike);
   const ph = PEJMAN_PHASES[save.pejmanPhase];
   document.getElementById('mmLoadoutLine').textContent = `${bp.name} · ${ph.title}`;
-  document.getElementById('mmCoinsVal').textContent = String(save.coins);
-
-  let totalStars = 0;
-  for (const lvl of LEVELS) {
-    totalStars += save.levelProgress[lvl.id]?.stars || 0;
-  }
-  document.getElementById('mmStarsVal').textContent = `⭐ ${totalStars} / ${LEVELS.length * 3}`;
 
   drawMenuBikeShowcase(mmBikeCanvasEl);
 }
@@ -574,12 +561,6 @@ const SHOP_BOOSTERS = [
   { key: 'wheelieBoost', title: '🔥 تقویت تک‌چرخ و سقف سرعت',  desc: '۱۰٪ قدرت تک‌چرخ بیشتر و ۵٪ سقف سرعت تا برد بعدی',   cost: 110 }
 ];
 
-const PALETTE_DEFS = [
-  { id: 'cinema',    label: '۱. گاراژی و سینمایی (پیش‌فرض)', dots: ['#D63229', '#23201E', '#36302C', '#F7B538'] },
-  { id: 'psycho',    label: '۲. زرد «کله‌خراب» و مشکی',     dots: ['#FFC700', '#1A1A1D', '#1E4E79', '#E63946'] },
-  { id: 'turquoise', label: '۳. فیروزه‌ای و آجری',           dots: ['#E05A2B', '#135D66', '#162635', '#F4A261'] }
-];
-
 const TOUCH_MODES = [
   { id: 'auto',   label: 'خودکار (موبایل/لمسی)' },
   { id: 'always', label: 'همیشه نمایش داده شود' },
@@ -640,24 +621,6 @@ function openShopModal() {
 
 function renderSettings() {
   const save = getSave();
-  const palEl = document.getElementById('palettePickerGrid');
-  palEl.innerHTML = '';
-  for (const pal of PALETTE_DEFS) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `pal-opt-btn ${save.menuPalette === pal.id ? 'active' : ''}`;
-    btn.innerHTML = `
-      <strong style="font-size:12px;">${pal.label}</strong>
-      <span class="pal-swatches">${pal.dots.map((c) => `<i class="pal-dot" style="background:${c}"></i>`).join('')}</span>
-    `;
-    btn.addEventListener('click', () => {
-      setMenuPalette(pal.id);
-      mmModalEl.dataset.menuPalette = pal.id;
-      renderSettings();
-    });
-    palEl.appendChild(btn);
-  }
-
   const touchEl = document.getElementById('touchModeRow');
   touchEl.innerHTML = '';
   for (const tm of TOUCH_MODES) {

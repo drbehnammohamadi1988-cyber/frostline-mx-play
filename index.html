@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>پژمان تک‌چرخ — Pejman Tak-Charkh</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30'%3E🏍️%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261202p" />
+  <link rel="stylesheet" href="./style.css?v=20261202q" />
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -92,37 +92,28 @@
     </div>
   </div>
 
-  <!-- MAIN MENU OVERLAY (Blueprint Layout: Garage Showcase Left, Action Buttons Right) -->
-  <div id="mainMenuModal" class="main-menu-backdrop open" data-menu-palette="cinema" dir="ltr">
+  <!-- MAIN MENU OVERLAY (Blueprint Layout: Garage Showcase Left, Metal Plaque Buttons Right) -->
+  <div id="mainMenuModal" class="main-menu-backdrop open" dir="ltr">
     <div class="bp-menu-layout">
       <!-- LEFT HALF: Parked Bike ("موتور پژمان") + Standing Pejman ("پژمان تک چرخ") -->
       <div class="bp-showcase-col">
         <div class="bp-rig-stage">
           <canvas id="mmBikeCanvas" width="600" height="340" aria-label="موتور پژمان"></canvas>
           <div class="bp-pejman-shadow"></div>
-          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261202p" alt="پژمان تک‌چرخ" />
+          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261202q" alt="پژمان تک‌چرخ" />
         </div>
         <div class="bp-loadout-pill" id="mmLoadoutLine" dir="rtl">هوندا CG 125 · فاز ۱: پژمان فابریک (تپل)</div>
       </div>
 
-      <!-- RIGHT HALF: Blueprint UI Button Stack -->
+      <!-- RIGHT HALF: Blueprint UI Button Stack (Riveted Metal Plaques, Top Counters Removed) -->
       <div class="bp-controls-col" dir="rtl">
-        <div class="bp-status-strip">
-          <span class="bp-stat-chip day" id="mmWeekdayBadge">📅 امروز: شنبه</span>
-          <span class="bp-stat-chip coin">🪙 <b id="mmCoinsVal">80</b></span>
-          <span class="bp-stat-chip star" id="mmStarsVal">⭐ 0 / 15</span>
-        </div>
-
         <div class="bp-buttons-stack">
           <button id="btnMainGas" class="bp-btn bp-gas" type="button">شروع گاز دادن</button>
           <button id="btnMainLife" class="bp-btn bp-mid" type="button">زندگی پژمان تک چرخ</button>
           <button id="btnMainGarage" class="bp-btn bp-mid" type="button">گاراژ</button>
           <div class="bp-btn-row2" dir="ltr">
             <button id="btnMainSettings" class="bp-btn bp-util" type="button" dir="rtl">تنظیمات</button>
-            <button id="btnMainShop" class="bp-btn bp-shop" type="button" dir="rtl">
-              <span class="bp-shop-ico">🛒</span>
-              <span>فروشگاه</span>
-            </button>
+            <button id="btnMainShop" class="bp-btn bp-shop" type="button" dir="rtl">فروشگاه</button>
           </div>
         </div>
       </div>
@@ -238,7 +229,7 @@
       <div class="modal-header">
         <div>
           <h2>⚙️ تنظیمات</h2>
-          <span class="sub-info">پالت رنگ منو، کنترل لمسی و مدیریت ذخیره</span>
+          <span class="sub-info">کنترل لمسی صفحه و مدیریت ذخیره</span>
         </div>
         <div class="modal-header-actions">
           <button id="btnCloseSettings" class="close-btn" type="button">بستن</button>
@@ -246,17 +237,12 @@
       </div>
 
       <div class="settings-section">
-        <div class="settings-title">۱. پالت رنگ منوی اول</div>
-        <div id="palettePickerGrid" class="palette-picker-grid"></div>
-      </div>
-
-      <div class="settings-section">
-        <div class="settings-title">۲. دکمه‌های لمسی روی صفحه</div>
+        <div class="settings-title">۱. دکمه‌های لمسی روی صفحه</div>
         <div id="touchModeRow" class="palette-picker-grid"></div>
       </div>
 
       <div class="settings-section">
-        <div class="settings-title">۳. بازنشانی بازی</div>
+        <div class="settings-title">۲. بازنشانی بازی</div>
         <div class="settings-reset-row">
           <span>شروع دوباره با سی‌جی ۱۲۵ فابریک و فاز ۱</span>
           <button id="btnSettingsReset" class="secondary-btn" type="button" style="border-color:rgba(239,68,68,0.6);color:#fca5a5;">ریست ذخیره</button>
@@ -269,6 +255,6 @@
     D/→ Gas · A/← Brake/Stoppie · W/↑ Back · S/↓ Fwd · Space Hop · R Restart · B Skeleton
   </div>
 
-  <script type="module" src="./js/main.js?v=20261202p"></script>
+  <script type="module" src="./js/main.js?v=20261202q"></script>
 </body>
 </html>
