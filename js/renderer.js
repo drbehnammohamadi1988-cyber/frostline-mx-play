@@ -471,6 +471,247 @@ function drawFrontForkSkin(upperAlreadyDrawn = false) {
   ctx.restore();
 }
 
+function drawScooterChassisDesign(A, pal, engUpgraded, chasUpgraded) {
+  const sx = A.seat.x, sy = A.seat.y;
+  const hx = A.headTube.x, hy = A.headTube.y;
+  const bx = A.handlebars.x, by = A.handlebars.y;
+  const fx = A.footpegs.x, fy = A.footpegs.y;
+  const px = A.swingarmPivot.x, py = A.swingarmPivot.y;
+
+  const pLight = pal?.bodyLight || '#f8fafc';
+  const pShade = pal?.bodyShade || '#cbd5e1';
+  const pInner = pal?.innerShield || '#334155';
+  const pSeat = pal?.seatDark || '#1e293b';
+  const pStripe = pal?.stripePrimary || '#dc2626';
+  const pAccent = pal?.stripeAccent || '#334155';
+  const outline = '#0f172a';
+
+  // 1. Rear mudflap behind rear wheel
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  ctx.moveTo(sx - 92, sy + 30);
+  ctx.quadraticCurveTo(sx - 118, sy + 56, sx - 134, sy + 88);
+  ctx.lineTo(sx - 116, sy + 92);
+  ctx.quadraticCurveTo(sx - 98, sy + 64, sx - 72, sy + 44);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // 2. Sculpted rear grab rail & tail lamp cluster
+  ctx.fillStyle = '#e2e8f0';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.9;
+  ctx.beginPath();
+  ctx.moveTo(sx - 102, sy - 16);
+  ctx.quadraticCurveTo(sx - 82, sy - 24, sx - 58, sy - 10);
+  ctx.lineTo(sx - 66, sy - 2);
+  ctx.quadraticCurveTo(sx - 84, sy - 12, sx - 100, sy - 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.beginPath();
+  ctx.moveTo(sx - 122, sy + 2);
+  ctx.lineTo(sx - 96, sy + 6);
+  ctx.lineTo(sx - 92, sy + 24);
+  ctx.lineTo(sx - 116, sy + 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(sx - 114, sy + 8, 12, 5);
+
+  // 3. Matte charcoal inner leg-shield, knee glovebox, and textured floorboard mat
+  ctx.fillStyle = pInner;
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  ctx.moveTo(hx - 24, hy + 2);
+  ctx.lineTo(hx + 2, hy + 8);
+  ctx.lineTo(hx + 4, hy + 68);
+  ctx.quadraticCurveTo(fx + 22, fy + 2, fx + 12, fy + 6);
+  ctx.lineTo(px + 4, py + 4);
+  ctx.lineTo(px - 4, py - 12);
+  ctx.lineTo(fx - 2, fy - 4);
+  ctx.quadraticCurveTo(fx + 10, hy + 52, hx - 20, hy + 12);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(px + 12, fy + 1, fx - px + 4, 5);
+
+  // 4. Sweeping Pearl-White TVS Wego rear cowl + floorboard lower rocker panel
+  const bodyGrad = ctx.createLinearGradient(0, sy - 20, 0, py + 24);
+  bodyGrad.addColorStop(0, pLight);
+  bodyGrad.addColorStop(0.65, '#e2e8f0');
+  bodyGrad.addColorStop(1, pShade);
+  ctx.fillStyle = bodyGrad;
+  ctx.strokeStyle = chasUpgraded ? '#f59e0b' : outline;
+  ctx.lineWidth = chasUpgraded ? 2.4 : 2.2;
+  ctx.beginPath();
+  ctx.moveTo(sx - 114, sy + 4);
+  ctx.lineTo(sx + 68, sy + 18);
+  ctx.quadraticCurveTo(px + 34, py - 10, px + 42, py + 2);
+  ctx.lineTo(fx + 14, fy + 4);
+  ctx.quadraticCurveTo(fx + 32, fy + 4, fx + 44, fy - 12);
+  ctx.lineTo(fx + 38, fy + 14);
+  ctx.quadraticCurveTo(fx + 22, fy + 18, px + 8, py + 16);
+  ctx.lineTo(px - 10, py + 12);
+  ctx.quadraticCurveTo(px - 22, py - 24, sx - 64, sy + 52);
+  ctx.quadraticCurveTo(sx - 92, sy + 44, sx - 114, sy + 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Signature Wego red/charcoal side sport decal swoosh on rear cowl
+  ctx.fillStyle = pAccent;
+  ctx.beginPath();
+  ctx.moveTo(sx - 78, sy + 12);
+  ctx.lineTo(sx + 20, sy + 32);
+  ctx.lineTo(sx + 4, sy + 38);
+  ctx.lineTo(sx - 64, sy + 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = pStripe;
+  ctx.beginPath();
+  ctx.moveTo(sx - 68, sy + 10);
+  ctx.lineTo(sx + 30, sy + 30);
+  ctx.lineTo(sx + 16, sy + 33);
+  ctx.lineTo(sx - 56, sy + 16);
+  ctx.closePath();
+  ctx.fill();
+
+  // 5. Optional Engine L3+ Sport Heatshield Trim
+  if (engUpgraded) {
+    ctx.fillStyle = '#18181b';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(px - 88, py + 10, 62, 14, 6);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 6. Contoured Dark Charcoal Two-Tone Step-Up Saddle
+  const seatGrad = ctx.createLinearGradient(sx, sy - 18, sx, sy + 28);
+  seatGrad.addColorStop(0, '#334155');
+  seatGrad.addColorStop(0.5, pSeat);
+  seatGrad.addColorStop(1, '#0f172a');
+  ctx.fillStyle = seatGrad;
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 2.1;
+  ctx.beginPath();
+  ctx.moveTo(sx - 92, sy - 10);
+  ctx.quadraticCurveTo(sx - 18, sy - 2, sx + 52, sy - 6);
+  ctx.quadraticCurveTo(sx + 76, sy - 4, sx + 74, sy + 20);
+  ctx.quadraticCurveTo(sx + 58, sy + 32, sx - 86, sy + 4);
+  ctx.quadraticCurveTo(sx - 102, sy - 2, sx - 92, sy - 10);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(sx - 80, sy - 4);
+  ctx.quadraticCurveTo(sx, sy + 4, sx + 64, sy + 2);
+  ctx.stroke();
+
+  // 7. Swept Pearl-White TVS Wego Front Apron / Leg-Shield Nose
+  const apronGrad = ctx.createLinearGradient(hx - 20, hy, hx + 50, fy);
+  apronGrad.addColorStop(0, pLight);
+  apronGrad.addColorStop(0.75, '#e2e8f0');
+  apronGrad.addColorStop(1, pShade);
+  ctx.fillStyle = apronGrad;
+  ctx.strokeStyle = chasUpgraded ? '#f59e0b' : outline;
+  ctx.lineWidth = chasUpgraded ? 2.4 : 2.2;
+  ctx.beginPath();
+  ctx.moveTo(hx - 14, hy - 14);
+  ctx.lineTo(hx + 16, hy + 4);
+  ctx.quadraticCurveTo(hx + 52, hy + 38, hx + 52, hy + 72);
+  ctx.quadraticCurveTo(hx + 34, hy + 92, fx + 40, fy - 12);
+  ctx.lineTo(fx + 26, fy - 12);
+  ctx.quadraticCurveTo(hx + 22, hy + 60, hx - 8, hy + 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Front nose indicator prism + subtle red sport stripe
+  ctx.fillStyle = '#e2e8f0';
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(hx + 8, hy + 14);
+  ctx.lineTo(hx + 40, hy + 42);
+  ctx.lineTo(hx + 28, hy + 44);
+  ctx.lineTo(hx + 2, hy + 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = pStripe;
+  ctx.beginPath();
+  ctx.moveTo(hx + 2, hy + 8);
+  ctx.lineTo(hx + 28, hy + 24);
+  ctx.lineTo(hx + 22, hy + 26);
+  ctx.lineTo(hx - 2, hy + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  // 8. Upright Handlebar Cowl + Swept Clear Headlight + Rearview Mirror
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(bx - 2, by - 4);
+  ctx.lineTo(bx - 12, by - 36);
+  ctx.stroke();
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  ctx.ellipse(bx - 14, by - 41, 10, 7, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = pInner;
+  ctx.beginPath();
+  ctx.moveTo(bx - 12, by - 8);
+  ctx.lineTo(bx + 18, by - 14);
+  ctx.lineTo(hx + 6, hy - 8);
+  ctx.lineTo(hx - 14, hy - 6);
+  ctx.quadraticCurveTo(bx - 16, by + 10, bx - 12, by - 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = pLight;
+  ctx.beginPath();
+  ctx.moveTo(bx - 8, by - 14);
+  ctx.quadraticCurveTo(bx + 24, by - 22, bx + 44, by - 4);
+  ctx.quadraticCurveTo(bx + 42, by + 18, hx + 6, hy - 8);
+  ctx.lineTo(bx - 4, by + 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const lampGrad = ctx.createLinearGradient(bx + 24, by - 10, bx + 48, by + 12);
+  lampGrad.addColorStop(0, '#f8fafc');
+  lampGrad.addColorStop(1, '#fef08a');
+  ctx.fillStyle = lampGrad;
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(bx + 26, by - 12);
+  ctx.quadraticCurveTo(bx + 48, by - 4, bx + 46, by + 14);
+  ctx.lineTo(bx + 26, by + 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+}
+
 function drawChassisSkin() {
   const A = RIG.anchorsDesign;
   const skin = activeConfig.skin;
@@ -579,30 +820,15 @@ function drawChassisSkin() {
     drawTubeDesign(A.headTube.x - 4, A.headTube.y - 24, A.handlebars.x, A.handlebars.y, 6.5, '#cbd5e1', '#334155');
     ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#dc2626';
     ctx.beginPath(); ctx.moveTo(104, -84); ctx.lineTo(136, -62); ctx.lineTo(128, -36); ctx.lineTo(102, -46); ctx.closePath(); ctx.fill(); ctx.stroke();
-  } else if (skin === 'wego') {
-    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = chasUpgraded ? '#fbbf24' : '#64748b'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.roundRect(-42, 60, 126, 16, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#f8fafc';
-    ctx.beginPath(); ctx.moveTo(-148, -16); ctx.lineTo(-14, -22); ctx.lineTo(-6, 58); ctx.lineTo(-56, 58); ctx.quadraticCurveTo(-96, 14, -142, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (engUpgraded) {
-      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.roundRect(-132, 42, 74, 14, 6); ctx.fill(); ctx.stroke();
-    }
-    ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(-136, -4); ctx.lineTo(-24, 6); ctx.stroke();
-    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(76, -68); ctx.lineTo(106, -58); ctx.quadraticCurveTo(118, 2, 92, 60); ctx.lineTo(68, 60); ctx.quadraticCurveTo(78, 4, 66, -62); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#475569';
-    ctx.beginPath(); ctx.roundRect(-140, -34, 126, 20, [9, 9, 5, 5]); ctx.fill(); ctx.stroke();
-    drawTubeDesign(A.headTube.x - 4, A.headTube.y - 24, A.handlebars.x, A.handlebars.y, 6, '#94a3b8', '#334155');
-    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8';
-    ctx.beginPath(); ctx.roundRect(70, -104, 34, 24, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(100, -100, 6, 16);
+  } else if (skin === 'wego' || activeConfig.chassisStyle === 'scooter') {
+    drawScooterChassisDesign(A, activeConfig.chassisPalette, engUpgraded, chasUpgraded);
   }
 
   ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.arc(A.handlebars.x, A.handlebars.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(A.footpegs.x - 13, A.footpegs.y - 4.5, 26, 9, 4); ctx.fill(); ctx.stroke();
+  if (skin !== 'wego' && activeConfig.chassisStyle !== 'scooter') {
+    ctx.beginPath(); ctx.roundRect(A.footpegs.x - 13, A.footpegs.y - 4.5, 26, 9, 4); ctx.fill(); ctx.stroke();
+  }
 }
 
 // =========================================================================

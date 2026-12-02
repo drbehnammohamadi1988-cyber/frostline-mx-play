@@ -5,7 +5,7 @@
 // =========================================================================
 
 const SPRITE_KEYS = [
-  'cg125_chassis', 'wego_chassis', 'apache_chassis', 'mx450_chassis',
+  'cg125_chassis', 'apache_chassis', 'mx450_chassis',
   'cg125_wheel', 'wego_wheel', 'apache_wheel', 'mx450_wheel',
   'urban_fork_upper', 'urban_fork_lower', 'mx450_fork_upper', 'mx450_fork_lower',
   'urban_swingarm', 'wego_cvt', 'urban_shock', 'mx450_swingarm', 'mx450_shock',
@@ -52,12 +52,12 @@ export const BIKE_SPRITE_SPECS = {
     wheelCx: 0.4989,
     wheelCy: 0.4994,
     wheelOuterRNorm: 0.496,
-    chassisKey: 'wego_chassis',
+    chassisKey: null,
     p0Anchor: 'seat',
     p1Anchor: 'headTube',
     p0Uv: [0.290, 0.365],
     p1Uv: [0.865, 0.350],
-    forkType: 'urban',
+    forkType: 'wego',
     rearType: 'wego'
   },
   apache: {
@@ -100,6 +100,20 @@ export const FORK_SPRITE_SPECS = {
     lowerAxleV: 0.895,
     fenderArchSpanV: 0.750,
     fenderClearanceU: 9.0
+  },
+  wego: {
+    upperKey: 'urban_fork_upper',
+    upperPinU: 0.500,
+    upperPinV: 0.145,
+    upperBotV: 0.990,
+    upperExtraBotU: 16,
+    upperWidthScale: 0.88,
+    lowerKey: 'urban_fork_lower',
+    lowerAxleU: 0.500,
+    lowerAxleV: 0.895,
+    fenderArchSpanV: 0.750,
+    fenderClearanceU: 6.5,
+    lowerWidthScale: 0.94
   },
   apache: {
     upperKey: 'urban_fork_upper',

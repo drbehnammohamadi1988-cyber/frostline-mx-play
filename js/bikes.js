@@ -3,6 +3,7 @@ const DEG2RAD = Math.PI / 180;
 export const BIKE_ORDER = ['cg125', 'wego', 'apache', 'mx450'];
 
 // Future motorcycles (XL 125, Pulsar NS, Trial, Benelli, etc.) can register directly via registerBikePreset()
+// Future scooters can reuse createScooterChassisBlueprint() so ergonomics & step-through proportions stay consistent.
 export function getBikePreset(bikeId) {
   return BIKE_PRESETS[bikeId] || BIKE_PRESETS.cg125;
 }
@@ -11,6 +12,68 @@ export function registerBikePreset(preset) {
   if (!preset || !preset.id) return;
   BIKE_PRESETS[preset.id] = preset;
   if (!BIKE_ORDER.includes(preset.id)) BIKE_ORDER.push(preset.id);
+}
+
+/**
+ * Reference-calibrated step-through scooter chassis template (modeled on TVS Wego 110 profile).
+ * Future scooter presets should merge this blueprint (`...createScooterChassisBlueprint()`)
+ * and customize stats or `chassisPalette` overrides cleanly.
+ */
+export function createScooterChassisBlueprint(overrides = {}) {
+  const baseAnchors = {
+    headTube:      { x: 94,  y: -86 },
+    swingarmPivot: { x: -56, y: 44 },
+    shockTop:      { x: -126, y: -16 },
+    linkageLower:  { x: -56, y: 58 },
+    handlebars:    { x: 70,  y: -120 },
+    seat:          { x: -82, y: -58 },
+    footpegs:      { x: 40,  y: 50 }
+  };
+  return {
+    skin: 'wego',
+    chassisStyle: 'scooter',
+    chassisPalette: {
+      bodyLight: '#f8fafc',
+      bodyShade: '#cbd5e1',
+      innerShield: '#334155',
+      seatDark: '#1e293b',
+      stripePrimary: '#dc2626',
+      stripeAccent: '#334155',
+      ...(overrides.chassisPalette || {})
+    },
+    treadStyle: 'scooter',
+    rakeDeg: 22,
+    wheelRadiusM: 0.216,
+    frontWheelMass: 0.088,
+    rearWheelMass: 0.132,
+    frontWeightShare: 0.45,
+    com: { x: -4, y: 44 },
+    gyrationDesign: 84,
+    torsoLeanDeg: 6,
+    anchors: { ...baseAnchors, ...(overrides.anchors || {}) },
+    hull: overrides.hull || [
+      { x: -188, y: -42 },
+      { x: -158, y: -74 },
+      { x: 78,   y: -128 },
+      { x: 112,  y: -110 },
+      { x: 146,  y: -42 },
+      { x: 108,  y: 46 },
+      { x: 52,   y: 66 },
+      { x: -56,  y: 66 },
+      { x: -108, y: 42 }
+    ],
+    fork: {
+      bumpStopY: 54, lowerLegLen: 88, restSag: 0.28,
+      stanchionTop: -24, stanchionBot: 86, stanchionW: 13, sliderW: 18,
+      ...(overrides.fork || {})
+    },
+    rear: {
+      type: 'direct',
+      minAngleDeg: -15, maxAngleDeg: 3, restSagRatio: 0.30,
+      armLen: 102, mountDist: 88,
+      ...(overrides.rear || {})
+    }
+  };
 }
 
 export const UPGRADE_META = [
@@ -102,16 +165,7 @@ export const BIKE_PRESETS = {
     name: 'اسکوتر ویگو ۱۲۵',
     subtitle: 'چابک و مرکز جرم پایین مخصوص موانع شهری',
     price: 450,
-    skin: 'wego',
-    treadStyle: 'scooter',
-    rakeDeg: 24,
-    wheelRadiusM: 0.216,
-    frontWheelMass: 0.088,
-    rearWheelMass: 0.132,
-    frontWeightShare: 0.45,
-    com: { x: -6, y: 48 },
-    gyrationDesign: 82,
-    torsoLeanDeg: 8,
+    ...createScooterChassisBlueprint(),
     wheelieLiftForce: 0.94,
     wheelieHoldForce: 0.88,
     wheelieMaxUpOmega: 2.05,
@@ -125,7 +179,7 @@ export const BIKE_PRESETS = {
       engineBraking: 2.3,
       brakeScale: 0.94,
       tireFriction: 1.82,
-      forkTravel: 22,
+      forkTravel: 24,
       suspensionHz: 3.65,
       reboundDamping: 0.80,
       recoveryScale: 1.0,
@@ -140,34 +194,12 @@ export const BIKE_PRESETS = {
       engineBraking: 2.8,
       brakeScale: 1.18,
       tireFriction: 2.15,
-      forkTravel: 30,
+      forkTravel: 32,
       suspensionHz: 3.10,
       reboundDamping: 0.70,
       recoveryScale: 0.78,
       airPitchMax: 6.9,
       hopImpulse: 3.35
-    },
-    anchors: {
-      headTube:      { x: 92,  y: -46 },
-      swingarmPivot: { x: -42, y: 48.5 },
-      shockTop:      { x: -112, y: -6 },
-      linkageLower:  { x: -42, y: 60 },
-      handlebars:    { x: 74,  y: -94 },
-      seat:          { x: -64, y: -26 },
-      footpegs:      { x: 46,  y: 66 }
-    },
-    hull: [
-      { x: -146, y: -32 }, { x: -42, y: -32 }, { x: 80, y: -96 }, { x: 112, y: -44 },
-      { x: 82, y: 58 },    { x: 48,  y: 78 },  { x: -46, y: 78 }, { x: -102, y: 46 }
-    ],
-    fork: {
-      bumpStopY: 26, lowerLegLen: 82, restSag: 0.28,
-      stanchionTop: -28, stanchionBot: 74, stanchionW: 13, sliderW: 18
-    },
-    rear: {
-      type: 'direct',
-      minAngleDeg: -15, maxAngleDeg: 3, restSagRatio: 0.30,
-      armLen: 104, mountDist: 90
     }
   },
 

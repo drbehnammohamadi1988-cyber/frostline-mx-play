@@ -8,6 +8,8 @@ export const PEJMAN_PHASES = {
     chassisMassMult: 1.13,
     comOffsetDesignX: -6,
     hopAndAirMult: 0.90,
+    wheelieForceMult: 0.95,
+    wheelieRateMult: 0.80,
     posturalSupport: 0.75,
     seatStiffness: 350,
     seatDamping: 16,
@@ -118,10 +120,15 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
   const baseMass = lerp(preset.base.mass, preset.max.mass, tChas);
   const finalMass = baseMass * phase.chassisMassMult;
 
+  const wheelieForceMult = phase.wheelieForceMult ?? 1.0;
+  const wheelieRateMult = phase.wheelieRateMult ?? 1.0;
+
   return {
     id: preset.id,
     name: preset.name,
     skin: preset.skin,
+    chassisStyle: preset.chassisStyle || null,
+    chassisPalette: preset.chassisPalette || null,
     treadStyle: preset.treadStyle,
     upgrades: { engine: u.engine || 0, suspension: u.suspension || 0, tires: u.tires || 0, chassis: u.chassis || 0 },
     pejmanPhase: phase,
@@ -156,9 +163,9 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
     airPitchMax: lerp(preset.base.airPitchMax, preset.max.airPitchMax, tChas) * phase.hopAndAirMult,
     hopImpulse: lerp(preset.base.hopImpulse, preset.max.hopImpulse, tChas) * phase.hopAndAirMult,
 
-    wheelieLiftForce: preset.wheelieLiftForce,
-    wheelieHoldForce: preset.wheelieHoldForce,
-    wheelieMaxUpOmega: preset.wheelieMaxUpOmega,
+    wheelieLiftForce: preset.wheelieLiftForce * wheelieForceMult,
+    wheelieHoldForce: preset.wheelieHoldForce * wheelieForceMult,
+    wheelieMaxUpOmega: preset.wheelieMaxUpOmega * wheelieRateMult,
     wheelieSaveForce: preset.wheelieSaveForce,
     stoppieGain: preset.stoppieGain,
 
