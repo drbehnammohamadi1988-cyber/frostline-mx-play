@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261202r';
+} from './renderer.js?v=20261202s';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -140,8 +140,8 @@ const mmPejmanStandEl = document.getElementById('mmPejmanStand');
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202r`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202r`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202s`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202s`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 

@@ -181,7 +181,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background-color: #141110;
   background-image:
     linear-gradient(to left, rgba(20, 17, 16, 0.24) 0%, rgba(20, 17, 16, 0.06) 52%, rgba(20, 17, 16, 0) 100%),
-    url('./assets/sprites/menu_garage_bg.webp?v=20261202r');
+    url('./assets/sprites/menu_garage_bg.webp?v=20261202s');
   background-size: cover;
   background-position: center 64%;
   background-repeat: no-repeat;
@@ -193,7 +193,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
 @media (min-aspect-ratio: 19 / 10) and (orientation: landscape) {
   .main-menu-backdrop {
-    background-position: center 50%;
+    background-position: center 55%;
   }
 }
 
@@ -206,11 +206,11 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   gap: clamp(10px, 2vw, 24px);
 }
 
-/* Left Half: Larger Parked Motorcycle + Breathing Pejman */
+/* Left Half: Grounded Parked Motorcycle + Standing Breathing Pejman */
 .bp-showcase-col {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  height: 100%; max-height: 600px;
-  padding-bottom: clamp(4px, 1.8vh, 16px);
+  height: 100%; max-height: 100%;
+  padding-bottom: clamp(14px, 5vh, 42px);
 }
 .bp-rig-stage {
   position: relative;
@@ -219,19 +219,19 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   flex-shrink: 0;
 }
 #mmBikeCanvas {
-  position: absolute; left: 2%; bottom: 3%;
+  position: absolute; left: 2%; bottom: 0%;
   width: 96%; height: 74%;
   pointer-events: none; z-index: 1;
 }
 .bp-pejman-shadow {
-  position: absolute; left: 19%; bottom: 1%;
-  width: 38%; height: 6.5%;
-  background: radial-gradient(ellipse at center, rgba(14, 11, 10, 0.64) 0%, rgba(14, 11, 10, 0) 72%);
+  position: absolute; left: 19%; bottom: 0.4%;
+  width: 39%; height: 6.5%;
+  background: radial-gradient(ellipse at center, rgba(14, 11, 10, 0.66) 0%, rgba(14, 11, 10, 0) 72%);
   pointer-events: none; z-index: 2;
   animation: pejmanShadowBreathe 3.2s ease-in-out infinite;
 }
 #mmPejmanStand {
-  position: absolute; left: 16%; bottom: 2%;
+  position: absolute; left: 16%; bottom: 1.4%;
   height: 98%; width: auto; max-width: 56%;
   object-fit: contain; object-position: bottom center;
   transform-origin: bottom center;
@@ -248,13 +248,14 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   50%      { transform: scaleX(0.97); opacity: 0.86; }
 }
 .bp-loadout-pill {
-  margin-top: 4px;
+  margin-top: clamp(6px, 1.4vh, 10px);
+  align-self: center;
   padding: 4px 12px; border-radius: 10px;
   background: rgba(20, 17, 16, 0.86);
-  border: 2.5px solid #141110;
+  border: 2px solid #141110;
   box-shadow: 0 3px 0 #141110;
-  color: #FFF8EB; font-size: clamp(11px, 1.3vw, 13px); font-weight: 800;
-  text-align: center; white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis;
+  color: #FFF8EB; font-size: clamp(10.5px, 1.25vw, 12.5px); font-weight: 800;
+  text-align: center; white-space: nowrap; max-width: 98%; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* Right Half: Shorter Width, Pulled Left Away from Right Screen Edge */
@@ -279,7 +280,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   border-style: solid;
   border-color: transparent;
   border-width: clamp(14px, 2.5vh, 20px) clamp(16px, 2.5vw, 22px);
-  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261202r');
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261202s');
   border-image-slice: 104 118 104 118 fill;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 #141110);
@@ -293,7 +294,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   transition: transform 0.08s ease, filter 0.10s ease;
 }
 .bp-btn.bp-gas {
-  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261202r');
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261202s');
   border-image-slice: 106 118 106 118 fill;
   min-height: clamp(60px, 10.8vh, 78px);
   color: #141110;
@@ -323,7 +324,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .main-menu-backdrop {
     background-image:
       linear-gradient(to top, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.14) 48%, rgba(20, 17, 16, 0.02) 100%),
-      url('./assets/sprites/menu_garage_bg.webp?v=20261202r');
+      url('./assets/sprites/menu_garage_bg.webp?v=20261202s');
     background-position: 34% 68%;
     align-items: stretch; padding: 10px 14px 16px;
   }
@@ -348,22 +349,35 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .main-menu-backdrop {
-    background-position: center 48%;
-    padding: 8px 26px 8px 16px;
+    background-position: center 55%;
+    padding: 6px 24px 6px 14px;
   }
-  .bp-menu-layout { grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr); gap: 8px; }
-  .bp-showcase-col { max-height: 96vh; padding-bottom: 0; }
-  .bp-rig-stage { width: min(470px, 50vw); }
-  .bp-controls-col { max-width: min(295px, 37vw); justify-self: start; margin-left: 0; }
+  .bp-menu-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+    gap: 8px;
+    height: 100%;
+    align-items: stretch;
+  }
+  .bp-showcase-col {
+    max-height: 100%;
+    height: 100%;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+  }
+  .bp-rig-stage {
+    width: min(445px, 50vw, calc((100vh - 20px) * 1.44));
+  }
+  .bp-controls-col { max-width: min(295px, 37vw); justify-self: start; align-self: center; margin-left: 0; }
   .bp-buttons-stack, .bp-btn-row2 { gap: 5px; }
+  .bp-loadout-pill { margin-top: 5px; padding: 3px 10px; font-size: 10px; }
   .bp-btn {
-    min-height: 43px;
+    min-height: 42px;
     border-width: 11px 14px;
     font-size: 13px;
     filter: drop-shadow(0 4px 0 #141110);
   }
   .bp-btn.bp-gas {
-    min-height: 50px;
+    min-height: 48px;
     font-size: 15px;
   }
   .bp-btn:active,

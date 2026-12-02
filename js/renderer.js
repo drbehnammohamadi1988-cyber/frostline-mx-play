@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261202r';
+} from './sprites.js?v=20261202s';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -1564,26 +1564,42 @@ export function drawMenuBikeShowcase(targetCanvas) {
   const midX = 0.5 * (rearWheel.x + frontWheel.x) * UNITS_PER_METER;
   const groundDesignY = (Math.max(rearWheel.y, frontWheel.y) + RIG.wheelRadiusM) * UNITS_PER_METER;
   const wheelSpanDesign = Math.max(260, (frontWheel.x - rearWheel.x + RIG.wheelRadiusM * 2.25) * UNITS_PER_METER);
-  const scale = Math.min((cw * 0.88) / wheelSpanDesign, (ch * 0.82) / 260);
-  const floorY = ch * 0.91;
+  const scale = Math.min((cw * 0.88) / wheelSpanDesign, (ch * 0.86) / 260);
+  const floorY = ch * 0.962;
+  const originX = cw * 0.50 - midX * scale;
+  const rearScreenX = originX + rearWheel.x * UNITS_PER_METER * scale;
+  const frontScreenX = originX + frontWheel.x * UNITS_PER_METER * scale;
+  const tireShadowRx = Math.max(22, RIG.wheelRadiusM * UNITS_PER_METER * scale * 0.88);
+  const contactRy = Math.max(4, Math.min(8.5, ch * 0.028));
 
-  // Ground contact shadow beneath parked tires
+  // Ground contact shadows directly beneath both parked tires + soft under-frame fill
   bCtx.save();
-  const grad = bCtx.createRadialGradient(cw * 0.50, floorY, 10, cw * 0.50, floorY, cw * 0.44);
-  grad.addColorStop(0, 'rgba(10, 8, 7, 0.56)');
-  grad.addColorStop(0.65, 'rgba(10, 8, 7, 0.25)');
-  grad.addColorStop(1, 'rgba(10, 8, 7, 0)');
-  bCtx.fillStyle = grad;
+  const baseGrad = bCtx.createRadialGradient(cw * 0.50, floorY + 1, 8, cw * 0.50, floorY + 1, cw * 0.42);
+  baseGrad.addColorStop(0, 'rgba(10, 8, 7, 0.36)');
+  baseGrad.addColorStop(0.7, 'rgba(10, 8, 7, 0.14)');
+  baseGrad.addColorStop(1, 'rgba(10, 8, 7, 0)');
+  bCtx.fillStyle = baseGrad;
   bCtx.beginPath();
-  bCtx.ellipse(cw * 0.50, floorY, cw * 0.44, Math.max(8, ch * 0.055), 0, 0, Math.PI * 2);
+  bCtx.ellipse(cw * 0.50, floorY + 1, cw * 0.42, contactRy * 1.15, 0, 0, Math.PI * 2);
   bCtx.fill();
+
+  for (const wx of [rearScreenX, frontScreenX]) {
+    const tGrad = bCtx.createRadialGradient(wx, floorY, 2, wx, floorY, tireShadowRx);
+    tGrad.addColorStop(0, 'rgba(8, 6, 5, 0.68)');
+    tGrad.addColorStop(0.55, 'rgba(8, 6, 5, 0.34)');
+    tGrad.addColorStop(1, 'rgba(8, 6, 5, 0)');
+    bCtx.fillStyle = tGrad;
+    bCtx.beginPath();
+    bCtx.ellipse(wx, floorY, tireShadowRx, contactRy, 0, 0, Math.PI * 2);
+    bCtx.fill();
+  }
   bCtx.restore();
 
   const prevCtx = ctx;
   ctx = bCtx;
   try {
     ctx.save();
-    ctx.translate(cw * 0.50 - midX * scale, floorY - groundDesignY * scale);
+    ctx.translate(originX, floorY - groundDesignY * scale);
     ctx.scale(scale, scale);
 
     drawWheelSkin(rearWheel, true);
