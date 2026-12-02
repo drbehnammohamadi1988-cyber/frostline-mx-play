@@ -17,7 +17,7 @@ const SPRITE_KEYS = [
   'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot'
 ];
 
-const SPRITE_VERSION = '20261202j';
+const SPRITE_VERSION = '20261202k';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
