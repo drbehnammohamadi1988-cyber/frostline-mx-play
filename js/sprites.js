@@ -17,7 +17,7 @@ const SPRITE_KEYS = [
   'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot'
 ];
 
-const SPRITE_VERSION = '20261202i';
+const SPRITE_VERSION = '20261202j';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -196,7 +196,7 @@ export const PEJMAN_P2_SPECS = {
   head:     { key: 'pejman2_head',     drawH: 74.5,  pinU: 0.4141, pinV: 0.7409, rotOffset: Math.PI / 2 + 0.21 },
   boot:     { key: 'pejman2_boot',     off0: [-9, -3], off1: [8, 2],  u0: 0.28, v0: 0.30, u1: 0.84, v1: 0.68, perpScale: 0.92 },
   shin:     { key: 'pejman2_shin',     off0: [-1, 0],  off1: [3, 1],  u0: 0.14, v0: 0.50, u1: 0.90, v1: 0.50, perpScale: 0.88 },
-  thigh:    { key: 'pejman2_thigh',    off0: [-4, -4], off1: [0, 0],  u0: 0.16, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.64 },
+  thigh:    { key: 'pejman2_thigh',    off0: [-6, -2], off1: [3, 0],  u0: 0.16, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.62 },
   upperArm: { key: 'pejman2_upperArm', off0: [-11, 3], off1: [4, -1], u0: 0.21, v0: 0.50, u1: 0.89, v1: 0.50, perpScale: 0.86 },
   forearm:  { key: 'pejman_forearm',   off0: [-8, 0],  off1: [5, 3],  u0: 0.14, v0: 0.45, u1: 0.86, v1: 0.52, perpScale: 0.76 }
 };
