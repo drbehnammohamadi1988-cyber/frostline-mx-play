@@ -1,4 +1,4 @@
-import { BIKE_ORDER } from './bikes.js?v=20261202e';
+import { BIKE_ORDER } from './bikes.js?v=20261202f';
 
 const STORAGE_KEY = 'pejman_tak_charkh_save_v2';
 const LEGACY_KEY = 'pejman_tak_charkh_save_v1';

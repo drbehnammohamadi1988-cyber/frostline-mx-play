@@ -15,7 +15,7 @@ const SPRITE_KEYS = [
   'pejman2_thigh', 'pejman2_shin', 'pejman2_boot'
 ];
 
-const SPRITE_VERSION = '20261202e';
+const SPRITE_VERSION = '20261202f';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -177,25 +177,25 @@ export const REAR_SPRITE_SPECS = {
 
 // Pejman Phase 1 articulated body specs in segment-local coordinates (x0..x1)
 export const PEJMAN_P1_SPECS = {
-  pelvis:   { key: 'pejman_pelvis',   drawH: 72.0,  pinU: 0.42, pinV: 0.50, rotOffset: Math.PI / 2 - 0.14 },
+  pelvis:   { key: 'pejman_pelvis',   drawH: 68.0,  pinU: 0.42, pinV: 0.50, rotOffset: Math.PI / 2 - 0.14 },
   torso:    { key: 'pejman_torso',    drawH: 126.0, pinU: 0.34, pinV: 0.56, rotOffset: Math.PI / 2 + 0.02 },
   head:     { key: 'pejman_head',     drawH: 74.0,  pinU: 0.40, pinV: 0.72, rotOffset: Math.PI / 2 + 0.02 },
-  boot:     { key: 'pejman_boot',     off0: [-8, -3], off1: [8, 2],  u0: 0.25, v0: 0.34, u1: 0.84, v1: 0.66, perpScale: 0.92 },
-  shin:     { key: 'pejman_shin',     off0: [-5, 0],  off1: [-2, 0], u0: 0.10, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.64 },
-  thigh:    { key: 'pejman_thigh',    off0: [-9, -1], off1: [7, 3],  u0: 0.10, v0: 0.48, u1: 0.88, v1: 0.48, perpScale: 0.72 },
-  upperArm: { key: 'pejman_upperArm', off0: [-9, -1], off1: [5, 0],  u0: 0.13, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.84 },
-  forearm:  { key: 'pejman_forearm',  off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.78 }
+  boot:     { key: 'pejman_boot',     off0: [-8, -3],  off1: [8, 2],  u0: 0.25, v0: 0.34, u1: 0.84, v1: 0.66, perpScale: 0.92 },
+  shin:     { key: 'pejman_shin',     off0: [0, 0],    off1: [-2, 0], u0: 0.14, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.82 },
+  thigh:    { key: 'pejman_thigh',    off0: [-6, -1],  off1: [0, 0],  u0: 0.16, v0: 0.50, u1: 0.85, v1: 0.50, perpScale: 0.56 },
+  upperArm: { key: 'pejman_upperArm', off0: [-11, -1], off1: [5, 0],  u0: 0.14, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.84 },
+  forearm:  { key: 'pejman_forearm',  off0: [-5, 0],   off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.78 }
 };
 
 // Pejman Phase 2 (Start of Gym / Adidas Tracksuit) calibrated specs
 export const PEJMAN_P2_SPECS = {
-  pelvis:   { key: 'pejman2_pelvis',   drawH: 67.0,  pinU: 0.42, pinV: 0.50, rotOffset: Math.PI / 2 - 0.12 },
+  pelvis:   { key: 'pejman2_pelvis',   drawH: 72.0,  pinU: 0.40, pinV: 0.46, rotOffset: Math.PI / 2 - 0.12 },
   torso:    { key: 'pejman2_torso',    drawH: 119.0, pinU: 0.35, pinV: 0.58, rotOffset: Math.PI / 2 + 0.04 },
   head:     { key: 'pejman_head',      drawH: 70.0,  pinU: 0.40, pinV: 0.78, rotOffset: Math.PI / 2 + 0.03 },
   boot:     { key: 'pejman2_boot',     off0: [-9, -3], off1: [8, 2],  u0: 0.28, v0: 0.30, u1: 0.84, v1: 0.68, perpScale: 0.92 },
-  shin:     { key: 'pejman2_shin',     off0: [-2, 0],  off1: [-2, 0], u0: 0.14, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.63 },
-  thigh:    { key: 'pejman2_thigh',    off0: [-8, -1], off1: [1, 2],  u0: 0.11, v0: 0.48, u1: 0.92, v1: 0.48, perpScale: 0.67 },
-  upperArm: { key: 'pejman2_upperArm', off0: [-9, -1], off1: [5, 0],  u0: 0.21, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.76 },
+  shin:     { key: 'pejman2_shin',     off0: [-1, 0],  off1: [-2, 0], u0: 0.14, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.88 },
+  thigh:    { key: 'pejman2_thigh',    off0: [-4, -4], off1: [0, 0],  u0: 0.16, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.64 },
+  upperArm: { key: 'pejman2_upperArm', off0: [-9, -1], off1: [2, -2], u0: 0.21, v0: 0.50, u1: 0.89, v1: 0.50, perpScale: 0.70 },
   forearm:  { key: 'pejman_forearm',   off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.74 }
 };
 
