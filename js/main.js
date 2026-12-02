@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261202q';
+} from './renderer.js?v=20261202r';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -140,8 +140,8 @@ const mmPejmanStandEl = document.getElementById('mmPejmanStand');
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202q`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202q`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261202r`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261202r`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -645,12 +645,37 @@ function openSettingsModal() {
   document.getElementById('settingsModal').classList.add('open');
 }
 
+// Immediate press-in on pointerdown + crisp ~140ms depressed state before navigating
+let menuPressLocked = false;
+function bindMenuPressAction(btnId, action) {
+  const el = document.getElementById(btnId);
+  if (!el) return;
+  el.addEventListener('pointerdown', () => {
+    if (!menuPressLocked) el.classList.add('is-pressed');
+  });
+  const clearUncommittedPress = () => {
+    if (!menuPressLocked) el.classList.remove('is-pressed');
+  };
+  el.addEventListener('pointercancel', clearUncommittedPress);
+  el.addEventListener('pointerleave', clearUncommittedPress);
+  el.addEventListener('click', () => {
+    if (menuPressLocked) return;
+    menuPressLocked = true;
+    el.classList.add('is-pressed');
+    window.setTimeout(() => {
+      el.classList.remove('is-pressed');
+      menuPressLocked = false;
+      action();
+    }, 140);
+  });
+}
+
 // Navigation Listeners
-document.getElementById('btnMainGas').addEventListener('click', () => openStageMenu('standard'));
-document.getElementById('btnMainLife').addEventListener('click', () => openStageMenu('story'));
-document.getElementById('btnMainGarage').addEventListener('click', openGarageModal);
-document.getElementById('btnMainShop').addEventListener('click', openShopModal);
-document.getElementById('btnMainSettings').addEventListener('click', openSettingsModal);
+bindMenuPressAction('btnMainGas', () => openStageMenu('standard'));
+bindMenuPressAction('btnMainLife', () => openStageMenu('story'));
+bindMenuPressAction('btnMainGarage', openGarageModal);
+bindMenuPressAction('btnMainShop', openShopModal);
+bindMenuPressAction('btnMainSettings', openSettingsModal);
 
 document.getElementById('btnCloseShop').addEventListener('click', openMainMenu);
 document.getElementById('btnShopToGarage').addEventListener('click', openGarageModal);

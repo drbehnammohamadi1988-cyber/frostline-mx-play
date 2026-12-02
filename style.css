@@ -173,84 +173,104 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .crash-card p { color: #cbd5e1; font-size: 12px; margin-bottom: 14px; }
 
 /* =========================================================================
-   MAIN MENU OVERLAY (Blueprint Layout + 9-Slice Riveted Metal Plate Buttons)
+   MAIN MENU OVERLAY (2K Garage Scene + Inset Compact Metal Plaques + Breathing Idle)
    ========================================================================= */
 .main-menu-backdrop {
   position: fixed; inset: 0; z-index: 48; display: none;
   align-items: center; justify-content: center;
   background-color: #141110;
   background-image:
-    linear-gradient(to left, rgba(20, 17, 16, 0.42) 0%, rgba(20, 17, 16, 0.16) 48%, rgba(20, 17, 16, 0.05) 100%),
-    url('./assets/sprites/menu_garage_bg.webp?v=20261202q');
+    linear-gradient(to left, rgba(20, 17, 16, 0.24) 0%, rgba(20, 17, 16, 0.06) 52%, rgba(20, 17, 16, 0) 100%),
+    url('./assets/sprites/menu_garage_bg.webp?v=20261202r');
   background-size: cover;
-  background-position: center bottom;
+  background-position: center 64%;
   background-repeat: no-repeat;
-  padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  padding: max(12px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   touch-action: auto;
   overflow: hidden;
 }
 .main-menu-backdrop.open { display: flex; }
 
-.bp-menu-layout {
-  width: min(1180px, 100%);
-  height: min(680px, 100%);
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(290px, 0.88fr);
-  align-items: center;
-  gap: clamp(12px, 2.5vw, 34px);
+@media (min-aspect-ratio: 19 / 10) and (orientation: landscape) {
+  .main-menu-backdrop {
+    background-position: center 50%;
+  }
 }
 
-/* Left Half: Parked Motorcycle + Standing Pejman */
+.bp-menu-layout {
+  width: min(1140px, 100%);
+  height: min(680px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(245px, 0.82fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+}
+
+/* Left Half: Larger Parked Motorcycle + Breathing Pejman */
 .bp-showcase-col {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  height: 100%; max-height: 540px;
-  padding-bottom: clamp(4px, 2vh, 18px);
+  height: 100%; max-height: 600px;
+  padding-bottom: clamp(4px, 1.8vh, 16px);
 }
 .bp-rig-stage {
   position: relative;
-  width: min(560px, 48vw);
-  aspect-ratio: 1.48 / 1;
+  width: min(630px, 52vw);
+  aspect-ratio: 1.44 / 1;
   flex-shrink: 0;
 }
 #mmBikeCanvas {
-  position: absolute; left: 2%; bottom: 5%;
-  width: 96%; height: 68%;
+  position: absolute; left: 2%; bottom: 3%;
+  width: 96%; height: 74%;
   pointer-events: none; z-index: 1;
 }
 .bp-pejman-shadow {
-  position: absolute; left: 22%; bottom: 1%;
-  width: 34%; height: 6.5%;
-  background: radial-gradient(ellipse at center, rgba(14, 11, 10, 0.62) 0%, rgba(14, 11, 10, 0) 72%);
+  position: absolute; left: 19%; bottom: 1%;
+  width: 38%; height: 6.5%;
+  background: radial-gradient(ellipse at center, rgba(14, 11, 10, 0.64) 0%, rgba(14, 11, 10, 0) 72%);
   pointer-events: none; z-index: 2;
+  animation: pejmanShadowBreathe 3.2s ease-in-out infinite;
 }
 #mmPejmanStand {
-  position: absolute; left: 19%; bottom: 2.5%;
-  height: 92%; width: auto; max-width: 52%;
+  position: absolute; left: 16%; bottom: 2%;
+  height: 98%; width: auto; max-width: 56%;
   object-fit: contain; object-position: bottom center;
+  transform-origin: bottom center;
+  animation: pejmanIdleBreathe 3.2s ease-in-out infinite;
   filter: drop-shadow(0 5px 8px rgba(14, 11, 10, 0.42));
   pointer-events: none; z-index: 3; user-select: none; -webkit-user-drag: none;
 }
+@keyframes pejmanIdleBreathe {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  50%      { transform: scaleY(1.021) scaleX(0.992) translateY(-1px); }
+}
+@keyframes pejmanShadowBreathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.95; }
+  50%      { transform: scaleX(0.97); opacity: 0.86; }
+}
 .bp-loadout-pill {
-  margin-top: 6px;
-  padding: 5px 14px; border-radius: 10px;
+  margin-top: 4px;
+  padding: 4px 12px; border-radius: 10px;
   background: rgba(20, 17, 16, 0.86);
   border: 2.5px solid #141110;
   box-shadow: 0 3px 0 #141110;
-  color: #FFF8EB; font-size: clamp(11px, 1.35vw, 13px); font-weight: 800;
+  color: #FFF8EB; font-size: clamp(11px, 1.3vw, 13px); font-weight: 800;
   text-align: center; white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* Right Half: Blueprint Metal Plaque Buttons Stack */
+/* Right Half: Shorter Width, Pulled Left Away from Right Screen Edge */
 .bp-controls-col {
   display: flex; flex-direction: column; justify-content: center;
-  width: 100%; max-width: 440px; justify-self: center;
+  width: 100%;
+  max-width: clamp(255px, 32vw, 355px);
+  justify-self: start;
+  margin-left: clamp(4px, 1.5vw, 24px);
 }
 
 .bp-buttons-stack {
-  display: flex; flex-direction: column; gap: clamp(9px, 1.8vh, 14px);
+  display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 13px);
 }
 .bp-btn-row2 {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(9px, 1.8vh, 14px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.5vh, 12px);
 }
 .bp-btn {
   width: 100%;
@@ -258,83 +278,98 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: clamp(16px, 2.7vh, 21px) clamp(18px, 2.8vw, 24px);
-  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261202q');
+  border-width: clamp(14px, 2.5vh, 20px) clamp(16px, 2.5vw, 22px);
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261202r');
   border-image-slice: 104 118 104 118 fill;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 #141110);
   padding: 2px 6px;
-  min-height: clamp(56px, 9.8vh, 72px);
+  min-height: clamp(52px, 9.2vh, 68px);
   color: #FFF8EB;
   text-shadow: 0 2px 0 #141110, 0 0 8px rgba(10, 14, 18, 0.45);
-  font-size: clamp(14.5px, 2vw, 19px);
+  font-size: clamp(13.5px, 1.85vw, 18px);
   font-weight: 900; line-height: 1.15;
-  cursor: pointer; user-select: none;
-  transition: transform 0.09s ease, filter 0.12s ease;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.10s ease;
 }
 .bp-btn.bp-gas {
-  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261202q');
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261202r');
   border-image-slice: 106 118 106 118 fill;
-  min-height: clamp(66px, 11.6vh, 84px);
+  min-height: clamp(60px, 10.8vh, 78px);
   color: #141110;
   text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.55);
-  font-size: clamp(17.5px, 2.45vw, 22.5px);
+  font-size: clamp(16px, 2.25vw, 21px);
 }
 .bp-btn.bp-util, .bp-btn.bp-shop {
-  font-size: clamp(13.5px, 1.8vw, 17px);
+  font-size: clamp(12.5px, 1.65vw, 16px);
 }
-.bp-btn:hover, .bp-btn:focus-visible {
-  filter: drop-shadow(0 6px 0 #141110) brightness(1.09) saturate(1.06);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .bp-btn:hover {
+    filter: drop-shadow(0 5px 0 #141110) brightness(1.08) saturate(1.06);
+  }
+}
+.bp-btn:focus-visible {
+  filter: drop-shadow(0 5px 0 #141110) brightness(1.08);
   outline: none;
 }
-.bp-btn:active {
-  transform: translateY(3px);
-  filter: drop-shadow(0 2px 0 #141110) brightness(0.95);
+.bp-btn:active,
+.bp-btn.is-pressed {
+  transform: translateY(4px) scale(0.985);
+  filter: drop-shadow(0 1px 0 #141110) brightness(0.93);
 }
 
 /* Portrait & Compact Height Responsive Reflow */
 @media (max-aspect-ratio: 1 / 1), (max-width: 720px) and (orientation: portrait) {
   .main-menu-backdrop {
     background-image:
-      linear-gradient(to top, rgba(20, 17, 16, 0.65) 0%, rgba(20, 17, 16, 0.20) 48%, rgba(20, 17, 16, 0.04) 100%),
-      url('./assets/sprites/menu_garage_bg.webp?v=20261202q');
-    background-position: 34% bottom;
+      linear-gradient(to top, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.14) 48%, rgba(20, 17, 16, 0.02) 100%),
+      url('./assets/sprites/menu_garage_bg.webp?v=20261202r');
+    background-position: 34% 68%;
     align-items: stretch; padding: 10px 14px 16px;
   }
   .bp-menu-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     align-content: end;
-    height: 100%; gap: 14px;
+    height: 100%; gap: 12px;
   }
-  .bp-showcase-col { max-height: 46vh; padding-bottom: 0; justify-content: flex-end; }
-  .bp-rig-stage { width: min(390px, 92vw); }
-  .bp-controls-col { max-width: 420px; width: 100%; }
+  .bp-showcase-col { max-height: 48vh; padding-bottom: 0; justify-content: flex-end; }
+  .bp-rig-stage { width: min(410px, 95vw); }
+  .bp-controls-col { max-width: 340px; width: 100%; justify-self: center; margin-left: 0; }
   .bp-btn {
-    min-height: 54px;
-    border-width: 15px 18px;
-    font-size: 15px;
+    min-height: 52px;
+    border-width: 14px 17px;
+    font-size: 14.5px;
   }
   .bp-btn.bp-gas {
-    min-height: 62px;
-    font-size: 18px;
+    min-height: 60px;
+    font-size: 17.5px;
   }
 }
 @media (max-height: 460px) and (orientation: landscape) {
-  .bp-menu-layout { grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr); gap: 12px; }
-  .bp-showcase-col { max-height: 92vh; padding-bottom: 0; }
-  .bp-rig-stage { width: min(410px, 46vw); }
-  .bp-buttons-stack, .bp-btn-row2 { gap: 6px; }
+  .main-menu-backdrop {
+    background-position: center 48%;
+    padding: 8px 26px 8px 16px;
+  }
+  .bp-menu-layout { grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr); gap: 8px; }
+  .bp-showcase-col { max-height: 96vh; padding-bottom: 0; }
+  .bp-rig-stage { width: min(470px, 50vw); }
+  .bp-controls-col { max-width: min(295px, 37vw); justify-self: start; margin-left: 0; }
+  .bp-buttons-stack, .bp-btn-row2 { gap: 5px; }
   .bp-btn {
-    min-height: 44px;
-    border-width: 12px 15px;
-    font-size: 13.5px;
+    min-height: 43px;
+    border-width: 11px 14px;
+    font-size: 13px;
     filter: drop-shadow(0 4px 0 #141110);
   }
   .bp-btn.bp-gas {
-    min-height: 52px;
-    font-size: 16px;
+    min-height: 50px;
+    font-size: 15px;
+  }
+  .bp-btn:active,
+  .bp-btn.is-pressed {
+    transform: translateY(3px) scale(0.985);
+    filter: drop-shadow(0 1px 0 #141110) brightness(0.93);
   }
 }
 
