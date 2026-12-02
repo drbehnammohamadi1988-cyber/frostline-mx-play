@@ -12,10 +12,12 @@ const SPRITE_KEYS = [
   'pejman_head', 'pejman_torso', 'pejman_upperArm', 'pejman_forearm',
   'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot',
   'pejman2_torso', 'pejman2_upperArm', 'pejman2_pelvis',
-  'pejman2_thigh', 'pejman2_shin', 'pejman2_boot'
+  'pejman2_thigh', 'pejman2_shin', 'pejman2_boot',
+  'pejman3_head', 'pejman3_torso', 'pejman3_upperArm',
+  'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot'
 ];
 
-const SPRITE_VERSION = '20261202f';
+const SPRITE_VERSION = '20261202g';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -199,9 +201,22 @@ export const PEJMAN_P2_SPECS = {
   forearm:  { key: 'pejman_forearm',   off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.74 }
 };
 
+// Pejman Phase 3 (On Form / Leather Jacket & Open-Face Helmet) calibrated specs
+export const PEJMAN_P3_SPECS = {
+  pelvis:   { key: 'pejman3_pelvis',   drawH: 65.0,  pinU: 0.42, pinV: 0.48, rotOffset: Math.PI / 2 - 0.12 },
+  torso:    { key: 'pejman3_torso',    drawH: 114.0, pinU: 0.36, pinV: 0.56, rotOffset: Math.PI / 2 + 0.04 },
+  head:     { key: 'pejman3_head',     drawH: 76.0,  pinU: 0.44, pinV: 0.80, rotOffset: Math.PI / 2 + 0.03 },
+  boot:     { key: 'pejman3_boot',     off0: [-9, -3], off1: [8, 2],  u0: 0.28, v0: 0.30, u1: 0.84, v1: 0.68, perpScale: 0.92 },
+  shin:     { key: 'pejman3_shin',     off0: [-1, 0],  off1: [-2, 0], u0: 0.14, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.90 },
+  thigh:    { key: 'pejman3_thigh',    off0: [-4, -3], off1: [0, 0],  u0: 0.16, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.61 },
+  upperArm: { key: 'pejman3_upperArm', off0: [-8, -1], off1: [2, -2], u0: 0.21, v0: 0.50, u1: 0.89, v1: 0.50, perpScale: 0.66 },
+  forearm:  { key: 'pejman_forearm',   off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.72 }
+};
+
 export const PEJMAN_SPRITES_BY_OUTFIT = {
   plaid_babakarmi: PEJMAN_P1_SPECS,
-  tracksuit_gym: PEJMAN_P2_SPECS
+  tracksuit_gym: PEJMAN_P2_SPECS,
+  leather_openface: PEJMAN_P3_SPECS
 };
 
 /** Draw sprite so normalized point (u, v) sits on (ax, ay) at drawW x drawH, rotated by angleRad. */
