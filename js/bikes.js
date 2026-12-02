@@ -77,10 +77,10 @@ export function createScooterChassisBlueprint(overrides = {}) {
 }
 
 export const UPGRADE_META = [
-  { key: 'engine',     label: 'انجین (شتاب و سرعت)',     desc: 'افزایش گشتاور سربالایی و سقف سرعت' },
+  { key: 'engine',     label: 'انجین (شتاب و سرعت)',     desc: 'افزایش گشتاور سربالایی، سقف سرعت و کمک به بلندشدن تک‌چرخ' },
   { key: 'suspension', label: 'کمک‌فنر (نرمی و بازیابی)', desc: 'کورس کمک بیشتر و ریکاوری سریع‌تر پرش' },
   { key: 'tires',      label: 'لاستیک (چسبندگی)',        desc: 'افزایش چسبندگی روی خاک و شیب‌های تند' },
-  { key: 'chassis',    label: 'شاسی (وزن و تعادل)',      desc: 'کاهش وزن، ترمز قوی‌تر و چرخش سریع‌تر هوا' }
+  { key: 'chassis',    label: 'شاسی (وزن و تعادل)',      desc: 'کاهش وزن، ترمز قوی‌تر، کنترل هوا و تک‌چرخ روان‌تر' }
 ];
 
 // Each preset defines Base (Level 0) and Max (Level 5) physics bounds

@@ -1,15 +1,16 @@
-import { BIKE_PRESETS } from './bikes.js?v=20261202g';
+import { BIKE_PRESETS } from './bikes.js?v=20261202l';
 
 export const PEJMAN_PHASES = {
   1: {
     id: 1,
     title: 'فاز ۱: پژمان فابریک (تپل)',
-    desc: 'سیبیل پرپشت، پیراهن چارخونه و کلاه باباکرمی! وزنش باعث میشه کمک عقب بیشتر بخوابه و تو سربالایی‌ها موتور کمی نفس‌نفس بزنه.',
+    desc: 'سیبیل پرپشت، پیراهن چارخونه و کلاه باباکرمی! وزنش باعث میشه کمک عقب بیشتر بخوابه، سقف سرعت موتور ۱۰٪ کمتر و تک‌چرخ زدن حدود ۲۰٪ سخت‌تر بشه.',
     chassisMassMult: 1.13,
     comOffsetDesignX: -6,
     hopAndAirMult: 0.90,
-    wheelieForceMult: 0.95,
-    wheelieRateMult: 0.80,
+    topSpeedMult: 0.90,
+    wheelieForceMult: 0.85,
+    wheelieRateMult: 0.64,
     posturalSupport: 0.75,
     seatStiffness: 350,
     seatDamping: 16,
@@ -32,6 +33,9 @@ export const PEJMAN_PHASES = {
     chassisMassMult: 1.06,
     comOffsetDesignX: -2,
     hopAndAirMult: 0.96,
+    topSpeedMult: 1.00,
+    wheelieForceMult: 1.06,
+    wheelieRateMult: 0.98,
     posturalSupport: 0.81,
     seatStiffness: 420,
     seatDamping: 18,
@@ -58,6 +62,9 @@ export const PEJMAN_PHASES = {
     chassisMassMult: 1.00,
     comOffsetDesignX: 0,
     hopAndAirMult: 1.00,
+    topSpeedMult: 1.03,
+    wheelieForceMult: 1.16,
+    wheelieRateMult: 1.10,
     posturalSupport: 0.85,
     seatStiffness: 490,
     seatDamping: 20,
@@ -84,6 +91,9 @@ export const PEJMAN_PHASES = {
     chassisMassMult: 0.94,
     comOffsetDesignX: 3,
     hopAndAirMult: 1.08,
+    topSpeedMult: 1.06,
+    wheelieForceMult: 1.26,
+    wheelieRateMult: 1.22,
     posturalSupport: 0.90,
     seatStiffness: 560,
     seatDamping: 22,
@@ -120,8 +130,11 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
   const baseMass = lerp(preset.base.mass, preset.max.mass, tChas);
   const finalMass = baseMass * phase.chassisMassMult;
 
-  const wheelieForceMult = phase.wheelieForceMult ?? 1.0;
-  const wheelieRateMult = phase.wheelieRateMult ?? 1.0;
+  const topSpeedMult = phase.topSpeedMult ?? 1.0;
+  const bikeWheelieForceMult = 1.0 + 0.07 * tEng + 0.05 * tChas;
+  const bikeWheelieRateMult = 1.0 + 0.05 * tEng + 0.05 * tChas;
+  const wheelieForceMult = (phase.wheelieForceMult ?? 1.0) * bikeWheelieForceMult;
+  const wheelieRateMult = (phase.wheelieRateMult ?? 1.0) * bikeWheelieRateMult;
 
   return {
     id: preset.id,
@@ -147,7 +160,7 @@ export function computeEffectiveBikeConfig(bikeId, upgrades, pejmanPhaseId) {
     torsoLeanDeg: preset.torsoLeanDeg,
 
     driveForce: lerp(preset.base.driveForce, preset.max.driveForce, tEng),
-    topSpeedKmh: lerp(preset.base.topSpeedKmh, preset.max.topSpeedKmh, tEng),
+    topSpeedKmh: lerp(preset.base.topSpeedKmh, preset.max.topSpeedKmh, tEng) * topSpeedMult,
     lowEndRatio: lerp(preset.base.lowEndRatio, preset.max.lowEndRatio, tEng),
     engineBraking: lerp(preset.base.engineBraking, preset.max.engineBraking, tEng),
 

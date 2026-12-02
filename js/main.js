@@ -2,8 +2,8 @@ import {
   TUNE, FIXED_DT, bike, frontWheel, rearWheel, riderState, gameplay, input,
   applyEffectiveBikeConfig, setActiveLevelRuntime, spawnAt, stepPhysicsFrame
 } from './physics.js';
-import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js?v=20261202g';
-import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202g';
+import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js?v=20261202l';
+import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202l';
 import { renderComicPanelVisual } from './comics.js';
 import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js?v=20261202k';
@@ -11,7 +11,7 @@ import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
   isLevelUnlocked, unlockAllLevels, recordLevelCompletion, resetSaveForNewPlayer
-} from './storage.js?v=20261202g';
+} from './storage.js?v=20261202l';
 import { stuntState, resetStunts, stepStuntsPhysics, stepStuntVisuals } from './stunts.js';
 
 let currentLevelDef = LEVELS[0];
@@ -304,13 +304,15 @@ function renderGarage() {
     <h3>${curPh.title}</h3>
     <p>${curPh.desc}</p>
     <div class="club-modifiers">
+      <span class="mod-tag">سقف سرعت: ${Math.round((curPh.topSpeedMult ?? 1) * 100)}%</span>
+      <span class="mod-tag">قدرت تک‌چرخ: ${Math.round((curPh.wheelieForceMult ?? 1) * 100)}%</span>
       <span class="mod-tag">ضریب وزن شاسی: ${Math.round(curPh.chassisMassMult * 100)}%</span>
       <span class="mod-tag">پرش و چرخش: ${Math.round(curPh.hopAndAirMult * 100)}%</span>
     </div>
     ${nextPh ? `
       <hr style="border-color:rgba(148,163,184,0.2);margin:4px 0;">
       <span class="club-badge" style="color:#38d39f;">فاز بعدی باشگاه: ${nextPh.title}</span>
-      <p style="font-size:11px;">با ارتقای فیتنس، کمیک داستانی جدید باز شده و وزن پژمان روی موتور سبک‌تر می‌شود!</p>
+      <p style="font-size:11px;">با ارتقای فیتنس، کمیک داستانی جدید باز شده، سرعت آزاد می‌شود و قدرت اصلی تک‌چرخ پژمان افزایش می‌یابد!</p>
       <button id="btnTrainPejman" class="primary-btn full" type="button" ${save.coins < nextCost ? 'disabled' : ''}>
         ثبت‌نام و تمرین (${nextCost} سکه 🪙)
       </button>
