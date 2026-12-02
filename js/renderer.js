@@ -6,9 +6,9 @@ import {
 import { stuntState } from './stunts.js';
 import {
   preloadGameSprites, getReadySprite,
-  BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_P1_SPECS,
+  BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261202c';
+} from './sprites.js?v=20261202d';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -898,25 +898,24 @@ function drawRiderSegmentVisual(seg) {
   ctx.translate(seg.x, seg.y);
   ctx.rotate(seg.angle);
 
-  if (outfit === 'plaid_babakarmi') {
-    const pSpec = PEJMAN_P1_SPECS[seg.id];
-    const pImg = pSpec ? getReadySprite(pSpec.key) : null;
-    if (pImg) {
-      if (pSpec.drawH !== undefined) {
-        const drawW = pSpec.drawH * (pImg.naturalWidth / pImg.naturalHeight);
-        drawPinnedSprite(ctx, pImg, 0, 0, pSpec.pinU, pSpec.pinV, drawW, pSpec.drawH, pSpec.rotOffset);
-      } else {
-        drawTwoPointSprite(
-          ctx, pImg,
-          x0 + pSpec.off0[0], pSpec.off0[1],
-          x1 + pSpec.off1[0], pSpec.off1[1],
-          pSpec.u0, pSpec.v0, pSpec.u1, pSpec.v1,
-          pSpec.perpScale
-        );
-      }
-      ctx.restore();
-      return;
+  const outfitSpecs = PEJMAN_SPRITES_BY_OUTFIT[outfit];
+  const pSpec = outfitSpecs ? outfitSpecs[seg.id] : null;
+  const pImg = pSpec ? getReadySprite(pSpec.key) : null;
+  if (pImg) {
+    if (pSpec.drawH !== undefined) {
+      const drawW = pSpec.drawH * (pImg.naturalWidth / pImg.naturalHeight);
+      drawPinnedSprite(ctx, pImg, 0, 0, pSpec.pinU, pSpec.pinV, drawW, pSpec.drawH, pSpec.rotOffset);
+    } else {
+      drawTwoPointSprite(
+        ctx, pImg,
+        x0 + pSpec.off0[0], pSpec.off0[1],
+        x1 + pSpec.off1[0], pSpec.off1[1],
+        pSpec.u0, pSpec.v0, pSpec.u1, pSpec.v1,
+        pSpec.perpScale
+      );
     }
+    ctx.restore();
+    return;
   }
 
   switch (seg.id) {

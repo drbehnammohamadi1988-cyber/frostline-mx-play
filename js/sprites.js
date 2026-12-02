@@ -10,10 +10,12 @@ const SPRITE_KEYS = [
   'urban_fork_upper', 'urban_fork_lower', 'mx450_fork_upper', 'mx450_fork_lower',
   'urban_swingarm', 'wego_cvt', 'urban_shock', 'mx450_swingarm', 'mx450_shock',
   'pejman_head', 'pejman_torso', 'pejman_upperArm', 'pejman_forearm',
-  'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot'
+  'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot',
+  'pejman2_torso', 'pejman2_upperArm', 'pejman2_pelvis',
+  'pejman2_thigh', 'pejman2_shin', 'pejman2_boot'
 ];
 
-const SPRITE_VERSION = '20261202c';
+const SPRITE_VERSION = '20261202d';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -183,6 +185,23 @@ export const PEJMAN_P1_SPECS = {
   thigh:    { key: 'pejman_thigh',    off0: [-3, 2],  off1: [6, 3],  u0: 0.12, v0: 0.48, u1: 0.88, v1: 0.48, perpScale: 0.68 },
   upperArm: { key: 'pejman_upperArm', off0: [-11, -1], off1: [5, 0], u0: 0.15, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.82 },
   forearm:  { key: 'pejman_forearm',  off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.78 }
+};
+
+// Pejman Phase 2 (Start of Gym / Adidas Tracksuit) calibrated specs
+export const PEJMAN_P2_SPECS = {
+  pelvis:   { key: 'pejman2_pelvis',   drawH: 62.0,  pinU: 0.46, pinV: 0.50, rotOffset: Math.PI / 2 - 0.12 },
+  torso:    { key: 'pejman2_torso',    drawH: 119.0, pinU: 0.35, pinV: 0.54, rotOffset: Math.PI / 2 },
+  head:     { key: 'pejman_head',      drawH: 70.0,  pinU: 0.41, pinV: 0.68, rotOffset: Math.PI / 2 - 0.04 },
+  boot:     { key: 'pejman2_boot',     off0: [-9, -3], off1: [8, 2],  u0: 0.28, v0: 0.30, u1: 0.84, v1: 0.68, perpScale: 0.92 },
+  shin:     { key: 'pejman2_shin',     off0: [-5, 0],  off1: [-2, 0], u0: 0.12, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.62 },
+  thigh:    { key: 'pejman2_thigh',    off0: [-3, 2],  off1: [6, 2],  u0: 0.12, v0: 0.48, u1: 0.88, v1: 0.48, perpScale: 0.63 },
+  upperArm: { key: 'pejman2_upperArm', off0: [-6, 1],  off1: [5, 0],  u0: 0.14, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.70 },
+  forearm:  { key: 'pejman_forearm',   off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.74 }
+};
+
+export const PEJMAN_SPRITES_BY_OUTFIT = {
+  plaid_babakarmi: PEJMAN_P1_SPECS,
+  tracksuit_gym: PEJMAN_P2_SPECS
 };
 
 /** Draw sprite so normalized point (u, v) sits on (ax, ay) at drawW x drawH, rotated by angleRad. */
