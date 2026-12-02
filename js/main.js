@@ -3,10 +3,10 @@ import {
   applyEffectiveBikeConfig, setActiveLevelRuntime, spawnAt, stepPhysicsFrame
 } from './physics.js';
 import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js?v=20261202l';
-import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202l';
+import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202m';
 import { renderComicPanelVisual } from './comics.js';
 import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
-import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js?v=20261202k';
+import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js?v=20261202m';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
