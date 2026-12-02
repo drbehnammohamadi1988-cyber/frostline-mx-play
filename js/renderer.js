@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_P1_SPECS,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js';
+} from './sprites.js?v=20261202c';
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {

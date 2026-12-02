@@ -13,6 +13,7 @@ const SPRITE_KEYS = [
   'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot'
 ];
 
+const SPRITE_VERSION = '20261202c';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -22,7 +23,7 @@ export function preloadGameSprites() {
   for (const key of SPRITE_KEYS) {
     const img = new Image();
     img.decoding = 'async';
-    img.src = `./assets/sprites/${key}.webp`;
+    img.src = `./assets/sprites/${key}.webp?v=${SPRITE_VERSION}`;
     SPRITES[key] = img;
   }
 }
@@ -107,13 +108,13 @@ export const FORK_SPRITE_SPECS = {
     upperPinV: 0.145,
     upperBotV: 0.990,
     upperExtraBotU: 16,
-    upperWidthScale: 0.88,
+    upperWidthScale: 0.78,
     lowerKey: 'urban_fork_lower',
     lowerAxleU: 0.500,
     lowerAxleV: 0.895,
     fenderArchSpanV: 0.750,
-    fenderClearanceU: 4.0,
-    lowerWidthScale: 0.88,
+    fenderClearanceU: 1.5,
+    lowerWidthScale: 0.78,
     drawBehindChassis: true
   },
   apache: {

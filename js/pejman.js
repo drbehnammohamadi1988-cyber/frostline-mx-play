@@ -1,4 +1,4 @@
-import { BIKE_PRESETS } from './bikes.js';
+import { BIKE_PRESETS } from './bikes.js?v=20261202c';
 
 export const PEJMAN_PHASES = {
   1: {

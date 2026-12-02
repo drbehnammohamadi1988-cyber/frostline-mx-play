@@ -2,16 +2,16 @@ import {
   TUNE, FIXED_DT, bike, frontWheel, rearWheel, riderState, gameplay, input,
   applyEffectiveBikeConfig, setActiveLevelRuntime, spawnAt, stepPhysicsFrame
 } from './physics.js';
-import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js';
-import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js';
+import { BIKE_PRESETS, BIKE_ORDER, UPGRADE_META, getBikePreset } from './bikes.js?v=20261202c';
+import { PEJMAN_PHASES, computeEffectiveBikeConfig } from './pejman.js?v=20261202c';
 import { renderComicPanelVisual } from './comics.js';
 import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
-import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js';
+import { initRenderer, setRendererLevel, renderFrame, snapCameraImmediate, setMenuPreviewMode } from './renderer.js?v=20261202c';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
   isLevelUnlocked, unlockAllLevels, recordLevelCompletion, resetSaveForNewPlayer
-} from './storage.js';
+} from './storage.js?v=20261202c';
 import { stuntState, resetStunts, stepStuntsPhysics, stepStuntVisuals } from './stunts.js';
 
 let currentLevelDef = LEVELS[0];
