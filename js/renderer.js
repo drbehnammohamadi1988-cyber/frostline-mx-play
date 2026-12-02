@@ -257,6 +257,21 @@ function drawRearSuspensionSkin(rig) {
       ctx.lineTo(rig.shockBotX, rig.shockBotY);
       ctx.stroke();
     }
+    if (RIG.rear.type === 'linkage') {
+      // Pro-Link pull-rod & rocker bell-crank connecting shock bottom eyelet to swingarm & frame
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4.8;
+      ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(RIG.rearFX, RIG.rearFY);
+      ctx.lineTo(rig.bellPullX, rig.bellPullY);
+      ctx.lineTo(rig.shockBotX, rig.shockBotY);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
     drawTwoPointSprite(
       ctx, armImg,
       rig.axleX, rig.axleY, 0, 0,
@@ -264,6 +279,12 @@ function drawRearSuspensionSkin(rig) {
       rSpec.armPivotUv[0], rSpec.armPivotUv[1],
       1.0
     );
+    if (RIG.rear.type === 'linkage') {
+      drawBoltDesign(rig.shockBotX, rig.shockBotY, 4.4, '#cbd5e1');
+      drawBoltDesign(rig.bellPullX, rig.bellPullY, 4.0, '#cbd5e1');
+      drawBoltDesign(RIG.rearFX, RIG.rearFY, 4.2, '#cbd5e1');
+      drawBoltDesign(rig.armLugX, rig.armLugY, 4.0, '#cbd5e1');
+    }
     if (suspState.rearLockFlash > 0.05) {
       drawBoltDesign(rig.shockBotX, rig.shockBotY, 8, '#ef4444');
     }
@@ -395,7 +416,7 @@ function drawFrontForkSkin(upperAlreadyDrawn = false) {
     const lowerH = bSpec.forkType === 'mx450'
       ? (F.lowerLegLen + fSpec.lowerExtraTopU) / (fSpec.lowerAxleV - fSpec.lowerTopV)
       : (RIG.wheelRadiusDesign + fSpec.fenderClearanceU) / fSpec.fenderArchSpanV;
-    const lowerW = lowerH * (lowerImg.naturalWidth / lowerImg.naturalHeight);
+    const lowerW = lowerH * (lowerImg.naturalWidth / lowerImg.naturalHeight) * (fSpec.lowerWidthScale || 1.0);
     drawPinnedSprite(ctx, lowerImg, 0, axleY, fSpec.lowerAxleU, fSpec.lowerAxleV, lowerW, lowerH, 0);
     if (chasUpgraded) {
       ctx.fillStyle = '#dc2626';
@@ -1258,10 +1279,9 @@ export function renderFrame(frameDt, nowMs, debugMode) {
 
   const rig = solveRearGeometry(suspState.alphaRear);
   drawRearSuspensionSkin(rig);
-  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
-  const urbanForkUpperDrawn = bSpec?.forkType !== 'mx450' && drawFrontForkUpperSprite();
+  const upperForkDrawn = drawFrontForkUpperSprite();
   drawChassisSkin();
-  drawFrontForkSkin(urbanForkUpperDrawn);
+  drawFrontForkSkin(upperForkDrawn);
 
   if (!riderState.crashed) {
     for (const id of RIDER_DRAW_ORDER) drawRiderSegmentVisual(RIDER_BY_ID[id]);

@@ -68,9 +68,9 @@ export const BIKE_SPRITE_SPECS = {
     chassisKey: 'apache_chassis',
     p0Anchor: 'swingarmPivot',
     p1Anchor: 'headTube',
-    p0Uv: [0.435, 0.785],
-    p1Uv: [0.835, 0.180],
-    forkType: 'urban',
+    p0Uv: [0.415, 0.700],
+    p1Uv: [0.850, 0.240],
+    forkType: 'apache',
     rearType: 'urban'
   },
   mx450: {
@@ -82,7 +82,7 @@ export const BIKE_SPRITE_SPECS = {
     p0Anchor: 'swingarmPivot',
     p1Anchor: 'headTube',
     p0Uv: [0.425, 0.805],
-    p1Uv: [0.865, 0.195],
+    p1Uv: [0.840, 0.215],
     forkType: 'mx450',
     rearType: 'mx450'
   }
@@ -101,18 +101,32 @@ export const FORK_SPRITE_SPECS = {
     fenderArchSpanV: 0.750,
     fenderClearanceU: 9.0
   },
+  apache: {
+    upperKey: 'urban_fork_upper',
+    upperPinU: 0.500,
+    upperPinV: 0.145,
+    upperBotV: 0.990,
+    upperExtraBotU: 10,
+    lowerKey: 'urban_fork_lower',
+    lowerAxleU: 0.500,
+    lowerAxleV: 0.895,
+    fenderArchSpanV: 0.750,
+    fenderClearanceU: 4.5,
+    lowerWidthScale: 0.92
+  },
   mx450: {
     upperKey: 'mx450_fork_upper',
     upperPinU: 0.500,
-    upperPinV: 0.100,
+    upperPinV: 0.140,
     upperBotV: 0.980,
-    upperExtraBotU: 18,
-    upperWidthScale: 0.92,
+    upperExtraBotU: 14,
+    upperWidthScale: 0.62,
     lowerKey: 'mx450_fork_lower',
     lowerAxleU: 0.590,
     lowerAxleV: 0.915,
     lowerTopV: 0.040,
-    lowerExtraTopU: 48
+    lowerExtraTopU: 8,
+    lowerWidthScale: 0.68
   }
 };
 
@@ -150,7 +164,7 @@ export const PEJMAN_P1_SPECS = {
   head:     { key: 'pejman_head',     drawH: 74.0,  pinU: 0.41, pinV: 0.68, rotOffset: Math.PI / 2 - 0.04 },
   boot:     { key: 'pejman_boot',     off0: [-8, -3], off1: [8, 2],  u0: 0.25, v0: 0.34, u1: 0.84, v1: 0.66, perpScale: 0.92 },
   shin:     { key: 'pejman_shin',     off0: [-5, 0],  off1: [-2, 0], u0: 0.10, v0: 0.50, u1: 0.92, v1: 0.50, perpScale: 0.64 },
-  thigh:    { key: 'pejman_thigh',    off0: [-2, 3],  off1: [6, 1],  u0: 0.14, v0: 0.50, u1: 0.88, v1: 0.54, perpScale: 0.64 },
+  thigh:    { key: 'pejman_thigh',    off0: [-3, 2],  off1: [6, 3],  u0: 0.12, v0: 0.48, u1: 0.88, v1: 0.48, perpScale: 0.68 },
   upperArm: { key: 'pejman_upperArm', off0: [-11, -1], off1: [5, 0], u0: 0.15, v0: 0.50, u1: 0.88, v1: 0.50, perpScale: 0.82 },
   forearm:  { key: 'pejman_forearm',  off0: [-5, 0],  off1: [4, 0],  u0: 0.14, v0: 0.50, u1: 0.86, v1: 0.50, perpScale: 0.78 }
 };
