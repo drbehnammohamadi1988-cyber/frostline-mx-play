@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261203a';
+} from './sprites.js?v=20261203b';
 
 let showcaseConfigOverride = null;
 const getCfg = () => showcaseConfigOverride || activeConfig;

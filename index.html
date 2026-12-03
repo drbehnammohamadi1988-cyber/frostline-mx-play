@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>پژمان تک‌چرخ — Pejman Tak-Charkh</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30'%3E🏍️%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261203a" />
+  <link rel="stylesheet" href="./style.css?v=20261203b" />
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -100,7 +100,7 @@
         <div class="bp-rig-stage">
           <canvas id="mmBikeCanvas" width="600" height="340" aria-label="موتور پژمان"></canvas>
           <div class="bp-pejman-shadow"></div>
-          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261203a" alt="پژمان تک‌چرخ" />
+          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261203b" alt="پژمان تک‌چرخ" />
         </div>
       </div>
 
@@ -144,40 +144,46 @@
     </div>
   </div>
 
-  <!-- Garage & Pejman Fitness Club (Blueprint Layout inside Garage Workshop) -->
+  <!-- Garage & Pejman Fitness Club (Minimal Workshop Stage + Compact Right Blueprint Panel) -->
   <div id="garageModal" class="modal-backdrop garage-blueprint-backdrop" dir="ltr">
-    <div class="gp-shell">
-      <div class="gp-topbar" dir="rtl">
-        <div class="gp-title-group">
-          <h2>🔧 گاراژ و باشگاه پژمان</h2>
-          <span class="gp-wallet-pill" id="garageWalletInfo">موجودی: 80 سکه</span>
-        </div>
-        <div class="modal-header-actions gp-nav-actions">
-          <button id="btnBackToStages" class="secondary-btn" type="button">مراحل</button>
-          <button id="btnGarageHome" class="secondary-btn" type="button">منوی اصلی</button>
-          <button id="btnCloseGarage" class="close-btn" type="button">ادامه سواری ◀</button>
-        </div>
-      </div>
+    <!-- Small Square Back Button at Top-Left -->
+    <button id="btnGarageBack" class="gp-square-back-btn" type="button" aria-label="بازگشت به منو" title="بازگشت">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
 
+    <div class="gp-shell">
       <div class="gp-blueprint-layout">
-        <!-- LEFT HALF: Parked Motorcycle on Workshop Concrete Floor -->
-        <div class="gp-showcase-col" dir="rtl">
-          <div id="garageBikeTabs" class="gp-bike-tabs"></div>
-          <div id="garageBikeAction" class="gp-bike-action"></div>
+        <!-- LEFT AREA: Workshop Floor Motorcycle + Left/Right Cycle Arrows -->
+        <div class="gp-showcase-col">
           <div class="gp-bike-stage">
-            <canvas id="garageBikeCanvas" width="760" height="420" aria-label="نمای فنی موتور در گاراژ"></canvas>
-            <div class="gp-blueprint-ruler" id="garageBikeBlueprintTag" dir="rtl">هوندا CG 125</div>
+            <button id="btnGaragePrevBike" class="gp-arrow-btn gp-arrow-left" type="button" aria-label="موتور قبلی">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <canvas id="garageBikeCanvas" width="760" height="420" aria-label="نمای موتور در گاراژ"></canvas>
+            <button id="btnGarageNextBike" class="gp-arrow-btn gp-arrow-right" type="button" aria-label="موتور بعدی">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+            <div id="garageBikeAction" class="gp-bike-bottom-pill" dir="rtl"></div>
           </div>
         </div>
 
-        <!-- RIGHT HALF: Blueprint Upgrade Panel ("سیستم ارتقاء") + Bottom Spec Table -->
+        <!-- RIGHT COMPACT PANEL (~32% Width, Matching Purple Mark): سیستم ارتقاء + Spec Table -->
         <div class="gp-upgrade-col" dir="rtl">
           <div class="gp-panel-box">
             <div class="gp-panel-header">
-              <h3 id="garagePanelHeading">سیستم ارتقاء</h3>
+              <div class="gp-panel-title-row">
+                <h3 id="garagePanelHeading">سیستم ارتقاء</h3>
+                <span class="gp-coin-mini" id="garageWalletInfo">🪙 80</span>
+              </div>
               <div class="gp-subtabs">
-                <button id="btnTabGarageParts" class="gp-subtab active" type="button">قطعات موتور</button>
-                <button id="btnTabGarageClub" class="gp-subtab" type="button">باشگاه پژمان</button>
+                <button id="btnTabGarageParts" class="gp-subtab active" type="button">قطعات</button>
+                <button id="btnTabGarageClub" class="gp-subtab" type="button">باشگاه (فاز ۱)</button>
               </div>
             </div>
 
@@ -274,6 +280,6 @@
     D/→ Gas · A/← Brake/Stoppie · W/↑ Back · S/↓ Fwd · Space Hop · R Restart · B Skeleton
   </div>
 
-  <script type="module" src="./js/main.js?v=20261203a"></script>
+  <script type="module" src="./js/main.js?v=20261203b"></script>
 </body>
 </html>

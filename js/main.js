@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203a';
+} from './renderer.js?v=20261203b';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -26,6 +26,7 @@ let resultHandled = false;
 let finishSlowMoTimer = 0;
 let garageInspectBikeId = getSave().selectedBike;
 let activeGarageSubTab = 'parts';
+let garageReturnTarget = 'main';
 let activeMenuTab = 'standard';
 
 // Track custom TUNE overrides while Debug panel sliders are adjusted
@@ -145,8 +146,8 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203a`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203a`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203b`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203b`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -264,7 +265,13 @@ function setGarageSubTab(tab) {
     activeGarageSubTab === 'parts' ? 'سیستم ارتقاء' : 'باشگاه پژمان';
 }
 
-function openGarageModal() {
+function drawGarageStageBike() {
+  if (!garagePreviewCfg) return;
+  drawMenuBikeShowcase(garageBikeCanvasEl, garagePreviewCfg, { floorFrac: 0.965, widthFactor: 0.92, heightDenom: 250 });
+}
+
+function openGarageModal(returnTo = 'main') {
+  if (typeof returnTo === 'string') garageReturnTarget = returnTo;
   paused = true;
   clearInputs();
   closeAllModals();
@@ -272,49 +279,37 @@ function openGarageModal() {
   garageInspectBikeId = getSave().selectedBike;
   renderGarage();
   garageModalEl.classList.add('open');
-  if (garagePreviewCfg) {
-    drawMenuBikeShowcase(garageBikeCanvasEl, garagePreviewCfg, { floorFrac: 0.96, widthFactor: 0.90, heightDenom: 255 });
+  drawGarageStageBike();
+}
+
+function stepGarageBike(delta) {
+  const idx = Math.max(0, BIKE_ORDER.indexOf(garageInspectBikeId));
+  const nextIdx = (idx + delta + BIKE_ORDER.length) % BIKE_ORDER.length;
+  const nextId = BIKE_ORDER[nextIdx];
+  garageInspectBikeId = nextId;
+  const save = getSave();
+  if (save.unlockedBikes.includes(nextId)) {
+    selectBike(nextId);
+    applyPlayerLoadout();
   }
+  renderGarage();
 }
 
 function renderGarage() {
   const save = getSave();
-  document.getElementById('garageWalletInfo').textContent =
-    `🪙 ${save.coins} سکه · ${getWeekdayLabel()} · ${PEJMAN_PHASES[save.pejmanPhase].title}`;
+  document.getElementById('garageWalletInfo').textContent = `🪙 ${save.coins}`;
 
   const clubTabBtn = document.getElementById('btnTabGarageClub');
   if (clubTabBtn) clubTabBtn.textContent = `باشگاه (فاز ${save.pejmanPhase})`;
 
-  const tabsEl = document.getElementById('garageBikeTabs');
-  tabsEl.innerHTML = '';
-  for (const bId of BIKE_ORDER) {
-    const bp = BIKE_PRESETS[bId];
-    const unlocked = save.unlockedBikes.includes(bId);
-    const isSel = save.selectedBike === bId;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `g-bike-btn ${garageInspectBikeId === bId ? 'active' : ''}`;
-    btn.textContent = unlocked ? `${isSel ? '✓ ' : ''}${bp.name}` : `🔒 ${bp.name}`;
-    btn.addEventListener('click', () => {
-      garageInspectBikeId = bId;
-      if (unlocked) {
-        selectBike(bId);
-        applyPlayerLoadout();
-      }
-      renderGarage();
-    });
-    tabsEl.appendChild(btn);
-  }
-
   const bp = getBikePreset(garageInspectBikeId);
   const unlocked = save.unlockedBikes.includes(garageInspectBikeId);
-  document.getElementById('garageBikeBlueprintTag').textContent = bp.name;
 
   const actionBar = document.getElementById('garageBikeAction');
   if (!unlocked) {
     actionBar.innerHTML = `
-      <span>${bp.subtitle} — قیمت: <strong>${bp.price} سکه</strong></span>
-      <button id="btnBuyBike" class="primary-btn" type="button" ${save.coins < bp.price ? 'disabled' : ''}>خرید موتور</button>
+      <span>🔒 ${bp.name}</span>
+      <button id="btnBuyBike" class="gp-mini-buy-btn" type="button" ${save.coins < bp.price ? 'disabled' : ''}>خرید (${bp.price} 🪙)</button>
     `;
     actionBar.querySelector('#btnBuyBike').addEventListener('click', () => {
       if (buyBike(garageInspectBikeId, bp.price)) {
@@ -325,8 +320,8 @@ function renderGarage() {
   } else {
     const isSelected = save.selectedBike === garageInspectBikeId;
     actionBar.innerHTML = `
-      <span>${bp.subtitle}</span>
-      <span class="gp-status-badge">${isSelected ? '✓ موتور فعال' : 'آماده سواری'}</span>
+      <span>${bp.name}</span>
+      <span class="gp-status-badge">${isSelected ? '✓ فعال' : 'آماده'}</span>
     `;
   }
 
@@ -378,7 +373,7 @@ function renderGarage() {
   const clubEl = document.getElementById('pejmanClubCard');
   clubEl.innerHTML = `
     <div class="gp-club-head">
-      <img class="gp-club-avatar" src="./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203a" alt="${curPh.title}" />
+      <img class="gp-club-avatar" src="./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203b" alt="${curPh.title}" />
       <div>
         <span class="club-badge">وضعیت فعلی راکب</span>
         <h3>${curPh.title}</h3>
@@ -414,7 +409,7 @@ function renderGarage() {
         if (unlockedPhase.comic && unlockedPhase.comic.length > 0) {
           closeAllModals();
           openComicModal(`باشگاه پژمان — ${unlockedPhase.title}`, unlockedPhase.comic, () => {
-            openGarageModal();
+            openGarageModal(garageReturnTarget);
           });
         } else {
           renderGarage();
@@ -432,7 +427,7 @@ function renderGarage() {
 
   setGarageSubTab(activeGarageSubTab);
   if (garageModalEl.classList.contains('open')) {
-    drawMenuBikeShowcase(garageBikeCanvasEl, garagePreviewCfg, { floorFrac: 0.96, widthFactor: 0.90, heightDenom: 255 });
+    drawGarageStageBike();
   }
 }
 
@@ -528,7 +523,7 @@ function handleStageFinished() {
     btnNext.disabled = !nextUnlocked;
     btnNext.onclick = () => startLevel(nextLvl, true);
     document.getElementById('btnResReplay').onclick = () => startLevel(currentLevelDef, false);
-    document.getElementById('btnResGarage').onclick = openGarageModal;
+    document.getElementById('btnResGarage').onclick = () => openGarageModal('main');
     document.getElementById('btnResHome').onclick = openMainMenu;
     document.getElementById('resultModal').classList.add('open');
   };
@@ -755,12 +750,12 @@ function bindMenuPressAction(btnId, action) {
 // Navigation Listeners
 bindMenuPressAction('btnMainGas', () => openStageMenu('standard'));
 bindMenuPressAction('btnMainLife', () => openStageMenu('story'));
-bindMenuPressAction('btnMainGarage', openGarageModal);
+bindMenuPressAction('btnMainGarage', () => openGarageModal('main'));
 bindMenuPressAction('btnMainShop', openShopModal);
 bindMenuPressAction('btnMainSettings', openSettingsModal);
 
 document.getElementById('btnCloseShop').addEventListener('click', openMainMenu);
-document.getElementById('btnShopToGarage').addEventListener('click', openGarageModal);
+document.getElementById('btnShopToGarage').addEventListener('click', () => openGarageModal('main'));
 document.getElementById('btnCloseSettings').addEventListener('click', openMainMenu);
 document.getElementById('btnSettingsReset').addEventListener('click', () => {
   resetSaveForNewPlayer();
@@ -768,7 +763,7 @@ document.getElementById('btnSettingsReset').addEventListener('click', () => {
 });
 
 document.getElementById('btnHome').addEventListener('click', openMainMenu);
-document.getElementById('btnGarage').addEventListener('click', openGarageModal);
+document.getElementById('btnGarage').addEventListener('click', () => openGarageModal('game'));
 document.getElementById('btnCheckpoint').addEventListener('click', restartFromCheckpoint);
 document.getElementById('btnRestart').addEventListener('click', restartFullStage);
 document.getElementById('btnCrashCp').addEventListener('click', restartFromCheckpoint);
@@ -781,17 +776,23 @@ document.getElementById('btnCloseMenu').addEventListener('click', () => {
   paused = false;
 });
 document.getElementById('btnBackHomeFromStages').addEventListener('click', openMainMenu);
-document.getElementById('btnOpenGarageFromMenu').addEventListener('click', openGarageModal);
-document.getElementById('btnBackToStages').addEventListener('click', () => openStageMenu(activeMenuTab));
-document.getElementById('btnGarageHome').addEventListener('click', openMainMenu);
+document.getElementById('btnOpenGarageFromMenu').addEventListener('click', () => openGarageModal('stages'));
 document.getElementById('btnTabGarageParts').addEventListener('click', () => setGarageSubTab('parts'));
 document.getElementById('btnTabGarageClub').addEventListener('click', () => setGarageSubTab('pejman'));
-document.getElementById('btnCloseGarage').addEventListener('click', () => {
-  closeAllModals();
-  applyPlayerLoadout(currentLevelDef);
-  updateHUDVisibility(true);
-  setMenuPreviewMode(false);
-  paused = false;
+document.getElementById('btnGaragePrevBike').addEventListener('click', () => stepGarageBike(-1));
+document.getElementById('btnGarageNextBike').addEventListener('click', () => stepGarageBike(1));
+document.getElementById('btnGarageBack').addEventListener('click', () => {
+  if (garageReturnTarget === 'game') {
+    closeAllModals();
+    applyPlayerLoadout(currentLevelDef);
+    updateHUDVisibility(true);
+    setMenuPreviewMode(false);
+    paused = false;
+  } else if (garageReturnTarget === 'stages') {
+    openStageMenu(activeMenuTab);
+  } else {
+    openMainMenu();
+  }
 });
 
 document.querySelectorAll('.mode-tab').forEach((tab) => {
@@ -1036,7 +1037,7 @@ function gameLoop(nowMs) {
     drawMenuBikeShowcase(mmBikeCanvasEl);
   }
   if (garageModalEl.classList.contains('open') && garagePreviewCfg) {
-    drawMenuBikeShowcase(garageBikeCanvasEl, garagePreviewCfg, { floorFrac: 0.96, widthFactor: 0.90, heightDenom: 255 });
+    drawGarageStageBike();
   }
   requestAnimationFrame(gameLoop);
 }

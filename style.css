@@ -181,7 +181,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background-color: #141110;
   background-image:
     linear-gradient(to left, rgba(20, 17, 16, 0.24) 0%, rgba(20, 17, 16, 0.06) 52%, rgba(20, 17, 16, 0) 100%),
-    url('./assets/sprites/menu_garage_bg.webp?v=20261203a');
+    url('./assets/sprites/menu_garage_bg.webp?v=20261203b');
   background-size: cover;
   background-position: center 64%;
   background-repeat: no-repeat;
@@ -280,7 +280,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   border-style: solid;
   border-color: transparent;
   border-width: clamp(14px, 2.5vh, 20px) clamp(16px, 2.5vw, 22px);
-  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203a');
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203b');
   border-image-slice: 104 118 104 118 fill;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 #141110);
@@ -294,7 +294,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   transition: transform 0.08s ease, filter 0.10s ease;
 }
 .bp-btn.bp-gas {
-  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203a');
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203b');
   border-image-slice: 106 118 106 118 fill;
   min-height: clamp(60px, 10.8vh, 78px);
   color: #141110;
@@ -324,7 +324,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .main-menu-backdrop {
     background-image:
       linear-gradient(to top, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.14) 48%, rgba(20, 17, 16, 0.02) 100%),
-      url('./assets/sprites/menu_garage_bg.webp?v=20261203a');
+      url('./assets/sprites/menu_garage_bg.webp?v=20261203b');
     background-position: 34% 68%;
     align-items: stretch; padding: 10px 14px 16px;
   }
@@ -501,207 +501,201 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 }
 
 /* =========================================================================
-   GARAGE & PEJMAN CLUB — BLUEPRINT WORKSHOP SCENE
-   Left: Large Live Motorcycle on Garage Floor | Right: Upgrade Panel + Spec Table
+   GARAGE & PEJMAN CLUB — MINIMAL WORKSHOP STAGE + RIGHT BLUEPRINT UPGRADE PANEL
+   Matches exact reference bike stance on concrete floor + compact right ~32% panel
    ========================================================================= */
 .hidden { display: none !important; }
 
 .modal-backdrop.garage-blueprint-backdrop {
   position: fixed; inset: 0; z-index: 48;
-  padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  padding: 0;
   background-color: #141110;
   background-image:
-    linear-gradient(to left, rgba(11, 20, 38, 0.36) 0%, rgba(11, 20, 38, 0.10) 48%, rgba(11, 20, 38, 0.04) 100%),
-    url('./assets/sprites/garage_interior_bg.webp?v=20261203a');
+    linear-gradient(to left, rgba(8, 16, 34, 0.38) 0%, rgba(8, 16, 34, 0.14) 34%, rgba(8, 16, 34, 0) 48%),
+    url('./assets/sprites/garage_interior_bg.webp?v=20261203b');
   background-size: cover;
-  background-position: center 62%;
+  background-position: 34% 50%;
   background-repeat: no-repeat;
   overflow: hidden;
 }
-.gp-shell {
-  width: min(1180px, 100%);
-  height: min(710px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(6px, 1.4vh, 12px);
+@media (min-aspect-ratio: 19 / 10) and (orientation: landscape) {
+  .modal-backdrop.garage-blueprint-backdrop {
+    background-position: center 50%;
+  }
 }
-.gp-topbar {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 6px 12px;
-  border-radius: 12px;
-  background: rgba(12, 23, 44, 0.84);
-  border: 2px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 4px 0 #091120;
-  backdrop-filter: blur(4px);
-}
-.gp-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.gp-title-group h2 { font-size: clamp(13px, 1.8vw, 17px); font-weight: 900; color: #f8fafc; margin: 0; }
-.gp-wallet-pill {
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(247, 181, 56, 0.16); border: 1.5px solid rgba(247, 181, 56, 0.55);
-  color: #fde68a; font-size: clamp(10.5px, 1.25vw, 12px); font-weight: 800;
-}
-.gp-nav-actions { display: flex; gap: 6px; }
 
+.gp-square-back-btn {
+  position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left));
+  z-index: 62;
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 26, 56, 0.88);
+  border: 2px solid rgba(125, 211, 252, 0.72);
+  box-shadow: 0 3px 0 #091120;
+  color: #f8fafc; cursor: pointer;
+}
+.gp-square-back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #091120; }
+
+.gp-shell {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+}
 .gp-blueprint-layout {
-  flex: 1; min-height: 0;
+  width: 100%; height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(275px, 0.92fr);
-  gap: clamp(10px, 2vw, 22px);
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 32vw, 355px);
   align-items: stretch;
 }
 
-/* Left Showcase Column */
+/* Left Workshop Floor Area */
 .gp-showcase-col {
-  display: flex; flex-direction: column;
+  position: relative;
   height: 100%; min-height: 0;
-  padding-bottom: clamp(8px, 3vh, 22px);
 }
-.gp-bike-tabs {
-  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;
-}
-.g-bike-btn {
-  padding: 5px 10px; border-radius: 9px;
-  border: 1.5px solid rgba(56, 189, 248, 0.4);
-  background: rgba(12, 23, 44, 0.84);
-  color: #cbd5e1; font-size: clamp(10.5px, 1.25vw, 12px); font-weight: 800; cursor: pointer;
-  box-shadow: 0 2px 0 #091120;
-}
-.g-bike-btn.active {
-  border-color: #F7B538; color: #141110; background: #F7B538;
-}
-.gp-bike-action {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 5px 11px; border-radius: 9px;
-  background: rgba(12, 23, 44, 0.80);
-  border: 1.5px solid rgba(56, 189, 248, 0.32);
-  color: #e2e8f0; font-size: clamp(10.5px, 1.2vw, 12px); font-weight: 700;
-}
-.gp-status-badge { color: #38d39f; font-weight: 900; white-space: nowrap; }
-.gp-bike-action .primary-btn {
-  white-space: nowrap; flex-shrink: 0; padding: 5px 11px; font-size: 11px;
-}
-
 .gp-bike-stage {
   position: relative;
-  flex: 1; min-height: 0;
-  display: flex; align-items: flex-end; justify-content: center;
-  margin-top: 4px;
-}
-.gp-bike-stage::before,
-.gp-bike-stage::after {
-  content: ''; position: absolute; pointer-events: none;
-  border-color: rgba(125, 211, 252, 0.34); border-style: solid;
-}
-.gp-bike-stage::before {
-  top: 4px; left: 4px; width: 20px; height: 20px; border-width: 2px 0 0 2px;
-}
-.gp-bike-stage::after {
-  top: 4px; right: 4px; width: 20px; height: 20px; border-width: 2px 2px 0 0;
+  width: 100%; height: 100%;
 }
 #garageBikeCanvas {
-  width: 100%; height: 100%; max-height: 100%;
+  position: absolute;
+  left: 9%; bottom: 10%;
+  width: 78%; height: 70%;
   display: block; pointer-events: none;
 }
-.gp-blueprint-ruler {
-  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-  padding: 2px 10px; border-radius: 6px;
-  background: rgba(12, 34, 70, 0.72);
-  border: 1px solid rgba(125, 211, 252, 0.45);
-  color: #bae6fd; font-size: 11px; font-weight: 800; pointer-events: none;
-}
 
-/* Right Column: Blueprint "سیستم ارتقاء" + Bottom Spec Table */
+.gp-arrow-btn {
+  position: absolute; top: 58%; transform: translateY(-50%);
+  z-index: 6;
+  width: 36px; height: 46px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 26, 56, 0.78);
+  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  box-shadow: 0 3px 0 rgba(9, 17, 32, 0.9);
+  color: #e0f2fe; cursor: pointer;
+  backdrop-filter: blur(3px);
+}
+.gp-arrow-btn:active { transform: translateY(calc(-50% + 2px)); box-shadow: 0 1px 0 #091120; }
+.gp-arrow-left { left: max(10px, env(safe-area-inset-left)); }
+.gp-arrow-right { right: 8px; }
+
+.gp-bike-bottom-pill {
+  position: absolute; left: 48%; bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(10, 22, 44, 0.84);
+  border: 1.5px solid rgba(125, 211, 252, 0.45);
+  color: #f8fafc; font-size: clamp(10.5px, 1.3vw, 12px); font-weight: 800;
+}
+.gp-status-badge { color: #38d39f; font-weight: 900; }
+.gp-mini-buy-btn {
+  padding: 3px 9px; border-radius: 7px; cursor: pointer;
+  border: 1.5px solid #141110; background: #10b981; color: #052e16;
+  font-size: 10.5px; font-weight: 900;
+}
+.gp-mini-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Right Compact Column (~32% Width matching Purple Outline) */
 .gp-upgrade-col {
   display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 10px);
   height: 100%; min-height: 0;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) 0;
 }
 .gp-panel-box {
   flex: 1; min-height: 0; overflow-y: auto;
-  display: flex; flex-direction: column; gap: 7px;
-  padding: clamp(8px, 1.5vh, 12px);
-  border-radius: 14px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: clamp(8px, 1.3vh, 11px);
+  border-radius: 13px;
   background: rgba(10, 26, 56, 0.88);
   border: 2px solid rgba(125, 211, 252, 0.65);
-  box-shadow: 0 6px 0 rgba(9, 17, 32, 0.92), inset 0 0 0 1px rgba(186, 230, 253, 0.14);
-  backdrop-filter: blur(5px);
+  box-shadow: 0 5px 0 rgba(9, 17, 32, 0.92), inset 0 0 0 1px rgba(186, 230, 253, 0.14);
+  backdrop-filter: blur(4px);
 }
 .gp-panel-header {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding-bottom: 6px;
+  display: flex; flex-direction: column; gap: 5px;
+  padding-bottom: 5px;
   border-bottom: 1.5px solid rgba(125, 211, 252, 0.32);
 }
-.gp-panel-header h3 { font-size: clamp(13px, 1.6vw, 16px); font-weight: 900; color: #f8fafc; margin: 0; }
-.gp-subtabs { display: flex; gap: 4px; }
+.gp-panel-title-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.gp-panel-header h3 { font-size: clamp(12.5px, 1.45vw, 15px); font-weight: 900; color: #f8fafc; margin: 0; }
+.gp-coin-mini {
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(247, 181, 56, 0.18); border: 1px solid rgba(247, 181, 56, 0.55);
+  color: #fde68a; font-size: 11px; font-weight: 900; white-space: nowrap;
+}
+.gp-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .gp-subtab {
-  padding: 4px 9px; border-radius: 7px; cursor: pointer;
+  padding: 4px 6px; border-radius: 7px; cursor: pointer;
   border: 1.5px solid rgba(125, 211, 252, 0.38);
   background: rgba(15, 23, 42, 0.75); color: #94a3b8;
-  font-size: 11px; font-weight: 800;
+  font-size: 10.5px; font-weight: 800; text-align: center;
 }
 .gp-subtab.active {
   background: #38bdf8; border-color: #bae6fd; color: #0b162c;
 }
 
 .gp-upgrade-list {
-  display: flex; flex-direction: column; gap: 6px;
+  display: flex; flex-direction: column; gap: 5px;
 }
 .gp-upg-card {
-  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: center; gap: 8px;
-  padding: 6px 8px; border-radius: 10px;
+  display: grid; grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center; gap: 7px;
+  padding: 5px 7px; border-radius: 9px;
   background: rgba(13, 38, 80, 0.72);
   border: 1.5px solid rgba(125, 211, 252, 0.42);
 }
 .gp-upg-icon {
-  width: 44px; height: 44px;
+  width: 38px; height: 38px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 8px;
   background: rgba(10, 26, 56, 0.86);
   border: 1px solid rgba(125, 211, 252, 0.42);
 }
-.upg-info strong { display: block; font-size: 12px; color: #f8fafc; }
+.gp-upg-icon svg { width: 28px; height: 28px; }
+.upg-info strong { display: block; font-size: 11.5px; color: #f8fafc; }
 .upg-info strong small { color: #7dd3fc; font-weight: 700; }
-.gp-upg-desc { display: block; font-size: 10px; color: #cbd5e1; line-height: 1.3; margin-top: 1px; }
-.upg-pips { display: flex; gap: 3px; margin-top: 4px; }
-.pip { width: 16px; height: 5px; border-radius: 3px; background: #1e3a5f; border: 1px solid rgba(125, 211, 252, 0.25); }
+.gp-upg-desc { display: block; font-size: 9.5px; color: #cbd5e1; line-height: 1.25; margin-top: 1px; }
+.upg-pips { display: flex; gap: 3px; margin-top: 3px; }
+.pip { width: 13px; height: 4.5px; border-radius: 3px; background: #1e3a5f; border: 1px solid rgba(125, 211, 252, 0.25); }
 .pip.on { background: #38d39f; border-color: #6ee7b7; }
 .gp-upg-buy-btn {
-  padding: 6px 10px; min-width: 62px; border-radius: 8px;
-  border: 2px solid #141110; box-shadow: 0 3px 0 #141110;
-  background: #F7B538; color: #141110; font-size: 11px; font-weight: 900; cursor: pointer;
+  padding: 5px 8px; min-width: 54px; border-radius: 8px;
+  border: 2px solid #141110; box-shadow: 0 2.5px 0 #141110;
+  background: #F7B538; color: #141110; font-size: 10.5px; font-weight: 900; cursor: pointer;
 }
 .gp-upg-buy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #141110; }
 .gp-upg-buy-btn:disabled { background: #1e3a5f; color: #94a3b8; border-color: #0f172a; box-shadow: none; }
 
 /* Pejman Club inside Right Blueprint Panel */
 .gp-club-card {
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 7px;
 }
 .gp-club-head {
-  display: flex; align-items: center; gap: 10px;
-  padding: 6px 8px; border-radius: 10px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px; border-radius: 9px;
   background: rgba(13, 38, 80, 0.65); border: 1px solid rgba(247, 181, 56, 0.4);
 }
 .gp-club-avatar {
-  width: 48px; height: 68px; object-fit: contain; flex-shrink: 0;
+  width: 40px; height: 58px; object-fit: contain; flex-shrink: 0;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
 }
-.club-badge { font-size: 10.5px; color: #fbbf24; font-weight: 800; display: block; }
-.gp-club-card h3 { font-size: 13.5px; color: #fff; margin: 2px 0; }
-.gp-club-card p { font-size: 11px; color: #cbd5e1; line-height: 1.4; }
-.club-modifiers { display: flex; gap: 5px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; }
-.mod-tag { padding: 3px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.86); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+.club-badge { font-size: 10px; color: #fbbf24; font-weight: 800; display: block; }
+.gp-club-card h3 { font-size: 12.5px; color: #fff; margin: 1px 0; }
+.gp-club-card p { font-size: 10px; color: #cbd5e1; line-height: 1.35; }
+.club-modifiers { display: flex; gap: 4px; flex-wrap: wrap; font-size: 10px; font-weight: 700; }
+.mod-tag { padding: 2.5px 6px; border-radius: 6px; background: rgba(15, 23, 42, 0.86); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
 .gp-club-next {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 8px; border-radius: 9px;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 6px; border-radius: 9px;
   background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 211, 159, 0.35);
 }
-.gp-club-max { color: #38d39f; font-weight: 800; font-size: 11.5px; padding: 6px; }
+.gp-club-max { color: #38d39f; font-weight: 800; font-size: 11px; padding: 5px; }
 
 /* Bottom-Right Blueprint Spec Table */
 .gp-spec-table-box {
-  border-radius: 12px; overflow: hidden;
+  border-radius: 11px; overflow: hidden;
   background: rgba(10, 26, 56, 0.90);
   border: 2px solid rgba(125, 211, 252, 0.6);
   box-shadow: 0 4px 0 rgba(9, 17, 32, 0.92);
@@ -710,77 +704,72 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   display: grid; grid-template-columns: 1fr 1fr;
 }
 .gp-spec-cell {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  padding: 5px 9px;
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  padding: 4px 7px;
   border-bottom: 1px solid rgba(125, 211, 252, 0.22);
   border-left: 1px solid rgba(125, 211, 252, 0.22);
-  font-size: 10.5px;
+  font-size: 10px;
 }
 .gp-spec-cell span { color: #93c5fd; }
 .gp-spec-cell strong { color: #f8fafc; font-weight: 800; direction: ltr; }
 .gp-blueprint-footer {
-  text-align: center; padding: 4px 8px;
+  text-align: center; padding: 3px 6px;
   background: rgba(15, 43, 92, 0.85);
-  color: #bae6fd; font-size: 11px; font-weight: 900; letter-spacing: 0.2px;
+  color: #bae6fd; font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px;
 }
 
 @media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (orientation: portrait) {
+  .modal-backdrop.garage-blueprint-backdrop {
+    background-position: 28% 50%;
+  }
   .gp-blueprint-layout {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(145px, 0.72fr) minmax(0, 1.48fr);
-    gap: 7px;
+    grid-template-rows: minmax(190px, 0.82fr) minmax(0, 1.38fr);
   }
-  .gp-showcase-col { padding-bottom: 2px; }
+  #garageBikeCanvas { left: 10%; bottom: 16%; width: 80%; height: 68%; }
+  .gp-upgrade-col { padding: 0 10px 10px 10px; }
   .gp-upg-desc { display: none; }
-  .gp-upg-card { padding: 5px 8px; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .modal-backdrop.garage-blueprint-backdrop {
-    background-position: center 62%;
-    padding: 5px 12px;
+    background-position: center 50%;
+    padding: 0;
   }
-  .gp-shell { gap: 4px; }
-  .gp-topbar { padding: 3px 9px; }
-  .gp-topbar .secondary-btn, .gp-topbar .close-btn { padding: 4px 8px; font-size: 10.5px; }
+  .gp-square-back-btn { top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 9px; }
   .gp-blueprint-layout {
-    grid-template-columns: minmax(0, 1.22fr) minmax(260px, 0.98fr);
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) clamp(228px, 31.5vw, 310px);
   }
-  .gp-showcase-col { padding-bottom: 6px; }
-  .gp-bike-tabs { gap: 4px; margin-bottom: 4px; flex-wrap: nowrap; overflow-x: auto; }
-  .g-bike-btn { padding: 3px 6.5px; font-size: 9.5px; white-space: nowrap; flex-shrink: 0; }
-  .gp-bike-action { padding: 3px 8px; font-size: 10px; }
-  .gp-bike-action span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gp-bike-action .primary-btn { padding: 3px 9px; font-size: 10px; }
-  .gp-blueprint-ruler { display: none; }
-  .gp-panel-box { padding: 6px 8px; gap: 4px; }
-  .gp-panel-header { padding-bottom: 4px; }
-  .gp-panel-header h3 { font-size: 12.5px; }
-  .gp-subtab { padding: 3px 7px; font-size: 10px; }
+  #garageBikeCanvas { left: 9%; bottom: 10%; width: 79%; height: 70%; }
+  .gp-arrow-btn { width: 32px; height: 42px; }
+  .gp-upgrade-col { padding: 8px 10px 8px 0; gap: 5px; }
+  .gp-panel-box { padding: 6px 7px; gap: 4px; }
+  .gp-panel-header { gap: 4px; padding-bottom: 4px; }
+  .gp-panel-header h3 { font-size: 12px; }
+  .gp-coin-mini { font-size: 10px; padding: 1.5px 6px; }
+  .gp-subtab { padding: 3px 5px; font-size: 9.5px; }
   .gp-upgrade-list { gap: 4px; }
   .gp-upg-card {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-    padding: 4px 6px; gap: 6px;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    padding: 3.5px 5px; gap: 5px;
   }
-  .gp-upg-icon { width: 32px; height: 32px; }
-  .gp-upg-icon svg { width: 24px; height: 24px; }
-  .upg-info strong { font-size: 11px; }
+  .gp-upg-icon { width: 30px; height: 30px; }
+  .gp-upg-icon svg { width: 22px; height: 22px; }
+  .upg-info strong { font-size: 10.5px; }
   .gp-upg-desc { display: none; }
   .upg-pips { margin-top: 2px; }
-  .pip { width: 13px; height: 4px; }
-  .gp-upg-buy-btn { padding: 4px 7px; min-width: 56px; font-size: 10px; }
-  .gp-club-card { gap: 5px; }
-  .gp-club-head { padding: 4px 7px; gap: 8px; }
-  .gp-club-avatar { width: 32px; height: 46px; }
-  .gp-club-card h3 { font-size: 12px; }
-  .gp-club-card p { font-size: 9.5px; line-height: 1.25; }
-  .mod-tag { font-size: 9.5px; padding: 2px 5px; }
-  .gp-club-next { padding: 5px 7px; gap: 4px; }
+  .pip { width: 11px; height: 3.5px; }
+  .gp-upg-buy-btn { padding: 3.5px 6px; min-width: 48px; font-size: 9.5px; }
+  .gp-club-card { gap: 4px; }
+  .gp-club-head { padding: 4px 6px; gap: 6px; }
+  .gp-club-avatar { width: 30px; height: 42px; }
+  .gp-club-card h3 { font-size: 11px; }
+  .gp-club-card p { font-size: 9px; line-height: 1.25; }
+  .mod-tag { font-size: 9px; padding: 2px 4px; }
+  .gp-club-next { padding: 4px 6px; gap: 4px; }
   .gp-club-next p { display: none; }
-  .gp-club-next .primary-btn { padding: 5px 8px; font-size: 10.5px; }
-  .gp-upgrade-col { gap: 5px; }
-  .gp-spec-cell { padding: 3px 7px; font-size: 9.5px; }
-  .gp-blueprint-footer { padding: 2px 6px; font-size: 10px; }
+  .gp-club-next .primary-btn { padding: 4px 6px; font-size: 10px; }
+  .gp-spec-cell { padding: 2.5px 6px; font-size: 9px; }
+  .gp-blueprint-footer { padding: 2px 5px; font-size: 9.5px; }
 }
 
 /* 3-Frame Illustrated Micro-Comics */
