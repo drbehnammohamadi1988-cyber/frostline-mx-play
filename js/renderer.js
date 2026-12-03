@@ -8,7 +8,10 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261202s';
+} from './sprites.js?v=20261203a';
+
+let showcaseConfigOverride = null;
+const getCfg = () => showcaseConfigOverride || activeConfig;
 
 if (!CanvasRenderingContext2D.prototype.roundRect) {
   CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -136,11 +139,12 @@ function drawTubeDesign(x1, y1, x2, y2, w, strokeCol = '#94a3b8', fillCol = '#33
 }
 
 function drawWheelSkin(wheel, isRear) {
+  const cfg = getCfg();
   const R = RIG.wheelRadiusDesign;
-  const style = activeConfig.treadStyle;
-  const tireUpgraded = (activeConfig.upgrades?.tires || 0) >= 3;
-  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
-  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
+  const style = cfg.treadStyle;
+  const tireUpgraded = (cfg.upgrades?.tires || 0) >= 3;
+  const chasUpgraded = (cfg.upgrades?.chassis || 0) >= 3;
+  const bSpec = BIKE_SPRITE_SPECS[cfg.skin];
   const wheelImg = bSpec ? getReadySprite(bSpec.wheelKey) : null;
 
   ctx.save();
@@ -229,10 +233,11 @@ function drawWheelSkin(wheel, isRear) {
 }
 
 function drawRearSuspensionSkin(rig) {
+  const cfg = getCfg();
   const A = RIG.anchorsDesign;
   const pvX = A.swingarmPivot.x, pvY = A.swingarmPivot.y;
-  const skin = activeConfig.skin;
-  const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
+  const skin = cfg.skin;
+  const suspUpgraded = (cfg.upgrades?.suspension || 0) >= 3;
   const bSpec = BIKE_SPRITE_SPECS[skin];
   const rSpec = bSpec ? REAR_SPRITE_SPECS[bSpec.rearType] : null;
   const shockImg = rSpec ? getReadySprite(rSpec.shockKey) : null;
@@ -359,14 +364,15 @@ function drawRearSuspensionSkin(rig) {
 }
 
 function drawFrontForkUpperSprite() {
-  const bSpec = BIKE_SPRITE_SPECS[activeConfig.skin];
+  const cfg = getCfg();
+  const bSpec = BIKE_SPRITE_SPECS[cfg.skin];
   const fSpec = bSpec ? FORK_SPRITE_SPECS[bSpec.forkType] : null;
   const upperImg = fSpec ? getReadySprite(fSpec.upperKey) : null;
   if (!upperImg) return false;
 
   const A = RIG.anchorsDesign;
   const F = RIG.fork;
-  const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
+  const suspUpgraded = (cfg.upgrades?.suspension || 0) >= 3;
   const drawH = (F.stanchionBot + fSpec.upperExtraBotU) / (fSpec.upperBotV - fSpec.upperPinV);
   const drawW = drawH * (upperImg.naturalWidth / upperImg.naturalHeight) * (fSpec.upperWidthScale || 1.0);
 
@@ -384,11 +390,12 @@ function drawFrontForkUpperSprite() {
 }
 
 function drawFrontForkSkin(upperAlreadyDrawn = false) {
+  const cfg = getCfg();
   const A = RIG.anchorsDesign;
   const F = RIG.fork;
-  const skin = activeConfig.skin;
-  const suspUpgraded = (activeConfig.upgrades?.suspension || 0) >= 3;
-  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const skin = cfg.skin;
+  const suspUpgraded = (cfg.upgrades?.suspension || 0) >= 3;
+  const chasUpgraded = (cfg.upgrades?.chassis || 0) >= 3;
   const bSpec = BIKE_SPRITE_SPECS[skin];
   const fSpec = bSpec ? FORK_SPRITE_SPECS[bSpec.forkType] : null;
   const lowerImg = fSpec ? getReadySprite(fSpec.lowerKey) : null;
@@ -713,10 +720,11 @@ function drawScooterChassisDesign(A, pal, engUpgraded, chasUpgraded) {
 }
 
 function drawChassisSkin() {
+  const cfg = getCfg();
   const A = RIG.anchorsDesign;
-  const skin = activeConfig.skin;
-  const engUpgraded = (activeConfig.upgrades?.engine || 0) >= 3;
-  const chasUpgraded = (activeConfig.upgrades?.chassis || 0) >= 3;
+  const skin = cfg.skin;
+  const engUpgraded = (cfg.upgrades?.engine || 0) >= 3;
+  const chasUpgraded = (cfg.upgrades?.chassis || 0) >= 3;
   const bSpec = BIKE_SPRITE_SPECS[skin];
   const chasImg = bSpec ? getReadySprite(bSpec.chassisKey) : null;
 
@@ -820,13 +828,13 @@ function drawChassisSkin() {
     drawTubeDesign(A.headTube.x - 4, A.headTube.y - 24, A.handlebars.x, A.handlebars.y, 6.5, '#cbd5e1', '#334155');
     ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#dc2626';
     ctx.beginPath(); ctx.moveTo(104, -84); ctx.lineTo(136, -62); ctx.lineTo(128, -36); ctx.lineTo(102, -46); ctx.closePath(); ctx.fill(); ctx.stroke();
-  } else if (skin === 'wego' || activeConfig.chassisStyle === 'scooter') {
-    drawScooterChassisDesign(A, activeConfig.chassisPalette, engUpgraded, chasUpgraded);
+  } else if (skin === 'wego' || cfg.chassisStyle === 'scooter') {
+    drawScooterChassisDesign(A, cfg.chassisPalette, engUpgraded, chasUpgraded);
   }
 
   ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.arc(A.handlebars.x, A.handlebars.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  if (skin !== 'wego' && activeConfig.chassisStyle !== 'scooter') {
+  if (skin !== 'wego' && cfg.chassisStyle !== 'scooter') {
     ctx.beginPath(); ctx.roundRect(A.footpegs.x - 13, A.footpegs.y - 4.5, 26, 9, 4); ctx.fill(); ctx.stroke();
   }
 }
@@ -1545,9 +1553,10 @@ export function renderFrame(frameDt, nowMs, debugMode) {
   ctx.restore();
 }
 
-/** Render the parked selected motorcycle cleanly (no rider) onto the Main Menu showcase canvas. */
-export function drawMenuBikeShowcase(targetCanvas) {
-  if (!targetCanvas || !activeConfig) return;
+/** Render a parked motorcycle cleanly onto Main Menu or Garage Blueprint showcase canvas. */
+export function drawMenuBikeShowcase(targetCanvas, previewConfig = null, options = {}) {
+  const cfg = previewConfig || activeConfig;
+  if (!targetCanvas || !cfg) return;
   const cw = targetCanvas.clientWidth || 560;
   const ch = targetCanvas.clientHeight || 340;
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -1561,43 +1570,112 @@ export function drawMenuBikeShowcase(targetCanvas) {
   bCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
   bCtx.clearRect(0, 0, cw, ch);
 
-  const midX = 0.5 * (rearWheel.x + frontWheel.x) * UNITS_PER_METER;
-  const groundDesignY = (Math.max(rearWheel.y, frontWheel.y) + RIG.wheelRadiusM) * UNITS_PER_METER;
-  const wheelSpanDesign = Math.max(260, (frontWheel.x - rearWheel.x + RIG.wheelRadiusM * 2.25) * UNITS_PER_METER);
-  const scale = Math.min((cw * 0.88) / wheelSpanDesign, (ch * 0.86) / 260);
-  const floorY = ch * 0.962;
-  const originX = cw * 0.50 - midX * scale;
-  const rearScreenX = originX + rearWheel.x * UNITS_PER_METER * scale;
-  const frontScreenX = originX + frontWheel.x * UNITS_PER_METER * scale;
-  const tireShadowRx = Math.max(22, RIG.wheelRadiusM * UNITS_PER_METER * scale * 0.88);
-  const contactRy = Math.max(4, Math.min(8.5, ch * 0.028));
-
-  // Ground contact shadows directly beneath both parked tires + soft under-frame fill
-  bCtx.save();
-  const baseGrad = bCtx.createRadialGradient(cw * 0.50, floorY + 1, 8, cw * 0.50, floorY + 1, cw * 0.42);
-  baseGrad.addColorStop(0, 'rgba(10, 8, 7, 0.36)');
-  baseGrad.addColorStop(0.7, 'rgba(10, 8, 7, 0.14)');
-  baseGrad.addColorStop(1, 'rgba(10, 8, 7, 0)');
-  bCtx.fillStyle = baseGrad;
-  bCtx.beginPath();
-  bCtx.ellipse(cw * 0.50, floorY + 1, cw * 0.42, contactRy * 1.15, 0, 0, Math.PI * 2);
-  bCtx.fill();
-
-  for (const wx of [rearScreenX, frontScreenX]) {
-    const tGrad = bCtx.createRadialGradient(wx, floorY, 2, wx, floorY, tireShadowRx);
-    tGrad.addColorStop(0, 'rgba(8, 6, 5, 0.68)');
-    tGrad.addColorStop(0.55, 'rgba(8, 6, 5, 0.34)');
-    tGrad.addColorStop(1, 'rgba(8, 6, 5, 0)');
-    bCtx.fillStyle = tGrad;
-    bCtx.beginPath();
-    bCtx.ellipse(wx, floorY, tireShadowRx, contactRy, 0, 0, Math.PI * 2);
-    bCtx.fill();
-  }
-  bCtx.restore();
-
+  const savedRIG = { ...RIG };
+  const savedBike = { ...bike };
+  const savedFront = { ...frontWheel };
+  const savedRear = { ...rearWheel };
+  const savedSusp = { ...suspState };
   const prevCtx = ctx;
   ctx = bCtx;
+  showcaseConfigOverride = cfg;
+
   try {
+    // Apply static level parked geometry for the inspected bike without mutating live stage state
+    const rakeRad = cfg.rakeDeg * DEG2RAD;
+    const toLocalM = (pt) => ({ x: (pt.x - cfg.com.x) * U2M, y: (pt.y - cfg.com.y) * U2M });
+    const anchorsM = {};
+    for (const [k, v] of Object.entries(cfg.anchors)) anchorsM[k] = toLocalM(v);
+
+    const forkTravelM = cfg.fork.travel * U2M;
+    const forkSLockM = (cfg.fork.bumpStopY + cfg.fork.lowerLegLen) * U2M;
+    const forkSExtM = forkSLockM + forkTravelM;
+    const forkAxisLocal = { x: Math.sin(rakeRad), y: Math.cos(rakeRad) };
+    const uFork = forkTravelM * cfg.fork.restSag;
+    const sSagFork = forkSExtM - uFork;
+    const fAxleXLocal = anchorsM.headTube.x + sSagFork * forkAxisLocal.x;
+    const fAxleYLocal = anchorsM.headTube.y + sSagFork * forkAxisLocal.y;
+
+    const rearMinA = cfg.rear.minAngleDeg * DEG2RAD;
+    const rearMaxA = cfg.rear.maxAngleDeg * DEG2RAD;
+    const alphaRear = rearMinA + (rearMaxA - rearMinA) * cfg.rear.restSagRatio;
+    const rearArmLenM = cfg.rear.armLen * U2M;
+    const rAxleXLocal = anchorsM.swingarmPivot.x - rearArmLenM * Math.cos(alphaRear);
+    const rAxleYLocal = anchorsM.swingarmPivot.y - rearArmLenM * Math.sin(alphaRear);
+
+    Object.assign(RIG, {
+      com: { ...cfg.com },
+      rakeRad,
+      anchorsDesign: cfg.anchors,
+      anchorsM,
+      fork: cfg.fork,
+      forkTravelM,
+      forkSLockM,
+      forkSExtM,
+      forkAxisLocal,
+      rear: cfg.rear,
+      rearMinA,
+      rearMaxA,
+      rearRestA: alphaRear,
+      rearArmLenM,
+      rearTopX: cfg.anchors.shockTop.x - cfg.anchors.swingarmPivot.x,
+      rearTopY: cfg.anchors.shockTop.y - cfg.anchors.swingarmPivot.y,
+      rearFX: cfg.anchors.linkageLower.x - cfg.anchors.swingarmPivot.x,
+      rearFY: cfg.anchors.linkageLower.y - cfg.anchors.swingarmPivot.y,
+      wheelRadiusM: cfg.wheelRadiusM,
+      wheelRadiusDesign: cfg.wheelRadiusM * UNITS_PER_METER
+    });
+
+    const standH = fAxleYLocal + cfg.wheelRadiusM;
+    bike.cx = 0;
+    bike.cy = -standH;
+    bike.angle = 0;
+    frontWheel.x = bike.cx + fAxleXLocal;
+    frontWheel.y = bike.cy + fAxleYLocal;
+    frontWheel.spinAngle = 0;
+    rearWheel.x = bike.cx + rAxleXLocal;
+    rearWheel.y = bike.cy + rAxleYLocal;
+    rearWheel.spinAngle = 0;
+    suspState.uFork = uFork;
+    suspState.alphaRear = alphaRear;
+    suspState.rearLockFlash = 0;
+    suspState.forkLockFlash = 0;
+
+    const midX = 0.5 * (rearWheel.x + frontWheel.x) * UNITS_PER_METER;
+    const groundDesignY = (Math.max(rearWheel.y, frontWheel.y) + RIG.wheelRadiusM) * UNITS_PER_METER;
+    const wheelSpanDesign = Math.max(260, (frontWheel.x - rearWheel.x + RIG.wheelRadiusM * 2.25) * UNITS_PER_METER);
+    const widthFactor = options.widthFactor || 0.88;
+    const heightDenom = options.heightDenom || 260;
+    const scale = Math.min((cw * widthFactor) / wheelSpanDesign, (ch * 0.86) / heightDenom);
+    const floorY = ch * (options.floorFrac ?? 0.962);
+    const originX = cw * 0.50 - midX * scale;
+    const rearScreenX = originX + rearWheel.x * UNITS_PER_METER * scale;
+    const frontScreenX = originX + frontWheel.x * UNITS_PER_METER * scale;
+    const tireShadowRx = Math.max(22, RIG.wheelRadiusM * UNITS_PER_METER * scale * 0.88);
+    const contactRy = Math.max(4, Math.min(8.5, ch * 0.028));
+
+    // Ground contact shadows directly beneath both parked tires + soft under-frame fill
+    bCtx.save();
+    const baseGrad = bCtx.createRadialGradient(cw * 0.50, floorY + 1, 8, cw * 0.50, floorY + 1, cw * 0.42);
+    baseGrad.addColorStop(0, 'rgba(10, 8, 7, 0.36)');
+    baseGrad.addColorStop(0.7, 'rgba(10, 8, 7, 0.14)');
+    baseGrad.addColorStop(1, 'rgba(10, 8, 7, 0)');
+    bCtx.fillStyle = baseGrad;
+    bCtx.beginPath();
+    bCtx.ellipse(cw * 0.50, floorY + 1, cw * 0.42, contactRy * 1.15, 0, 0, Math.PI * 2);
+    bCtx.fill();
+
+    for (const wx of [rearScreenX, frontScreenX]) {
+      const tGrad = bCtx.createRadialGradient(wx, floorY, 2, wx, floorY, tireShadowRx);
+      tGrad.addColorStop(0, 'rgba(8, 6, 5, 0.68)');
+      tGrad.addColorStop(0.55, 'rgba(8, 6, 5, 0.34)');
+      tGrad.addColorStop(1, 'rgba(8, 6, 5, 0)');
+      bCtx.fillStyle = tGrad;
+      bCtx.beginPath();
+      bCtx.ellipse(wx, floorY, tireShadowRx, contactRy, 0, 0, Math.PI * 2);
+      bCtx.fill();
+    }
+    bCtx.restore();
+
     ctx.save();
     ctx.translate(originX, floorY - groundDesignY * scale);
     ctx.scale(scale, scale);
@@ -1611,8 +1689,8 @@ export function drawMenuBikeShowcase(targetCanvas) {
 
     const rig = solveRearGeometry(suspState.alphaRear);
     drawRearSuspensionSkin(rig);
-    const fSpec = BIKE_SPRITE_SPECS[activeConfig.skin]
-      ? FORK_SPRITE_SPECS[BIKE_SPRITE_SPECS[activeConfig.skin].forkType]
+    const fSpec = BIKE_SPRITE_SPECS[cfg.skin]
+      ? FORK_SPRITE_SPECS[BIKE_SPRITE_SPECS[cfg.skin].forkType]
       : null;
     if (fSpec?.drawBehindChassis) {
       drawFrontForkSkin(false);
@@ -1625,5 +1703,11 @@ export function drawMenuBikeShowcase(targetCanvas) {
     ctx.restore();
   } finally {
     ctx = prevCtx;
+    showcaseConfigOverride = null;
+    Object.assign(RIG, savedRIG);
+    Object.assign(bike, savedBike);
+    Object.assign(frontWheel, savedFront);
+    Object.assign(rearWheel, savedRear);
+    Object.assign(suspState, savedSusp);
   }
 }
