@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite, drawThreePointAffineSprite
-} from './sprites.js?v=20261203f';
+} from './sprites.js?v=20261203g';
 
 let showcaseConfigOverride = null;
 const getCfg = () => showcaseConfigOverride || activeConfig;
@@ -1276,7 +1276,7 @@ function drawLevelWorld(nowSec) {
       ctx.beginPath(); ctx.roundRect(lx - 18, ly - 95, 36, 36, 6); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 60); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = '900 22px "Gandom", system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px "Vazirmatn", system-ui'; ctx.textAlign = 'center';
       ctx.fillText('⚠', lx, ly - 69);
 
       // Spikes along abyss bottom
@@ -1377,7 +1377,7 @@ function drawLevelWorld(nowSec) {
     const cy = c.y * UNITS_PER_METER + bob;
     ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fef3c7'; ctx.font = '800 20px "Gandom", system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#fef3c7'; ctx.font = '700 20px "Vazirmatn", system-ui'; ctx.textAlign = 'center';
     ctx.fillText('★', cx, cy + 7);
   }
 
@@ -1401,7 +1401,7 @@ function drawLevelWorld(nowSec) {
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - 240); ctx.stroke();
     ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(sx - 75, sy - 275, 150, 44, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = '800 24px "Gandom", system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff'; ctx.font = '700 24px "Vazirmatn", system-ui'; ctx.textAlign = 'center';
     ctx.fillText('FINISH', sx, sy - 245);
   }
 
@@ -1430,7 +1430,7 @@ function drawLevelWorld(nowSec) {
     ctx.beginPath(); ctx.roundRect(-45, -130, 56, 95, 20); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(-5, -158, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     // Label
-    ctx.fillStyle = '#f8fafc'; ctx.font = '800 26px "Gandom", system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc'; ctx.font = '700 26px "Vazirmatn", system-ui'; ctx.textAlign = 'center';
     ctx.fillText(`👻 ${ghost.name}`, 0, -200);
     ctx.restore();
   }
@@ -1441,7 +1441,7 @@ function drawLevelWorld(nowSec) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, 1 - t * t);
     ctx.translate(p.x * UNITS_PER_METER, p.y * UNITS_PER_METER);
-    ctx.font = '900 34px "Gandom", system-ui';
+    ctx.font = '700 34px "Vazirmatn", system-ui';
     ctx.textAlign = 'center';
     ctx.lineWidth = 6;
     ctx.strokeStyle = '#0f172a';

@@ -31,7 +31,7 @@ export const MENU_PEJMAN_KEYS = {
   4: 'pejman_menu_4'
 };
 
-const SPRITE_VERSION = '20261203f';
+const SPRITE_VERSION = '20261203g';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 

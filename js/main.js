@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203f';
+} from './renderer.js?v=20261203g';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -145,8 +145,8 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203f`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203f`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203g`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203g`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -300,7 +300,7 @@ function renderGarage() {
     row.className = 'gp-upg-card';
     row.innerHTML = `
       <div class="gp-upg-icon">
-        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203e" alt="${partName}" />
+        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203g" alt="${partName}" />
       </div>
       <div class="upg-info">
         <strong>${partName}</strong>
