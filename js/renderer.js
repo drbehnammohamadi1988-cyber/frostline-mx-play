@@ -7,8 +7,8 @@ import { stuntState } from './stunts.js';
 import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
-  drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261203c';
+  drawPinnedSprite, drawTwoPointSprite, drawThreePointAffineSprite
+} from './sprites.js?v=20261203d';
 
 let showcaseConfigOverride = null;
 const getCfg = () => showcaseConfigOverride || activeConfig;
@@ -244,20 +244,33 @@ function drawRearSuspensionSkin(rig) {
       rSpec.shockBotUv[0], rSpec.shockBotUv[1],
       1.0
     );
+    const rockerImg = rSpec.rockerKey ? getReadySprite(rSpec.rockerKey) : null;
+    const pullrodImg = rSpec.pullrodKey ? getReadySprite(rSpec.pullrodKey) : null;
+    const hasLinkageSprites = Boolean(RIG.rear.type === 'linkage' && rockerImg && pullrodImg);
     if (RIG.rear.type === 'linkage') {
-      // Pro-Link pull-rod & rocker bell-crank connecting shock bottom eyelet to swingarm & frame
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 8.5;
-      ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4.8;
-      ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
-      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.0;
-      ctx.beginPath();
-      ctx.moveTo(RIG.rearFX, RIG.rearFY);
-      ctx.lineTo(rig.bellPullX, rig.bellPullY);
-      ctx.lineTo(rig.shockBotX, rig.shockBotY);
-      ctx.closePath();
-      ctx.fill(); ctx.stroke();
+      if (hasLinkageSprites) {
+        drawTwoPointSprite(
+          ctx, pullrodImg,
+          rig.armLugX, rig.armLugY, rig.bellPullX, rig.bellPullY,
+          rSpec.pullrodArmUv[0], rSpec.pullrodArmUv[1],
+          rSpec.pullrodBellUv[0], rSpec.pullrodBellUv[1],
+          1.0
+        );
+      } else {
+        // Fallback Pro-Link pull-rod & rocker bell-crank connecting shock bottom eyelet to swingarm & frame
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 8.5;
+        ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4.8;
+        ctx.beginPath(); ctx.moveTo(rig.armLugX, rig.armLugY); ctx.lineTo(rig.bellPullX, rig.bellPullY); ctx.stroke();
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(RIG.rearFX, RIG.rearFY);
+        ctx.lineTo(rig.bellPullX, rig.bellPullY);
+        ctx.lineTo(rig.shockBotX, rig.shockBotY);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
     }
     drawTwoPointSprite(
       ctx, armImg,
@@ -267,10 +280,24 @@ function drawRearSuspensionSkin(rig) {
       1.0
     );
     if (RIG.rear.type === 'linkage') {
-      drawBoltDesign(rig.shockBotX, rig.shockBotY, 4.4, '#cbd5e1');
-      drawBoltDesign(rig.bellPullX, rig.bellPullY, 4.0, '#cbd5e1');
-      drawBoltDesign(RIG.rearFX, RIG.rearFY, 4.2, '#cbd5e1');
-      drawBoltDesign(rig.armLugX, rig.armLugY, 4.0, '#cbd5e1');
+      if (hasLinkageSprites) {
+        drawThreePointAffineSprite(
+          ctx, rockerImg,
+          rSpec.rockerFrameUv, rSpec.rockerPullUv, rSpec.rockerShockUv,
+          { x: RIG.rearFX, y: RIG.rearFY },
+          { x: rig.bellPullX, y: rig.bellPullY },
+          { x: rig.shockBotX, y: rig.shockBotY }
+        );
+        drawBoltDesign(rig.shockBotX, rig.shockBotY, 1.9, '#94a3b8');
+        drawBoltDesign(rig.bellPullX, rig.bellPullY, 1.9, '#94a3b8');
+        drawBoltDesign(RIG.rearFX, RIG.rearFY, 2.0, '#94a3b8');
+        drawBoltDesign(rig.armLugX, rig.armLugY, 1.9, '#94a3b8');
+      } else {
+        drawBoltDesign(rig.shockBotX, rig.shockBotY, 4.4, '#cbd5e1');
+        drawBoltDesign(rig.bellPullX, rig.bellPullY, 4.0, '#cbd5e1');
+        drawBoltDesign(RIG.rearFX, RIG.rearFY, 4.2, '#cbd5e1');
+        drawBoltDesign(rig.armLugX, rig.armLugY, 4.0, '#cbd5e1');
+      }
     }
     if (suspState.rearLockFlash > 0.05) {
       drawBoltDesign(rig.shockBotX, rig.shockBotY, 8, '#ef4444');

@@ -511,17 +511,12 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   padding: 0;
   background-color: #141110;
   background-image:
-    linear-gradient(to left, rgba(8, 16, 34, 0.38) 0%, rgba(8, 16, 34, 0.14) 34%, rgba(8, 16, 34, 0) 48%),
-    url('./assets/sprites/garage_interior_bg.webp?v=20261203c');
+    linear-gradient(to left, rgba(8, 12, 16, 0.30) 0%, rgba(8, 12, 16, 0.08) 36%, rgba(8, 12, 16, 0) 50%),
+    url('./assets/sprites/garage_interior_bg.webp?v=20261203d');
   background-size: cover;
-  background-position: 34% 50%;
+  background-position: center 50%;
   background-repeat: no-repeat;
   overflow: hidden;
-}
-@media (min-aspect-ratio: 19 / 10) and (orientation: landscape) {
-  .modal-backdrop.garage-blueprint-backdrop {
-    background-position: center 50%;
-  }
 }
 
 .gp-square-back-btn {
@@ -529,12 +524,12 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   z-index: 62;
   width: 38px; height: 38px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(10, 26, 56, 0.88);
-  border: 2px solid rgba(125, 211, 252, 0.72);
-  box-shadow: 0 3px 0 #091120;
-  color: #f8fafc; cursor: pointer;
+  background: rgba(12, 30, 34, 0.90);
+  border: 2px solid #141110;
+  box-shadow: 0 3px 0 #141110, inset 0 1px 0 rgba(247, 181, 56, 0.35);
+  color: #FFF8EB; cursor: pointer;
 }
-.gp-square-back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #091120; }
+.gp-square-back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #141110; }
 
 .gp-shell {
   width: 100%; height: 100%;
@@ -543,7 +538,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 .gp-blueprint-layout {
   width: 100%; height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(240px, 32vw, 355px);
+  grid-template-columns: minmax(0, 1fr) clamp(245px, 33vw, 360px);
   align-items: stretch;
 }
 
@@ -568,13 +563,12 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   z-index: 6;
   width: 36px; height: 46px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(10, 26, 56, 0.78);
-  border: 1.5px solid rgba(125, 211, 252, 0.65);
-  box-shadow: 0 3px 0 rgba(9, 17, 32, 0.9);
-  color: #e0f2fe; cursor: pointer;
-  backdrop-filter: blur(3px);
+  background: rgba(12, 30, 34, 0.88);
+  border: 2px solid #141110;
+  box-shadow: 0 3px 0 #141110, inset 0 1px 0 rgba(247, 181, 56, 0.35);
+  color: #FFF8EB; cursor: pointer;
 }
-.gp-arrow-btn:active { transform: translateY(calc(-50% + 2px)); box-shadow: 0 1px 0 #091120; }
+.gp-arrow-btn:active { transform: translateY(calc(-50% + 2px)); box-shadow: 0 1px 0 #141110; }
 .gp-arrow-left { left: max(10px, env(safe-area-inset-left)); }
 .gp-arrow-right { right: 8px; }
 
@@ -583,19 +577,20 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   transform: translateX(-50%); z-index: 6;
   display: flex; align-items: center; gap: 8px; white-space: nowrap;
   padding: 4px 12px; border-radius: 999px;
-  background: rgba(10, 22, 44, 0.84);
-  border: 1.5px solid rgba(125, 211, 252, 0.45);
-  color: #f8fafc; font-size: clamp(10.5px, 1.3vw, 12px); font-weight: 800;
+  background: rgba(12, 26, 29, 0.90);
+  border: 2px solid #141110;
+  box-shadow: 0 3px 0 #141110;
+  color: #FFF8EB; font-size: clamp(10.5px, 1.3vw, 12px); font-weight: 800;
 }
-.gp-status-badge { color: #38d39f; font-weight: 900; }
+.gp-status-badge { color: #4ade80; font-weight: 900; }
 .gp-mini-buy-btn {
   padding: 3px 9px; border-radius: 7px; cursor: pointer;
-  border: 1.5px solid #141110; background: #10b981; color: #052e16;
+  border: 1.5px solid #141110; background: #F7B538; color: #141110;
   font-size: 10.5px; font-weight: 900;
 }
 .gp-mini-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* Right Compact Column (~32% Width matching Purple Outline) */
+/* Right Compact Column (~32% Width matching Reference Frame) */
 .gp-upgrade-col {
   display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 10px);
   height: 100%; min-height: 0;
@@ -604,66 +599,102 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 .gp-panel-box {
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; gap: 6px;
-  padding: clamp(8px, 1.3vh, 11px);
-  border-radius: 13px;
-  background: rgba(10, 26, 56, 0.88);
-  border: 2px solid rgba(125, 211, 252, 0.65);
-  box-shadow: 0 5px 0 rgba(9, 17, 32, 0.92), inset 0 0 0 1px rgba(186, 230, 253, 0.14);
-  backdrop-filter: blur(4px);
+  padding: 2px 4px;
+  border-radius: 16px;
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 22px 20px;
+  border-image-source: url('./assets/sprites/garage_panel_bg.webp?v=20261203d');
+  border-image-slice: 80 74 80 74 fill;
+  border-image-width: 22px 20px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 5px 0 rgba(10, 12, 14, 0.88));
 }
 .gp-panel-header {
   display: flex; flex-direction: column; gap: 4px;
   padding-bottom: 5px;
-  border-bottom: 1.5px solid rgba(125, 211, 252, 0.32);
+  border-bottom: 1.5px solid rgba(247, 181, 56, 0.28);
 }
 .gp-panel-title-row {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
 }
-.gp-panel-header h3 { font-size: clamp(12.5px, 1.45vw, 15px); font-weight: 900; color: #f8fafc; margin: 0; }
+.gp-panel-header h3 { font-size: clamp(13px, 1.45vw, 15px); font-weight: 900; color: #FFF8EB; margin: 0; text-shadow: 0 2px 0 #141110; }
 .gp-coin-mini {
   padding: 2px 8px; border-radius: 999px;
-  background: rgba(247, 181, 56, 0.18); border: 1px solid rgba(247, 181, 56, 0.55);
-  color: #fde68a; font-size: 11px; font-weight: 900; white-space: nowrap;
+  background: rgba(14, 17, 20, 0.82); border: 1.5px solid #141110;
+  color: #F7B538; font-size: 11px; font-weight: 900; white-space: nowrap;
 }
 
 .gp-upgrade-list {
-  display: flex; flex-direction: column; gap: 5px;
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: space-evenly; gap: 7px;
 }
 .gp-upg-card {
-  display: grid; grid-template-columns: 38px minmax(0, 1fr) auto;
-  align-items: center; gap: 7px;
-  padding: 5px 7px; border-radius: 9px;
-  background: rgba(13, 38, 80, 0.72);
-  border: 1.5px solid rgba(125, 211, 252, 0.42);
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center; gap: 9px;
+  padding: 7px 9px; border-radius: 10px;
+  background: rgba(12, 26, 30, 0.78);
+  border: 1.5px solid #141110;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 0 rgba(10, 12, 14, 0.72);
 }
 .gp-upg-icon {
-  width: 38px; height: 38px;
+  width: 46px; height: 46px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 8px;
-  background: rgba(10, 26, 56, 0.86);
-  border: 1px solid rgba(125, 211, 252, 0.42);
+  padding: 4px;
+  border-radius: 9px;
+  background: rgba(15, 24, 28, 0.92);
+  border: 1.5px solid #141110;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-.gp-upg-icon svg { width: 28px; height: 28px; }
-.upg-info strong { display: block; font-size: 11.5px; color: #f8fafc; }
-.upg-info strong small { color: #7dd3fc; font-weight: 700; }
-.gp-upg-desc { display: block; font-size: 9.5px; color: #cbd5e1; line-height: 1.25; margin-top: 1px; }
-.upg-pips { display: flex; gap: 3px; margin-top: 3px; }
-.pip { width: 13px; height: 4.5px; border-radius: 3px; background: #1e3a5f; border: 1px solid rgba(125, 211, 252, 0.25); }
-.pip.on { background: #38d39f; border-color: #6ee7b7; }
+.gp-upg-img {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block;
+}
+.upg-info {
+  min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+}
+.upg-info strong {
+  display: block; font-size: 13.5px; font-weight: 900; color: #FFF8EB;
+  line-height: 1.15; text-shadow: 0 1.5px 0 #141110;
+}
+.upg-pips { display: flex; align-items: center; gap: 3.5px; }
+.pip {
+  width: 18px; height: 8px; border-radius: 2px;
+  background: rgba(4, 6, 7, 0.78);
+  border: 1.5px solid #050607;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(245, 235, 214, 0.24);
+}
+.pip.on {
+  background: linear-gradient(180deg, #FFE44D 0%, #F7B538 100%);
+  border: 1.5px solid #141110;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 1px 0 rgba(0, 0, 0, 0.55);
+}
 .gp-upg-buy-btn {
-  padding: 5px 8px; min-width: 54px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 8px; min-width: 60px; border-radius: 8px;
   border: 2px solid #141110; box-shadow: 0 2.5px 0 #141110;
-  background: #F7B538; color: #141110; font-size: 10.5px; font-weight: 900; cursor: pointer;
+  background: linear-gradient(180deg, #FFD24C 0%, #E89D24 100%);
+  color: #141110; font-size: 11.5px; font-weight: 900; cursor: pointer;
 }
 .gp-upg-buy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #141110; }
-.gp-upg-buy-btn:disabled { background: #1e3a5f; color: #94a3b8; border-color: #0f172a; box-shadow: none; }
+.gp-upg-buy-btn:disabled {
+  background: rgba(16, 22, 26, 0.92); color: #F7B538;
+  border-color: #141110; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.65); opacity: 0.85; cursor: not-allowed;
+}
+.gp-upg-buy-btn.is-max {
+  background: rgba(15, 48, 42, 0.94); color: #6ee7b7; opacity: 1;
+}
+.gp-coin-svg { display: block; flex: none; }
+.gp-cost-num { direction: ltr; line-height: 1; }
 
-/* Bottom-Right Blueprint Spec Table */
+/* Bottom-Right Workshop Spec Table */
 .gp-spec-table-box {
   border-radius: 11px; overflow: hidden;
-  background: rgba(10, 26, 56, 0.90);
-  border: 2px solid rgba(125, 211, 252, 0.6);
-  box-shadow: 0 4px 0 rgba(9, 17, 32, 0.92);
+  background: rgba(11, 25, 28, 0.92);
+  border: 2px solid #141110;
+  box-shadow: 0 4px 0 #141110, inset 0 1px 0 rgba(247, 181, 56, 0.2);
 }
 .gp-spec-grid {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -671,21 +702,21 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 .gp-spec-cell {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
   padding: 4px 7px;
-  border-bottom: 1px solid rgba(125, 211, 252, 0.22);
-  border-left: 1px solid rgba(125, 211, 252, 0.22);
+  border-bottom: 1px solid rgba(148, 210, 189, 0.16);
+  border-left: 1px solid rgba(148, 210, 189, 0.16);
   font-size: 10px;
 }
-.gp-spec-cell span { color: #93c5fd; }
-.gp-spec-cell strong { color: #f8fafc; font-weight: 800; direction: ltr; }
+.gp-spec-cell span { color: #cbd5e1; }
+.gp-spec-cell strong { color: #F7B538; font-weight: 800; direction: ltr; }
 .gp-blueprint-footer {
   text-align: center; padding: 3px 6px;
-  background: rgba(15, 43, 92, 0.85);
-  color: #bae6fd; font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px;
+  background: rgba(16, 40, 44, 0.95);
+  color: #E6DCC8; font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px;
 }
 
 @media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (orientation: portrait) {
   .modal-backdrop.garage-blueprint-backdrop {
-    background-position: 28% 50%;
+    background-position: 36% 50%;
   }
   .gp-blueprint-layout {
     grid-template-columns: 1fr;
@@ -693,7 +724,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   }
   #garageBikeCanvas { left: 10%; bottom: 16%; width: 80%; height: 68%; }
   .gp-upgrade-col { padding: 0 10px 10px 10px; }
-  .gp-upg-desc { display: none; }
+  .gp-panel-box { border-width: 18px 16px; border-image-width: 18px 16px; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .modal-backdrop.garage-blueprint-backdrop {
@@ -702,27 +733,30 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   }
   .gp-square-back-btn { top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 9px; }
   .gp-blueprint-layout {
-    grid-template-columns: minmax(0, 1fr) clamp(228px, 31.5vw, 310px);
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 32.5vw, 320px);
   }
   #garageBikeCanvas { left: 9%; bottom: 10%; width: 79%; height: 70%; }
   .gp-arrow-btn { width: 32px; height: 42px; }
   .gp-upgrade-col { padding: 8px 10px 8px 0; gap: 5px; }
-  .gp-panel-box { padding: 6px 7px; gap: 4px; }
-  .gp-panel-header { gap: 4px; padding-bottom: 4px; }
+  .gp-panel-box {
+    border-width: 16px 15px; border-image-width: 16px 15px;
+    padding: 0 2px; gap: 4px;
+  }
+  .gp-panel-header { gap: 3px; padding-bottom: 3px; }
   .gp-panel-header h3 { font-size: 12px; }
   .gp-coin-mini { font-size: 10px; padding: 1.5px 6px; }
   .gp-upgrade-list { gap: 4px; }
   .gp-upg-card {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    padding: 3.5px 5px; gap: 5px;
+    grid-template-columns: 33px minmax(0, 1fr) auto;
+    padding: 3.5px 6px; gap: 6px;
   }
-  .gp-upg-icon { width: 30px; height: 30px; }
-  .gp-upg-icon svg { width: 22px; height: 22px; }
-  .upg-info strong { font-size: 10.5px; }
-  .gp-upg-desc { display: none; }
-  .upg-pips { margin-top: 2px; }
-  .pip { width: 11px; height: 3.5px; }
-  .gp-upg-buy-btn { padding: 3.5px 6px; min-width: 48px; font-size: 9.5px; }
+  .gp-upg-icon { width: 33px; height: 33px; padding: 2px; }
+  .upg-info { gap: 3px; }
+  .upg-info strong { font-size: 11px; }
+  .upg-pips { gap: 2.5px; }
+  .pip { width: 13px; height: 6px; }
+  .gp-upg-buy-btn { padding: 4px 6px; min-width: 52px; font-size: 10px; gap: 3px; }
+  .gp-coin-svg { width: 12px; height: 12px; }
   .gp-spec-cell { padding: 2.5px 6px; font-size: 9px; }
   .gp-blueprint-footer { padding: 2px 5px; font-size: 9.5px; }
 }

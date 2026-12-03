@@ -9,6 +9,7 @@ const SPRITE_KEYS = [
   'cg125_wheel', 'wego_wheel', 'apache_wheel', 'mx450_wheel',
   'urban_fork_upper', 'urban_fork_lower', 'mx450_fork_upper', 'mx450_fork_lower',
   'urban_swingarm', 'wego_cvt', 'urban_shock', 'mx450_swingarm', 'mx450_shock',
+  'mx450_rocker', 'mx450_pullrod',
   'pejman_head', 'pejman_torso', 'pejman_upperArm', 'pejman_forearm',
   'pejman_pelvis', 'pejman_thigh', 'pejman_shin', 'pejman_boot',
   'pejman2_head', 'pejman2_torso', 'pejman2_upperArm', 'pejman2_pelvis',
@@ -17,8 +18,10 @@ const SPRITE_KEYS = [
   'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot',
   'pejman4_head', 'pejman4_torso', 'pejman4_upperArm', 'pejman4_forearm',
   'pejman4_pelvis', 'pejman4_thigh', 'pejman4_shin', 'pejman4_boot',
-  'menu_garage_bg', 'garage_interior_bg', 'menu_logo_esi', 'pejman_menu_1', 'pejman_menu_2', 'pejman_menu_3', 'pejman_menu_4',
-  'btn_plate_gold', 'btn_plate_teal'
+  'menu_garage_bg', 'garage_interior_bg', 'garage_panel_bg', 'menu_logo_esi',
+  'pejman_menu_1', 'pejman_menu_2', 'pejman_menu_3', 'pejman_menu_4',
+  'btn_plate_gold', 'btn_plate_teal',
+  'upg_icon_engine', 'upg_icon_suspension', 'upg_icon_tires', 'upg_icon_chassis'
 ];
 
 export const MENU_PEJMAN_KEYS = {
@@ -28,7 +31,7 @@ export const MENU_PEJMAN_KEYS = {
   4: 'pejman_menu_4'
 };
 
-const SPRITE_VERSION = '20261203c';
+const SPRITE_VERSION = '20261203d';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 
@@ -184,7 +187,14 @@ export const REAR_SPRITE_SPECS = {
     shockBotUv: [0.345, 0.942],
     armKey: 'mx450_swingarm',
     armAxleUv: [0.095, 0.510],
-    armPivotUv: [0.915, 0.500]
+    armPivotUv: [0.915, 0.500],
+    rockerKey: 'mx450_rocker',
+    rockerFrameUv: [0.8833, 0.5645],
+    rockerPullUv: [0.2792, 0.8750],
+    rockerShockUv: [0.1264, 0.1378],
+    pullrodKey: 'mx450_pullrod',
+    pullrodArmUv: [0.0900, 0.4761],
+    pullrodBellUv: [0.9108, 0.4761]
   }
 };
 
@@ -269,4 +279,31 @@ export function drawTwoPointSprite(ctx, img, ax, ay, bx, by, u0, v0, u1, v1, per
   const sAng = Math.atan2((v1 - v0) * drawH, (u1 - u0) * drawW);
   const tAng = Math.atan2(tDy, tDx);
   drawPinnedSprite(ctx, img, ax, ay, u0, v0, drawW, drawH, tAng - sAng);
+}
+
+/** Affine-map three normalized sprite points (s0, s1, s2) onto three target points (p0, p1, p2). */
+export function drawThreePointAffineSprite(ctx, img, s0, s1, s2, p0, p1, p2) {
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const sx0 = s0[0] * iw, sy0 = s0[1] * ih;
+  const sx1 = s1[0] * iw, sy1 = s1[1] * ih;
+  const sx2 = s2[0] * iw, sy2 = s2[1] * ih;
+  const du1 = sx1 - sx0, dv1 = sy1 - sy0;
+  const du2 = sx2 - sx0, dv2 = sy2 - sy0;
+  const det = du1 * dv2 - du2 * dv1;
+  if (Math.abs(det) < 1e-4) return;
+
+  const dx1 = p1.x - p0.x, dy1 = p1.y - p0.y;
+  const dx2 = p2.x - p0.x, dy2 = p2.y - p0.y;
+  const a = (dx1 * dv2 - dx2 * dv1) / det;
+  const b = (dy1 * dv2 - dy2 * dv1) / det;
+  const c = (-dx1 * du2 + dx2 * du1) / det;
+  const d = (-dy1 * du2 + dy2 * du1) / det;
+  const e = p0.x - a * sx0 - c * sy0;
+  const f = p0.y - b * sx0 - d * sy0;
+
+  ctx.save();
+  ctx.transform(a, b, c, d, e, f);
+  ctx.drawImage(img, 0, 0, iw, ih);
+  ctx.restore();
 }

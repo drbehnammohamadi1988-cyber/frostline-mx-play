@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203c';
+} from './renderer.js?v=20261203d';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -145,8 +145,8 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203c`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203c`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203d`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203d`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -214,39 +214,6 @@ function renderLevelGrid() {
       card.querySelector('button').addEventListener('click', () => startLevel(lvl, true));
     }
     grid.appendChild(card);
-  }
-}
-
-function upgradeBlueprintIconSvg(key) {
-  const stroke = 'stroke="#7dd3fc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  switch (key) {
-    case 'engine':
-      return `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <path ${stroke} d="M16 14 L26 24 L26 48 L38 48 L38 24 L48 14 M12 18 L22 28 M52 18 L42 28"/>
-        <circle ${stroke} cx="32" cy="39" r="7"/>
-        <rect ${stroke} x="22" y="48" width="20" height="6" rx="2"/>
-        <path ${stroke} d="M18 11 L24 17 M46 11 L40 17"/>
-      </svg>`;
-    case 'suspension':
-      return `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <circle ${stroke} cx="16" cy="16" r="5"/>
-        <circle ${stroke} cx="48" cy="48" r="5"/>
-        <path ${stroke} d="M20 20 L25 25 M39 39 L44 44"/>
-        <path ${stroke} d="M22 30 L32 22 L28 36 L38 28 L34 42 L44 34"/>
-      </svg>`;
-    case 'tires':
-      return `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <circle ${stroke} cx="32" cy="32" r="22"/>
-        <circle ${stroke} cx="32" cy="32" r="14"/>
-        <circle ${stroke} cx="32" cy="32" r="4"/>
-        <path ${stroke} d="M32 18 V28 M32 36 V46 M18 32 H28 M36 32 H46 M22 22 L29 29 M35 35 L42 42 M42 22 L35 29 M29 35 L22 42"/>
-      </svg>`;
-    default:
-      return `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <path ${stroke} d="M12 38 L24 20 H44 L52 38 H36 L26 20 M24 20 L18 44 H42"/>
-        <circle ${stroke} cx="20" cy="44" r="3"/>
-        <circle ${stroke} cx="46" cy="44" r="3"/>
-      </svg>`;
   }
 }
 
@@ -318,25 +285,29 @@ function renderGarage() {
   const upgEl = document.getElementById('upgradeList');
   upgEl.innerHTML = '';
 
+  const coinBadgeSvg = `<svg class="gp-coin-svg" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="8.8" fill="#F7B538" stroke="#141110" stroke-width="2"/><circle cx="10" cy="10" r="5.3" fill="#FFE44D" stroke="#B45309" stroke-width="1.2"/></svg>`;
+
   for (const meta of UPGRADE_META) {
     const lvl = curUpgrades[meta.key] || 0;
     const isMax = lvl >= 5;
     const cost = isMax ? 0 : UPGRADE_COSTS[lvl];
-    let pipsHtml = '<div class="upg-pips">';
+    const partName = meta.label.split(' (')[0];
+    let pipsHtml = '<div class="upg-pips" aria-label="سطح ارتقاء">';
     for (let i = 1; i <= 5; i++) pipsHtml += `<span class="pip ${i <= lvl ? 'on' : ''}"></span>`;
     pipsHtml += '</div>';
 
     const row = document.createElement('div');
     row.className = 'gp-upg-card';
     row.innerHTML = `
-      <div class="gp-upg-icon">${upgradeBlueprintIconSvg(meta.key)}</div>
+      <div class="gp-upg-icon">
+        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203d" alt="${partName}" />
+      </div>
       <div class="upg-info">
-        <strong>${meta.label.split(' (')[0]} <small>(لول ${lvl}/5)</small></strong>
-        <span class="gp-upg-desc">${meta.desc}</span>
+        <strong>${partName}</strong>
         ${pipsHtml}
       </div>
-      <button class="gp-upg-buy-btn" type="button" ${(!unlocked || isMax || save.coins < cost) ? 'disabled' : ''}>
-        ${isMax ? 'فول' : `${cost} سکه`}
+      <button class="gp-upg-buy-btn ${isMax ? 'is-max' : ''}" type="button" ${(!unlocked || isMax || save.coins < cost) ? 'disabled' : ''}>
+        ${isMax ? '<span class="gp-cost-max">فول</span>' : `<span class="gp-cost-num">${cost}</span>${coinBadgeSvg}`}
       </button>
     `;
     row.querySelector('button').addEventListener('click', () => {
