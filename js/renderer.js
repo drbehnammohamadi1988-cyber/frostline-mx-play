@@ -8,7 +8,7 @@ import {
   preloadGameSprites, getReadySprite,
   BIKE_SPRITE_SPECS, FORK_SPRITE_SPECS, REAR_SPRITE_SPECS, PEJMAN_SPRITES_BY_OUTFIT,
   drawPinnedSprite, drawTwoPointSprite
-} from './sprites.js?v=20261203b';
+} from './sprites.js?v=20261203c';
 
 let showcaseConfigOverride = null;
 const getCfg = () => showcaseConfigOverride || activeConfig;
@@ -155,16 +155,6 @@ function drawWheelSkin(wheel, isRear) {
     const drawW = R / bSpec.wheelOuterRNorm;
     const drawH = drawW * (wheelImg.naturalHeight / wheelImg.naturalWidth);
     drawPinnedSprite(ctx, wheelImg, 0, 0, bSpec.wheelCx, bSpec.wheelCy, drawW, drawH, 0);
-    if (tireUpgraded) {
-      ctx.strokeStyle = 'rgba(56, 211, 159, 0.55)';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(0, 0, R * 0.78, 0, Math.PI * 2); ctx.stroke();
-    }
-    if (chasUpgraded) {
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
-      ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.arc(0, 0, R * 0.44, 0, Math.PI * 2); ctx.stroke();
-    }
     ctx.restore();
     return;
   }
@@ -254,14 +244,6 @@ function drawRearSuspensionSkin(rig) {
       rSpec.shockBotUv[0], rSpec.shockBotUv[1],
       1.0
     );
-    if (suspUpgraded) {
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(RIG.rearTopX, RIG.rearTopY);
-      ctx.lineTo(rig.shockBotX, rig.shockBotY);
-      ctx.stroke();
-    }
     if (RIG.rear.type === 'linkage') {
       // Pro-Link pull-rod & rocker bell-crank connecting shock bottom eyelet to swingarm & frame
       ctx.lineCap = 'round';
@@ -380,11 +362,6 @@ function drawFrontForkUpperSprite() {
   ctx.translate(A.headTube.x, A.headTube.y);
   ctx.rotate(-RIG.rakeRad);
   drawPinnedSprite(ctx, upperImg, 0, 0, fSpec.upperPinU, fSpec.upperPinV, drawW, drawH, 0);
-  if (suspUpgraded) {
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
-    ctx.lineWidth = 2.4;
-    ctx.strokeRect(-drawW * 0.42, -4, drawW * 0.84, 18);
-  }
   ctx.restore();
   return true;
 }
@@ -414,23 +391,12 @@ function drawFrontForkSkin(upperAlreadyDrawn = false) {
       const upperH = (F.stanchionBot + fSpec.upperExtraBotU) / (fSpec.upperBotV - fSpec.upperPinV);
       const upperW = upperH * (upperImg.naturalWidth / upperImg.naturalHeight) * (fSpec.upperWidthScale || 1.0);
       drawPinnedSprite(ctx, upperImg, 0, 0, fSpec.upperPinU, fSpec.upperPinV, upperW, upperH, 0);
-      if (suspUpgraded) {
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
-        ctx.lineWidth = 2.4;
-        ctx.strokeRect(-upperW * 0.42, -4, upperW * 0.84, 18);
-      }
     }
     const lowerH = bSpec.forkType === 'mx450'
       ? (F.lowerLegLen + fSpec.lowerExtraTopU) / (fSpec.lowerAxleV - fSpec.lowerTopV)
       : (RIG.wheelRadiusDesign + fSpec.fenderClearanceU) / fSpec.fenderArchSpanV;
     const lowerW = lowerH * (lowerImg.naturalWidth / lowerImg.naturalHeight) * (fSpec.lowerWidthScale || 1.0);
     drawPinnedSprite(ctx, lowerImg, 0, axleY, fSpec.lowerAxleU, fSpec.lowerAxleV, lowerW, lowerH, 0);
-    if (chasUpgraded) {
-      ctx.fillStyle = '#dc2626';
-      ctx.strokeStyle = '#fca5a5';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.roundRect(-14, axleY - 18, 12, 18, 4); ctx.fill(); ctx.stroke();
-    }
     ctx.restore();
     return;
   }
@@ -738,19 +704,6 @@ function drawChassisSkin() {
       bSpec.p1Uv[0], bSpec.p1Uv[1],
       1.0
     );
-    if (engUpgraded) {
-      ctx.save();
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
-      ctx.beginPath(); ctx.arc(A.swingarmPivot.x - 86, A.swingarmPivot.y + 4, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-    if (chasUpgraded) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(A.swingarmPivot.x, A.swingarmPivot.y, 7.5, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-    }
     return;
   }
 

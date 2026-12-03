@@ -3,7 +3,7 @@ import { BIKE_PRESETS } from './bikes.js?v=20261202l';
 export const PEJMAN_PHASES = {
   1: {
     id: 1,
-    title: 'فاز ۱: پژمان فابریک (تپل)',
+    title: 'فاز ۱: اسی فابریک (تپل)',
     desc: 'سیبیل پرپشت، پیراهن چارخونه و کلاه باباکرمی! وزنش باعث میشه کمک عقب بیشتر بخوابه، سقف سرعت موتور ۱۰٪ کمتر و تک‌چرخ زدن حدود ۲۰٪ سخت‌تر بشه.',
     chassisMassMult: 1.13,
     comOffsetDesignX: -6,
@@ -29,7 +29,7 @@ export const PEJMAN_PHASES = {
   2: {
     id: 2,
     title: 'فاز ۲: شروع باشگاه',
-    desc: 'پژمان کباب کوبیده رو کنار گذاشته و با گرمکن ورزشی شروع به دویدن و دمبل زدن با چرخ سی‌جی کرده!',
+    desc: 'اسی کباب کوبیده رو کنار گذاشته و با گرمکن ورزشی شروع به دویدن و دمبل زدن با چرخ سی‌جی کرده!',
     chassisMassMult: 1.06,
     comOffsetDesignX: -2,
     hopAndAirMult: 0.96,
@@ -50,7 +50,7 @@ export const PEJMAN_PHASES = {
     cheekBulge: 2.0,
     outfit: 'tracksuit_gym',
     comic: [
-      { artId: 'scale_shock', speaker: 'پژمان (به خودش اومدن)', text: 'ای وای! با این وزن کمک‌فنر عقب سی‌جی مرخص شد! دیگه وقت باشگاه و لاغریه!', imageSrc: null },
+      { artId: 'scale_shock', speaker: 'اسی (به خودش اومدن)', text: 'ای وای! با این وزن کمک‌فنر عقب سی‌جی مرخص شد! دیگه وقت باشگاه و لاغریه!', imageSrc: null },
       { artId: 'kababi_run', speaker: 'دویدن از جلوی کبابی حاج ناصر', text: 'از جلوی کبابی حاج ناصر عین برق رد شدم و به بوی کوبیده لبیک نگفتم!', imageSrc: null },
       { artId: 'cg_wheel_dumbbell', speaker: 'باشگاه محله', text: 'با چرخ جلو سی‌جی ۱۲۵ دمبل زدم! ۷٪ کاهش وزن و شتاب بیشتر آماده است.', imageSrc: null }
     ]
@@ -108,8 +108,8 @@ export const PEJMAN_PHASES = {
     cheekBulge: 0,
     outfit: 'pro_mx_king',
     comic: [
-      { artId: 'heavy_warmup', speaker: 'باشگاه قهرمانی', text: 'دیگه وزنه‌های باشگاه برای عضلات پژمان سبک شدن... وقت چالش نهاییه!', imageSrc: null },
-      { artId: 'double_cg_barbell', speaker: 'رکورد افسانه‌ای!', text: 'پژمان دوتا هوندا سی‌جی ۱۲۵ کامل رو بسته به دو سر میله و داره باهاشون هالتر می‌زنه!!', imageSrc: null },
+      { artId: 'heavy_warmup', speaker: 'باشگاه قهرمانی', text: 'دیگه وزنه‌های باشگاه برای عضلات اسی سبک شدن... وقت چالش نهاییه!', imageSrc: null },
+      { artId: 'double_cg_barbell', speaker: 'رکورد افسانه‌ای!', text: 'اسی دوتا هوندا سی‌جی ۱۲۵ کامل رو بسته به دو سر میله و داره باهاشون هالتر می‌زنه!!', imageSrc: null },
       { artId: 'podium_king', speaker: 'سلطان تک‌چرخ', text: 'حداکثر چابکی و کنترل پرش با نشان طلایی کلاه باباکرمی روی کاسکت حرفه‌ای!', imageSrc: null }
     ]
   }

@@ -96,7 +96,7 @@ const ART_SVGS = {
     <svg viewBox="0 0 220 120" class="comic-svg">
       <rect width="220" height="120" rx="10" fill="#172033"/>
       <circle cx="72" cy="56" r="22" fill="#1e293b" stroke="#38d39f" stroke-width="2"/>
-      <text x="72" y="54" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">پژمان</text>
+      <text x="72" y="54" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">اسی</text>
       <text x="72" y="67" text-anchor="middle" fill="#a7f3d0" font-size="8.5">وزن ایده‌آل ✓</text>
       <circle cx="148" cy="56" r="22" fill="#3f1d28" stroke="#f87171" stroke-width="2"/>
       <text x="148" y="54" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="800">اکبر آپاچی</text>
@@ -135,7 +135,7 @@ const ART_SVGS = {
         <path d="M-28 8 L22 8 L30 20 L-20 20 Z" fill="#dc2626"/>
         <rect x="-14" y="-6" width="24" height="10" rx="3" fill="#0f172a"/>
       </g>
-      <!-- Muscled Pejman lifting TWO CG125 bikes! -->
+      <!-- Muscled Esi lifting TWO CG125 bikes! -->
       <path d="M92 66 L76 36 M128 66 L144 36" stroke="#fdba74" stroke-width="7" stroke-linecap="round"/>
       <path d="M92 64 L128 64 L120 96 L100 96 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2"/>
       <circle cx="110" cy="54" r="9.5" fill="#fdba74"/>

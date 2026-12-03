@@ -1,10 +1,10 @@
-# پژمان تک‌چرخ (Pejman Tak-Charkh) — نقشه راه فنی، مونتاژ موتورسیکلت و ریگ‌بندی کاراکتر
+# اسی کله‌خراب (Esi Kaleh-Kharab) — نقشه راه فنی، مونتاژ موتورسیکلت و ریگ‌بندی کاراکتر
 
 > **نسخهٔ زنده (GitHub Pages):** https://drbehnammohamadi1988-cyber.github.io/frostline-mx-play/
 
-این سند نقشه راه کامل معماری فنی بازی **پژمان تک‌چرخ** در دو بخش اصلی است:
+این سند نقشه راه کامل معماری فنی بازی **اسی کله‌خراب** در دو بخش اصلی است:
 1. **نحوه اتصال قطعات مکانیکی و اسپرایت‌های موتورسیکلت به یکدیگر** (`BIKE_SPRITE_SPECS`, `FORK_SPRITE_SPECS`, `REAR_SPRITE_SPECS`)
-2. **استخوان‌بندی ۸بخشی XPBD کاراکتر پژمان و تمام تکنیک‌های پردازش تصویر (Cut، Fade، Blur، De-line، Inpaint، Liquify و Z-Order)** برای اتصال بی‌درز اندام‌ها و پس‌زمینه‌های 2K.
+2. **استخوان‌بندی ۸بخشی XPBD کاراکتر اسی و تمام تکنیک‌های پردازش تصویر (Cut، Fade، Blur، De-line، Inpaint، Liquify و Z-Order)** برای اتصال بی‌درز اندام‌ها و پس‌زمینه‌های 2K.
 
 ---
 
@@ -12,24 +12,24 @@
 
 ```mermaid
 flowchart LR
-    B["bikes.js + pejman.js\n(پارامترهای ۴ موتور و ۴ فاز پژمان)"] --> CFG["computeEffectiveBikeConfig()\nمحاسبه ضرایب آپگرید + بوسترها"]
+    B["bikes.js + pejman.js\n(پارامترهای ۴ موتور و ۴ فاز اسی)"] --> CFG["computeEffectiveBikeConfig()\nمحاسبه ضرایب آپگرید + بوسترها"]
     CFG --> PHY["physics.js (240Hz XPBD Solver)\nتنظیم RIG.anchorsDesign و اسکلت ۸بخشی"]
     PHY --> R["renderer.js\nلایه‌بندی چرخ‌ها، کمک‌ها، شاسی و راکب"]
-    SPR["sprites.js (55 اسپرایت WebP)\nBIKE / FORK / REAR / PEJMAN_P1..P4"] --> R
-    R --> OUT["Canvas 2D\nگیم‌پلی + پیش‌نمایش منو + گاراژ بلوپرینت"]
+    SPR["sprites.js (56 اسپرایت WebP)\nBIKE / FORK / REAR / PEJMAN_P1..P4"] --> R
+    R --> OUT["Canvas 2D\nگیم‌پلی + پیش‌نمایش منو + گاراژ"]
 ```
 
 ### ماژول‌های اصلی پروژه
 | فایل | مسئولیت کلیدی |
 | :--- | :--- |
-| [`index.html`](index.html) | ساختار منوی اصلی گاراژ، گاراژ بلوپرینت (`#garageModal`)، مودال مراحل، فروشگاه، تنظیمات و بوم بازی `#c` |
+| [`index.html`](index.html) | ساختار منوی اصلی گاراژ، گاراژ ارتقاء (`#garageModal`)، مودال مراحل، فروشگاه، تنظیمات و بوم بازی `#c` |
 | [`style.css`](style.css) | چیدمان ریسپانسیو موبایل افقی/عمودی و دسکتاپ، تکسچرهای ۹-برش (`border-image`) و انیمیشن تنفس منو |
 | [`js/bikes.js`](js/bikes.js) | مشخصات ۴ موتورسیکلت (`cg125`, `wego`, `apache`, `mx450`) و جدول ۴ ارتقاء (`engine`, `suspension`, `tires`, `chassis`) |
-| [`js/pejman.js`](js/pejman.js) | مشخصات ۴ فاز تحول پژمان (`plaid_babakarmi`, `tracksuit_gym`, `leather_openface`, `pro_mx_king`) |
+| [`js/pejman.js`](js/pejman.js) | مشخصات ۴ فاز تحول اسی (`plaid_babakarmi`, `tracksuit_gym`, `leather_openface`, `pro_mx_king`) |
 | [`js/physics.js`](js/physics.js) | هسته قفل‌شدهٔ شبیه‌ساز فیزیک ۲۴۰ هرتز، هندسه تعلیق و مفاصل XPBD راکب |
-| [`js/sprites.js`](js/sprites.js) | کالیبراسیون نقاط `UV` هر قطعه روی مختصات محلی موتور و اسکلت ۸بخشی پژمان |
+| [`js/sprites.js`](js/sprites.js) | کالیبراسیون نقاط `UV` هر قطعه روی مختصات محلی موتور و اسکلت ۸بخشی اسی |
 | [`js/renderer.js`](js/renderer.js) | رندر دو‌نقطه‌ای (`drawTwoPointSprite`) و تک‌پینی (`drawPinnedSprite`) به همراه ترتیب لایه (`Z-Order`) |
-| [`js/main.js`](js/main.js) | حلقه بازی، گاراژ بلوپرینت (`سیستم ارتقاء` + جدول مشخصات فنی)، باشگاه، فروشگاه و کمیک‌ها |
+| [`js/main.js`](js/main.js) | حلقه بازی، گاراژ (`سیستم ارتقاء` + جدول مشخصات فنی)، مراحل داستانی، فروشگاه و کمیک‌ها |
 
 ---
 
@@ -76,7 +76,7 @@ flowchart TD
 
 ---
 
-## ۳. استخوان‌بندی کاراکتر پژمان (۸ قطعه + ۲-Bone IK + XPBD)
+## ۳. استخوان‌بندی کاراکتر اسی کله‌خراب (۸ قطعه + ۲-Bone IK + XPBD)
 
 اسکلت فیزیکی راکب در `js/physics.js` با ثابت‌های `HUMAN_LENS` (`shin: 92.45`, `thigh: 103.73`, `pelvis: 34.71`, `torso: 88.06`, `upperArm: 77.79`, `forearm: 76.94`, `head: 43.0`) ساخته می‌شود:
 
@@ -111,7 +111,7 @@ const RIDER_DRAW_ORDER = ['pelvis', 'torso', 'head', 'boot', 'shin', 'thigh', 'f
 
 ---
 
-## ۴. تکنیک‌های پردازش تصویر و بی‌درز کردن اتصال اجزای پژمان
+## ۴. تکنیک‌های پردازش تصویر و بی‌درز کردن اتصال اجزای اسی کله‌خراب
 
 برای آنکه قطعات بریده‌شده از تصاویر جداگانه، هنگام خم و راست‌شدن مفصل‌ها هیچ خط سیاه بریدگی، لبه‌زدگی یا برآمدگی غیرطبیعی نداشته باشند، خط تولید اسپرایت‌ها (`WEBP, quality=92, method=6`) مراحل دقیق زیر را روی پیکسل‌ها و کانال آلفا (`RGBA`) اعمال کرده است:
 
@@ -147,4 +147,4 @@ const RIDER_DRAW_ORDER = ['pelvis', 'torso', 'head', 'boot', 'shin', 'thigh', 'f
 1. نویزگیری با حفظ لبه‌های کارتونی: `cv2.bilateralFilter(d=5, sigmaColor=16..18, sigmaSpace=16..18)`
 2. بزرگ‌نمایی دقیق ۲ برابری با الگوریتم `Image.Resampling.LANCZOS`
 3. تیزکردن کنترل‌شده خطوط قلم: `ImageFilter.UnsharpMask(radius=1.3..1.4, percent=110..115, threshold=4)`
-4. کادربندی ریسپانسیو CSS (`background-position`) تا روی موبایل افقی (`850×355`) هم سقف و چراغ گاراژ حفظ شود و هم چرخ‌های موتور و کفش‌های پژمان دقیقاً روی کف بتنی گاراژ بنشینند.
+4. کادربندی ریسپانسیو CSS (`background-position`) تا روی موبایل افقی (`850×355`) هم سقف و چراغ گاراژ حفظ شود و هم چرخ‌های موتور و کفش‌های اسی دقیقاً روی کف بتنی گاراژ بنشینند.

@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203b';
+} from './renderer.js?v=20261203c';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -25,7 +25,6 @@ let debugMode = false;
 let resultHandled = false;
 let finishSlowMoTimer = 0;
 let garageInspectBikeId = getSave().selectedBike;
-let activeGarageSubTab = 'parts';
 let garageReturnTarget = 'main';
 let activeMenuTab = 'standard';
 
@@ -146,14 +145,10 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203b`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203b`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203c`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203c`)) {
     mmPejmanStandEl.src = targetSrc;
   }
-
-  const bp = getBikePreset(save.selectedBike);
-  const ph = PEJMAN_PHASES[save.pejmanPhase];
-  document.getElementById('mmLoadoutLine').textContent = `${bp.name} · ${ph.title}`;
 
   drawMenuBikeShowcase(mmBikeCanvasEl);
 }
@@ -255,16 +250,6 @@ function upgradeBlueprintIconSvg(key) {
   }
 }
 
-function setGarageSubTab(tab) {
-  activeGarageSubTab = tab === 'pejman' ? 'pejman' : 'parts';
-  document.getElementById('btnTabGarageParts').classList.toggle('active', activeGarageSubTab === 'parts');
-  document.getElementById('btnTabGarageClub').classList.toggle('active', activeGarageSubTab === 'pejman');
-  document.getElementById('upgradeList').classList.toggle('hidden', activeGarageSubTab !== 'parts');
-  document.getElementById('pejmanClubCard').classList.toggle('hidden', activeGarageSubTab !== 'pejman');
-  document.getElementById('garagePanelHeading').textContent =
-    activeGarageSubTab === 'parts' ? 'سیستم ارتقاء' : 'باشگاه پژمان';
-}
-
 function drawGarageStageBike() {
   if (!garagePreviewCfg) return;
   drawMenuBikeShowcase(garageBikeCanvasEl, garagePreviewCfg, { floorFrac: 0.965, widthFactor: 0.92, heightDenom: 250 });
@@ -298,9 +283,6 @@ function stepGarageBike(delta) {
 function renderGarage() {
   const save = getSave();
   document.getElementById('garageWalletInfo').textContent = `🪙 ${save.coins}`;
-
-  const clubTabBtn = document.getElementById('btnTabGarageClub');
-  if (clubTabBtn) clubTabBtn.textContent = `باشگاه (فاز ${save.pejmanPhase})`;
 
   const bp = getBikePreset(garageInspectBikeId);
   const unlocked = save.unlockedBikes.includes(garageInspectBikeId);
@@ -366,58 +348,6 @@ function renderGarage() {
     upgEl.appendChild(row);
   }
 
-  const curPh = PEJMAN_PHASES[save.pejmanPhase];
-  const nextPh = PEJMAN_PHASES[save.pejmanPhase + 1];
-  const nextCost = nextPh ? PEJMAN_PHASE_COSTS[nextPh.id] : 0;
-
-  const clubEl = document.getElementById('pejmanClubCard');
-  clubEl.innerHTML = `
-    <div class="gp-club-head">
-      <img class="gp-club-avatar" src="./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203b" alt="${curPh.title}" />
-      <div>
-        <span class="club-badge">وضعیت فعلی راکب</span>
-        <h3>${curPh.title}</h3>
-        <p>${curPh.desc}</p>
-      </div>
-    </div>
-    <div class="club-modifiers">
-      <span class="mod-tag">سقف سرعت: ${Math.round((curPh.topSpeedMult ?? 1) * 100)}%</span>
-      <span class="mod-tag">قدرت تک‌چرخ: ${Math.round((curPh.wheelieForceMult ?? 1) * 100)}%</span>
-      <span class="mod-tag">ضریب وزن شاسی: ${Math.round(curPh.chassisMassMult * 100)}%</span>
-      <span class="mod-tag">پرش و چرخش: ${Math.round(curPh.hopAndAirMult * 100)}%</span>
-    </div>
-    ${nextPh ? `
-      <div class="gp-club-next">
-        <span class="club-badge" style="color:#38d39f;">فاز بعدی: ${nextPh.title}</span>
-        <p>با ارتقای فیتنس، کمیک داستانی جدید باز شده و قدرت اصلی تک‌چرخ و سرعت پژمان آزاد می‌شود!</p>
-        <button id="btnTrainPejman" class="primary-btn full" type="button" ${save.coins < nextCost ? 'disabled' : ''}>
-          ثبت‌نام و تمرین (${nextCost} سکه 🪙)
-        </button>
-      </div>
-    ` : `
-      <div class="gp-club-max">
-        🏆 پژمان بعد از تمرین با دوتا سی‌جی ۱۲۵ به اوج قهرمانی رسیده است!
-      </div>
-    `}
-  `;
-
-  if (nextPh) {
-    clubEl.querySelector('#btnTrainPejman').addEventListener('click', () => {
-      if (upgradePejmanFitness()) {
-        applyPlayerLoadout();
-        const unlockedPhase = PEJMAN_PHASES[getSave().pejmanPhase];
-        if (unlockedPhase.comic && unlockedPhase.comic.length > 0) {
-          closeAllModals();
-          openComicModal(`باشگاه پژمان — ${unlockedPhase.title}`, unlockedPhase.comic, () => {
-            openGarageModal(garageReturnTarget);
-          });
-        } else {
-          renderGarage();
-        }
-      }
-    });
-  }
-
   document.getElementById('garageSpecGrid').innerHTML = `
     <div class="gp-spec-cell"><span>سرعت سقف</span><strong>${Math.round(garagePreviewCfg.topSpeedKmh)} km/h</strong></div>
     <div class="gp-spec-cell"><span>قدرت تک‌چرخ</span><strong>${Math.round((garagePreviewCfg.wheelieLiftForce || 1) * 100)}%</strong></div>
@@ -425,7 +355,6 @@ function renderGarage() {
     <div class="gp-spec-cell"><span>چسبندگی / وزن</span><strong>${garagePreviewCfg.tireFriction.toFixed(2)} · ${Math.round(garagePreviewCfg.mass * 100)}kg</strong></div>
   `;
 
-  setGarageSubTab(activeGarageSubTab);
   if (garageModalEl.classList.contains('open')) {
     drawGarageStageBike();
   }
@@ -497,7 +426,7 @@ function handleStageFinished() {
   const showOutroAndResult = () => {
     updateHUDVisibility(false);
     document.getElementById('resTitle').textContent = objectiveMet
-      ? 'برد! ایول پژمان تک‌چرخ 🎉'
+      ? 'برد! ایول اسی کله‌خراب 🎉'
       : 'به پایان رسیدی (هدف کامل نشد)';
     document.getElementById('resStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
 
@@ -777,8 +706,6 @@ document.getElementById('btnCloseMenu').addEventListener('click', () => {
 });
 document.getElementById('btnBackHomeFromStages').addEventListener('click', openMainMenu);
 document.getElementById('btnOpenGarageFromMenu').addEventListener('click', () => openGarageModal('stages'));
-document.getElementById('btnTabGarageParts').addEventListener('click', () => setGarageSubTab('parts'));
-document.getElementById('btnTabGarageClub').addEventListener('click', () => setGarageSubTab('pejman'));
 document.getElementById('btnGaragePrevBike').addEventListener('click', () => stepGarageBike(-1));
 document.getElementById('btnGarageNextBike').addEventListener('click', () => stepGarageBike(1));
 document.getElementById('btnGarageBack').addEventListener('click', () => {
@@ -947,7 +874,7 @@ function updateHUD() {
   if (finishSlowMoTimer > 0) {
     statusBadgeEl.style.display = 'inline-flex';
     statusBadgeEl.className = 'pill';
-    statusBadgeEl.textContent = '🏁 پایان! ایول پژمان 🎉';
+    statusBadgeEl.textContent = '🏁 پایان! ایول اسی 🎉';
   } else if (stuntState.burnedTimer > 0 && stuntState.burnedCoins > 0) {
     statusBadgeEl.style.display = 'inline-flex';
     statusBadgeEl.className = 'pill burned';
@@ -985,7 +912,7 @@ function updateHUD() {
 
   // Crash banner
   if (riderState.crashed) {
-    crashReasonTitleEl.textContent = riderState.crashReason || 'آخ! کله پژمان خورد زمین!';
+    crashReasonTitleEl.textContent = (riderState.crashReason || 'آخ! کله اسی خورد زمین!').replace(/پژمان/g, 'اسی');
     crashBurnTextEl.textContent = stuntState.burnedTimer > 0 && stuntState.burnedCoins > 0
       ? `💥 ${stuntState.burnedCoins} سکه معلق سوخت! از چک‌پوینت ادامه میدی یا از اول؟`
       : 'از آخرین چک‌پوینت ادامه میدی یا از اول مرحله؟';

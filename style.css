@@ -181,7 +181,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background-color: #141110;
   background-image:
     linear-gradient(to left, rgba(20, 17, 16, 0.24) 0%, rgba(20, 17, 16, 0.06) 52%, rgba(20, 17, 16, 0) 100%),
-    url('./assets/sprites/menu_garage_bg.webp?v=20261203b');
+    url('./assets/sprites/menu_garage_bg.webp?v=20261203c');
   background-size: cover;
   background-position: center 64%;
   background-repeat: no-repeat;
@@ -247,31 +247,28 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   0%, 100% { transform: scaleX(1); opacity: 0.95; }
   50%      { transform: scaleX(0.97); opacity: 0.86; }
 }
-.bp-loadout-pill {
-  margin-top: clamp(6px, 1.4vh, 10px);
-  align-self: center;
-  padding: 4px 12px; border-radius: 10px;
-  background: rgba(20, 17, 16, 0.86);
-  border: 2px solid #141110;
-  box-shadow: 0 3px 0 #141110;
-  color: #FFF8EB; font-size: clamp(10.5px, 1.25vw, 12.5px); font-weight: 800;
-  text-align: center; white-space: nowrap; max-width: 98%; overflow: hidden; text-overflow: ellipsis;
-}
-
-/* Right Half: Shorter Width, Pulled Left Away from Right Screen Edge */
+/* Right Half: Logo Directly Above Compact Metal Plaques */
 .bp-controls-col {
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
   width: 100%;
-  max-width: clamp(255px, 32vw, 355px);
+  max-width: clamp(248px, 31vw, 345px);
   justify-self: start;
   margin-left: clamp(4px, 1.5vw, 24px);
 }
+.bp-game-logo {
+  width: 100%; height: auto; display: block;
+  margin: 0 auto clamp(4px, 1vh, 8px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(10, 8, 7, 0.56));
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
 
 .bp-buttons-stack {
-  display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 13px);
+  width: 96%;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 10px);
 }
 .bp-btn-row2 {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.5vh, 12px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 1.2vh, 10px);
 }
 .bp-btn {
   width: 100%;
@@ -279,30 +276,30 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: clamp(14px, 2.5vh, 20px) clamp(16px, 2.5vw, 22px);
-  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203b');
+  border-width: clamp(11px, 1.8vh, 15px) clamp(14px, 2.0vw, 18px);
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203c');
   border-image-slice: 104 118 104 118 fill;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 #141110);
   padding: 2px 6px;
-  min-height: clamp(52px, 9.2vh, 68px);
+  min-height: clamp(44px, 7.2vh, 56px);
   color: #FFF8EB;
   text-shadow: 0 2px 0 #141110, 0 0 8px rgba(10, 14, 18, 0.45);
-  font-size: clamp(13.5px, 1.85vw, 18px);
+  font-size: clamp(12.5px, 1.65vw, 16.5px);
   font-weight: 900; line-height: 1.15;
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s ease, filter 0.10s ease;
 }
 .bp-btn.bp-gas {
-  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203b');
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203c');
   border-image-slice: 106 118 106 118 fill;
-  min-height: clamp(60px, 10.8vh, 78px);
+  min-height: clamp(50px, 8.4vh, 64px);
   color: #141110;
   text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.55);
-  font-size: clamp(16px, 2.25vw, 21px);
+  font-size: clamp(14.5px, 1.9vw, 19px);
 }
 .bp-btn.bp-util, .bp-btn.bp-shop {
-  font-size: clamp(12.5px, 1.65vw, 16px);
+  font-size: clamp(12px, 1.5vw, 15px);
 }
 @media (hover: hover) {
   .bp-btn:hover {
@@ -324,7 +321,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .main-menu-backdrop {
     background-image:
       linear-gradient(to top, rgba(20, 17, 16, 0.56) 0%, rgba(20, 17, 16, 0.14) 48%, rgba(20, 17, 16, 0.02) 100%),
-      url('./assets/sprites/menu_garage_bg.webp?v=20261203b');
+      url('./assets/sprites/menu_garage_bg.webp?v=20261203c');
     background-position: 34% 68%;
     align-items: stretch; padding: 10px 14px 16px;
   }
@@ -332,19 +329,21 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     align-content: end;
-    height: 100%; gap: 12px;
+    height: 100%; gap: 8px;
   }
-  .bp-showcase-col { max-height: 48vh; padding-bottom: 0; justify-content: flex-end; }
-  .bp-rig-stage { width: min(410px, 95vw); }
-  .bp-controls-col { max-width: 340px; width: 100%; justify-self: center; margin-left: 0; }
+  .bp-showcase-col { max-height: 44vh; padding-bottom: 0; justify-content: flex-end; }
+  .bp-rig-stage { width: min(390px, 92vw); }
+  .bp-controls-col { max-width: 300px; width: 100%; justify-self: center; margin-left: 0; }
+  .bp-game-logo { max-height: 120px; margin-bottom: 4px; }
+  .bp-buttons-stack { width: 96%; gap: 6px; }
   .bp-btn {
-    min-height: 52px;
-    border-width: 14px 17px;
-    font-size: 14.5px;
+    min-height: 44px;
+    border-width: 11px 14px;
+    font-size: 13.5px;
   }
   .bp-btn.bp-gas {
-    min-height: 60px;
-    font-size: 17.5px;
+    min-height: 50px;
+    font-size: 16px;
   }
 }
 @media (max-height: 460px) and (orientation: landscape) {
@@ -367,18 +366,19 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   .bp-rig-stage {
     width: min(445px, 50vw, calc((100vh - 20px) * 1.44));
   }
-  .bp-controls-col { max-width: min(295px, 37vw); justify-self: start; align-self: center; margin-left: 0; }
-  .bp-buttons-stack, .bp-btn-row2 { gap: 5px; }
-  .bp-loadout-pill { margin-top: 5px; padding: 3px 10px; font-size: 10px; }
+  .bp-controls-col { max-width: min(275px, 34.5vw); justify-self: start; align-self: center; margin-left: 0; }
+  .bp-game-logo { max-height: 33vh; margin-bottom: 3px; }
+  .bp-buttons-stack { width: 96%; gap: 4px; }
+  .bp-btn-row2 { gap: 4px; }
   .bp-btn {
-    min-height: 42px;
-    border-width: 11px 14px;
-    font-size: 13px;
-    filter: drop-shadow(0 4px 0 #141110);
+    min-height: 35px;
+    border-width: 8px 11px;
+    font-size: 11.5px;
+    filter: drop-shadow(0 3px 0 #141110);
   }
   .bp-btn.bp-gas {
-    min-height: 48px;
-    font-size: 15px;
+    min-height: 40px;
+    font-size: 13.5px;
   }
   .bp-btn:active,
   .bp-btn.is-pressed {
@@ -512,7 +512,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   background-color: #141110;
   background-image:
     linear-gradient(to left, rgba(8, 16, 34, 0.38) 0%, rgba(8, 16, 34, 0.14) 34%, rgba(8, 16, 34, 0) 48%),
-    url('./assets/sprites/garage_interior_bg.webp?v=20261203b');
+    url('./assets/sprites/garage_interior_bg.webp?v=20261203c');
   background-size: cover;
   background-position: 34% 50%;
   background-repeat: no-repeat;
@@ -612,7 +612,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   backdrop-filter: blur(4px);
 }
 .gp-panel-header {
-  display: flex; flex-direction: column; gap: 5px;
+  display: flex; flex-direction: column; gap: 4px;
   padding-bottom: 5px;
   border-bottom: 1.5px solid rgba(125, 211, 252, 0.32);
 }
@@ -624,16 +624,6 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   padding: 2px 8px; border-radius: 999px;
   background: rgba(247, 181, 56, 0.18); border: 1px solid rgba(247, 181, 56, 0.55);
   color: #fde68a; font-size: 11px; font-weight: 900; white-space: nowrap;
-}
-.gp-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.gp-subtab {
-  padding: 4px 6px; border-radius: 7px; cursor: pointer;
-  border: 1.5px solid rgba(125, 211, 252, 0.38);
-  background: rgba(15, 23, 42, 0.75); color: #94a3b8;
-  font-size: 10.5px; font-weight: 800; text-align: center;
-}
-.gp-subtab.active {
-  background: #38bdf8; border-color: #bae6fd; color: #0b162c;
 }
 
 .gp-upgrade-list {
@@ -667,31 +657,6 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 }
 .gp-upg-buy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #141110; }
 .gp-upg-buy-btn:disabled { background: #1e3a5f; color: #94a3b8; border-color: #0f172a; box-shadow: none; }
-
-/* Pejman Club inside Right Blueprint Panel */
-.gp-club-card {
-  display: flex; flex-direction: column; gap: 7px;
-}
-.gp-club-head {
-  display: flex; align-items: center; gap: 8px;
-  padding: 6px; border-radius: 9px;
-  background: rgba(13, 38, 80, 0.65); border: 1px solid rgba(247, 181, 56, 0.4);
-}
-.gp-club-avatar {
-  width: 40px; height: 58px; object-fit: contain; flex-shrink: 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
-}
-.club-badge { font-size: 10px; color: #fbbf24; font-weight: 800; display: block; }
-.gp-club-card h3 { font-size: 12.5px; color: #fff; margin: 1px 0; }
-.gp-club-card p { font-size: 10px; color: #cbd5e1; line-height: 1.35; }
-.club-modifiers { display: flex; gap: 4px; flex-wrap: wrap; font-size: 10px; font-weight: 700; }
-.mod-tag { padding: 2.5px 6px; border-radius: 6px; background: rgba(15, 23, 42, 0.86); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
-.gp-club-next {
-  display: flex; flex-direction: column; gap: 5px;
-  padding: 6px; border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 211, 159, 0.35);
-}
-.gp-club-max { color: #38d39f; font-weight: 800; font-size: 11px; padding: 5px; }
 
 /* Bottom-Right Blueprint Spec Table */
 .gp-spec-table-box {
@@ -746,7 +711,6 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   .gp-panel-header { gap: 4px; padding-bottom: 4px; }
   .gp-panel-header h3 { font-size: 12px; }
   .gp-coin-mini { font-size: 10px; padding: 1.5px 6px; }
-  .gp-subtab { padding: 3px 5px; font-size: 9.5px; }
   .gp-upgrade-list { gap: 4px; }
   .gp-upg-card {
     grid-template-columns: 30px minmax(0, 1fr) auto;
@@ -759,15 +723,6 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   .upg-pips { margin-top: 2px; }
   .pip { width: 11px; height: 3.5px; }
   .gp-upg-buy-btn { padding: 3.5px 6px; min-width: 48px; font-size: 9.5px; }
-  .gp-club-card { gap: 4px; }
-  .gp-club-head { padding: 4px 6px; gap: 6px; }
-  .gp-club-avatar { width: 30px; height: 42px; }
-  .gp-club-card h3 { font-size: 11px; }
-  .gp-club-card p { font-size: 9px; line-height: 1.25; }
-  .mod-tag { font-size: 9px; padding: 2px 4px; }
-  .gp-club-next { padding: 4px 6px; gap: 4px; }
-  .gp-club-next p { display: none; }
-  .gp-club-next .primary-btn { padding: 4px 6px; font-size: 10px; }
   .gp-spec-cell { padding: 2.5px 6px; font-size: 9px; }
   .gp-blueprint-footer { padding: 2px 5px; font-size: 9.5px; }
 }
