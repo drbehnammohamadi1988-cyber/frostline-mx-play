@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>اسی کله‌خراب — Esi Kaleh-Kharab</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f172a' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='30'%3E🏍️%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261203e" />
+  <link rel="preload" href="./assets/fonts/Gandom.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style.css?v=20261203f" />
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -100,7 +101,7 @@
         <div class="bp-rig-stage">
           <canvas id="mmBikeCanvas" width="600" height="340" aria-label="موتور اسی"></canvas>
           <div class="bp-pejman-shadow"></div>
-          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261203e" alt="اسی کله‌خراب" />
+          <img id="mmPejmanStand" src="./assets/sprites/pejman_menu_1.webp?v=20261203f" alt="اسی کله‌خراب" />
         </div>
       </div>
 
@@ -173,7 +174,7 @@
           </div>
         </div>
 
-        <!-- RIGHT COMPACT PANEL (~32% Width): سیستم ارتقاء قطعات + Spec Table -->
+        <!-- RIGHT COMPACT PANEL (~32% Width): سیستم ارتقاء قطعات -->
         <div class="gp-upgrade-col" dir="rtl">
           <div class="gp-panel-box">
             <div class="gp-panel-header">
@@ -184,11 +185,6 @@
             </div>
 
             <div id="upgradeList" class="gp-upgrade-list"></div>
-          </div>
-
-          <div class="gp-spec-table-box">
-            <div id="garageSpecGrid" class="gp-spec-grid"></div>
-            <div class="gp-blueprint-footer">نقشه فنی و ارتقاء موتورسیکلت</div>
           </div>
         </div>
       </div>
@@ -275,6 +271,6 @@
     D/→ Gas · A/← Brake/Stoppie · W/↑ Back · S/↓ Fwd · Space Hop · R Restart · B Skeleton
   </div>
 
-  <script type="module" src="./js/main.js?v=20261203e"></script>
+  <script type="module" src="./js/main.js?v=20261203f"></script>
 </body>
 </html>

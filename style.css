@@ -1,11 +1,21 @@
+@font-face {
+  font-family: 'Gandom';
+  src: url('./assets/fonts/Gandom.woff2') format('woff2'),
+       url('./assets/fonts/Gandom.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: #0c111a; touch-action: none;
   user-select: none; -webkit-user-select: none;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  font-family: 'Gandom', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
   color: #e2e8f0;
 }
+input, select, textarea, svg { font-family: inherit; }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
 /* HUD */
@@ -512,7 +522,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   background-color: #141110;
   background-image:
     linear-gradient(to left, rgba(8, 12, 16, 0.30) 0%, rgba(8, 12, 16, 0.08) 36%, rgba(8, 12, 16, 0) 50%),
-    url('./assets/sprites/garage_interior_bg.webp?v=20261203d');
+    url('./assets/sprites/garage_interior_bg.webp?v=20261203f');
   background-size: cover;
   background-position: center 50%;
   background-repeat: no-repeat;
@@ -592,60 +602,62 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 
 /* Right Compact Column (~32% Width matching Reference Frame) */
 .gp-upgrade-col {
-  display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 10px);
+  display: flex; flex-direction: column; justify-content: center;
   height: 100%; min-height: 0;
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) 0;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) 0;
 }
 .gp-panel-box {
+  width: 100%;
+  max-height: min(600px, 100%);
   flex: 1; min-height: 0; overflow-y: auto;
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 2px 4px;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 4px 6px;
   border-radius: 14px;
   background: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: 22px 20px;
-  border-image-source: url('./assets/sprites/garage_panel_bg.webp?v=20261203e');
+  border-width: 24px 22px;
+  border-image-source: url('./assets/sprites/garage_panel_bg.webp?v=20261203f');
   border-image-slice: 78 76 78 76 fill;
-  border-image-width: 22px 20px;
+  border-image-width: 24px 22px;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 rgba(10, 12, 14, 0.88));
 }
 .gp-panel-header {
   display: flex; flex-direction: column; gap: 4px;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid rgba(247, 181, 56, 0.28);
+  padding: 0 2px 7px;
+  border-bottom: 1.5px solid rgba(247, 181, 56, 0.34);
 }
 .gp-panel-title-row {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
 }
-.gp-panel-header h3 { font-size: clamp(13px, 1.45vw, 15px); font-weight: 900; color: #FFF8EB; margin: 0; text-shadow: 0 2px 0 #141110; }
+.gp-panel-header h3 { font-size: clamp(14px, 1.55vw, 17px); font-weight: 900; color: #FFF8EB; margin: 0; text-shadow: 0 2px 0 #141110; }
 .gp-coin-mini {
-  padding: 2px 8px; border-radius: 999px;
-  background: rgba(14, 17, 20, 0.82); border: 1.5px solid #141110;
-  color: #F7B538; font-size: 11px; font-weight: 900; white-space: nowrap;
+  padding: 2px 9px; border-radius: 999px;
+  background: rgba(14, 17, 20, 0.84); border: 1.5px solid #141110;
+  color: #F7B538; font-size: 12px; font-weight: 900; white-space: nowrap;
 }
 
 .gp-upgrade-list {
   flex: 1;
-  display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px;
+  display: flex; flex-direction: column; justify-content: space-evenly; gap: 9px;
 }
 .gp-upg-card {
-  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center; gap: 8px;
-  padding: 1px 2px;
+  padding: 2px 3px;
   background: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: 10px 16px;
-  border-image-source: url('./assets/sprites/garage_card_yellow.webp?v=20261203e');
+  border-width: 11px 16px;
+  border-image-source: url('./assets/sprites/garage_card_yellow.webp?v=20261203f');
   border-image-slice: 45 78 45 78 fill;
-  border-image-width: 10px 16px;
+  border-image-width: 11px 16px;
   border-image-repeat: stretch;
   filter: drop-shadow(0 3px 0 #141110);
 }
 .gp-upg-icon {
-  width: 40px; height: 40px;
+  width: 42px; height: 42px;
   display: flex; align-items: center; justify-content: center;
   padding: 0;
   background: transparent;
@@ -659,15 +671,15 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 }
 .upg-info {
   min-width: 0;
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
 }
 .upg-info strong {
-  display: block; font-size: 13.5px; font-weight: 900; color: #141110;
+  display: block; font-size: 14px; font-weight: 900; color: #141110;
   line-height: 1.15; text-shadow: 0 1px 0 rgba(255, 248, 214, 0.45);
 }
-.upg-pips { display: flex; align-items: center; gap: 3px; }
+.upg-pips { display: flex; align-items: center; gap: 3.5px; }
 .pip {
-  width: 17px; height: 7.5px; border-radius: 2px;
+  width: 18px; height: 8px; border-radius: 2px;
   background: rgba(20, 17, 16, 0.48);
   border: 1.8px solid #141110;
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55);
@@ -679,9 +691,9 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 }
 .gp-upg-buy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  padding: 2px 3px; min-width: 48px;
+  padding: 4px 4px; min-width: 50px;
   background: transparent; border: none; box-shadow: none;
-  color: #141110; font-size: 13px; font-weight: 900; cursor: pointer;
+  color: #141110; font-size: 13.5px; font-weight: 900; cursor: pointer;
   text-shadow: 0 1px 0 rgba(255, 248, 214, 0.4);
 }
 .gp-upg-buy-btn:hover:not(:disabled) { transform: scale(1.06); }
@@ -691,35 +703,10 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   color: #4a3510; opacity: 0.72; cursor: not-allowed;
 }
 .gp-upg-buy-btn.is-max {
-  color: #064e3b; opacity: 1; font-size: 13px;
+  color: #064e3b; opacity: 1; font-size: 13.5px;
 }
 .gp-coin-svg { display: block; flex: none; }
 .gp-cost-num { direction: ltr; line-height: 1; }
-
-/* Bottom-Right Workshop Spec Table */
-.gp-spec-table-box {
-  border-radius: 11px; overflow: hidden;
-  background: rgba(11, 25, 28, 0.92);
-  border: 2px solid #141110;
-  box-shadow: 0 4px 0 #141110, inset 0 1px 0 rgba(247, 181, 56, 0.2);
-}
-.gp-spec-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-}
-.gp-spec-cell {
-  display: flex; justify-content: space-between; align-items: center; gap: 4px;
-  padding: 4px 7px;
-  border-bottom: 1px solid rgba(148, 210, 189, 0.16);
-  border-left: 1px solid rgba(148, 210, 189, 0.16);
-  font-size: 10px;
-}
-.gp-spec-cell span { color: #cbd5e1; }
-.gp-spec-cell strong { color: #F7B538; font-weight: 800; direction: ltr; }
-.gp-blueprint-footer {
-  text-align: center; padding: 3px 6px;
-  background: rgba(16, 40, 44, 0.95);
-  color: #E6DCC8; font-size: 10.5px; font-weight: 900; letter-spacing: 0.2px;
-}
 
 @media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (orientation: portrait) {
   .modal-backdrop.garage-blueprint-backdrop {
@@ -727,11 +714,11 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   }
   .gp-blueprint-layout {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(190px, 0.82fr) minmax(0, 1.38fr);
+    grid-template-rows: minmax(190px, 0.88fr) minmax(0, 1.32fr);
   }
   #garageBikeCanvas { left: 10%; bottom: 16%; width: 80%; height: 68%; }
-  .gp-upgrade-col { padding: 0 10px 10px 10px; }
-  .gp-panel-box { border-width: 18px 16px; border-image-width: 18px 16px; }
+  .gp-upgrade-col { padding: 0 10px 12px 10px; }
+  .gp-panel-box { max-height: 100%; border-width: 19px 17px; border-image-width: 19px 17px; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .modal-backdrop.garage-blueprint-backdrop {
@@ -740,34 +727,33 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   }
   .gp-square-back-btn { top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 9px; }
   .gp-blueprint-layout {
-    grid-template-columns: minmax(0, 1fr) clamp(240px, 32.5vw, 320px);
+    grid-template-columns: minmax(0, 1fr) clamp(244px, 32.5vw, 325px);
   }
   #garageBikeCanvas { left: 9%; bottom: 10%; width: 79%; height: 70%; }
   .gp-arrow-btn { width: 32px; height: 42px; }
-  .gp-upgrade-col { padding: 8px 10px 8px 0; gap: 5px; }
+  .gp-upgrade-col { padding: 8px 10px 8px 0; }
   .gp-panel-box {
-    border-width: 16px 15px; border-image-width: 16px 15px;
-    padding: 0 2px; gap: 4px;
+    max-height: 100%;
+    border-width: 17px 16px; border-image-width: 17px 16px;
+    padding: 2px 4px; gap: 6px;
   }
-  .gp-panel-header { gap: 3px; padding-bottom: 3px; }
-  .gp-panel-header h3 { font-size: 12px; }
-  .gp-coin-mini { font-size: 10px; padding: 1.5px 6px; }
-  .gp-upgrade-list { gap: 3px; }
+  .gp-panel-header { gap: 3px; padding: 0 2px 5px; }
+  .gp-panel-header h3 { font-size: 13px; }
+  .gp-coin-mini { font-size: 10.5px; padding: 2px 7px; }
+  .gp-upgrade-list { gap: 6px; }
   .gp-upg-card {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-    border-width: 8px 13px; border-image-width: 8px 13px;
-    padding: 0 2px; gap: 6px;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    border-width: 9px 14px; border-image-width: 9px 14px;
+    padding: 1px 2px; gap: 7px;
   }
-  .gp-upg-icon { width: 32px; height: 32px; padding: 0; }
-  .upg-info { gap: 2.5px; }
-  .upg-info strong { font-size: 11px; }
-  .upg-pips { gap: 2.5px; }
-  .pip { width: 13px; height: 6px; }
-  .gp-upg-buy-btn { padding: 1px 2px; min-width: 42px; font-size: 11.5px; gap: 3px; }
-  .gp-upg-buy-btn.is-max { font-size: 11.5px; }
-  .gp-coin-svg { width: 13px; height: 13px; }
-  .gp-spec-cell { padding: 2.5px 6px; font-size: 9px; }
-  .gp-blueprint-footer { padding: 2px 5px; font-size: 9.5px; }
+  .gp-upg-icon { width: 36px; height: 36px; padding: 0; }
+  .upg-info { gap: 3.5px; }
+  .upg-info strong { font-size: 12px; }
+  .upg-pips { gap: 3px; }
+  .pip { width: 15px; height: 7px; }
+  .gp-upg-buy-btn { padding: 3px 3px; min-width: 44px; font-size: 12px; gap: 3px; }
+  .gp-upg-buy-btn.is-max { font-size: 12px; }
+  .gp-coin-svg { width: 14px; height: 14px; }
 }
 
 /* 3-Frame Illustrated Micro-Comics */

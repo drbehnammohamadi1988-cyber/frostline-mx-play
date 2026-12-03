@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203e';
+} from './renderer.js?v=20261203f';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -145,8 +145,8 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203e`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203e`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203f`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203f`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -318,13 +318,6 @@ function renderGarage() {
     });
     upgEl.appendChild(row);
   }
-
-  document.getElementById('garageSpecGrid').innerHTML = `
-    <div class="gp-spec-cell"><span>سرعت سقف</span><strong>${Math.round(garagePreviewCfg.topSpeedKmh)} km/h</strong></div>
-    <div class="gp-spec-cell"><span>قدرت تک‌چرخ</span><strong>${Math.round((garagePreviewCfg.wheelieLiftForce || 1) * 100)}%</strong></div>
-    <div class="gp-spec-cell"><span>کورس کمک‌فنر</span><strong>${Math.round(garagePreviewCfg.fork.travel)} px</strong></div>
-    <div class="gp-spec-cell"><span>چسبندگی / وزن</span><strong>${garagePreviewCfg.tireFriction.toFixed(2)} · ${Math.round(garagePreviewCfg.mass * 100)}kg</strong></div>
-  `;
 
   if (garageModalEl.classList.contains('open')) {
     drawGarageStageBike();
