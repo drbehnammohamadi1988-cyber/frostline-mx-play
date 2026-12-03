@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203g';
+} from './renderer.js?v=20261203h';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -17,6 +17,10 @@ import {
   setTouchControlsMode, buyShopBooster, consumeActiveShopBoosters, claimDailyShopGift
 } from './storage.js?v=20261202p';
 import { stuntState, resetStunts, stepStuntsPhysics, stepStuntVisuals } from './stunts.js';
+
+const GHOROON_COIN_SRC = './assets/sprites/coin_ghoroon.webp?v=20261203h';
+const coinIconHtml = (cls = 'coin-inline-ico') =>
+  `<img class="${cls}" src="${GHOROON_COIN_SRC}" alt="" aria-hidden="true" />`;
 
 let currentLevelDef = LEVELS[0];
 let currentRuntime = null;
@@ -145,10 +149,12 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203g`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203g`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203h`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203h`)) {
     mmPejmanStandEl.src = targetSrc;
   }
+  const mmCoinValEl = document.getElementById('mmCoinVal');
+  if (mmCoinValEl) mmCoinValEl.textContent = String(save.coins);
 
   drawMenuBikeShowcase(mmBikeCanvasEl);
 }
@@ -202,7 +208,7 @@ function renderLevelGrid() {
       <span class="level-tag">${lvl.dayLabel}</span>
       <h4>${lvl.title}</h4>
       <p>${lvl.desc}</p>
-      <div class="level-meta"><span>${bestTimeStr}</span><span>جایزه: ${lvl.rewardCoins} 🪙</span></div>
+      <div class="level-meta"><span>${bestTimeStr}</span><span class="coin-inline-wrap">جایزه: ${lvl.rewardCoins} ${coinIconHtml()}</span></div>
       <div class="level-card-foot">
         <span style="font-size:13px;">${starsStr}</span>
         <button class="primary-btn" type="button" ${unlocked ? '' : 'disabled'}>
@@ -249,7 +255,7 @@ function stepGarageBike(delta) {
 
 function renderGarage() {
   const save = getSave();
-  document.getElementById('garageWalletInfo').textContent = `🪙 ${save.coins}`;
+  document.getElementById('garageWalletInfo').innerHTML = `${coinIconHtml('gp-coin-img')}<span>${save.coins}</span>`;
 
   const bp = getBikePreset(garageInspectBikeId);
   const unlocked = save.unlockedBikes.includes(garageInspectBikeId);
@@ -258,7 +264,7 @@ function renderGarage() {
   if (!unlocked) {
     actionBar.innerHTML = `
       <span>🔒 ${bp.name}</span>
-      <button id="btnBuyBike" class="gp-mini-buy-btn" type="button" ${save.coins < bp.price ? 'disabled' : ''}>خرید (${bp.price} 🪙)</button>
+      <button id="btnBuyBike" class="gp-mini-buy-btn" type="button" ${save.coins < bp.price ? 'disabled' : ''}>خرید (${bp.price} ${coinIconHtml()})</button>
     `;
     actionBar.querySelector('#btnBuyBike').addEventListener('click', () => {
       if (buyBike(garageInspectBikeId, bp.price)) {
@@ -285,32 +291,33 @@ function renderGarage() {
   const upgEl = document.getElementById('upgradeList');
   upgEl.innerHTML = '';
 
-  const coinBadgeSvg = `<svg class="gp-coin-svg" viewBox="0 0 22 22" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="9.4" fill="#FFCE33" stroke="#141110" stroke-width="2.2"/><circle cx="11" cy="11" r="5.6" fill="#FFE875" stroke="#78350F" stroke-width="1.3"/><rect x="9.9" y="7.8" width="2.2" height="6.4" rx="1" fill="#78350F"/></svg>`;
-
   for (const meta of UPGRADE_META) {
     const lvl = curUpgrades[meta.key] || 0;
     const isMax = lvl >= 5;
     const cost = isMax ? 0 : UPGRADE_COSTS[lvl];
+    const canUpgrade = unlocked && !isMax && save.coins >= cost;
     const partName = meta.label.split(' (')[0];
     let pipsHtml = '<div class="upg-pips" aria-label="سطح ارتقاء">';
     for (let i = 1; i <= 5; i++) pipsHtml += `<span class="pip ${i <= lvl ? 'on' : ''}"></span>`;
     pipsHtml += '</div>';
 
-    const row = document.createElement('div');
-    row.className = 'gp-upg-card';
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.disabled = !canUpgrade;
+    row.className = `gp-upg-card ${canUpgrade ? 'can-buy' : ''} ${isMax ? 'is-max' : ''}`.trim();
     row.innerHTML = `
       <div class="gp-upg-icon">
-        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203g" alt="${partName}" />
+        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203h" alt="${partName}" />
       </div>
       <div class="upg-info">
         <strong>${partName}</strong>
         ${pipsHtml}
       </div>
-      <button class="gp-upg-buy-btn ${isMax ? 'is-max' : ''}" type="button" ${(!unlocked || isMax || save.coins < cost) ? 'disabled' : ''}>
-        ${isMax ? '<span class="gp-cost-max">فول</span>' : `<span class="gp-cost-num">${cost}</span>${coinBadgeSvg}`}
-      </button>
+      <span class="gp-upg-buy-btn ${isMax ? 'is-max' : ''}">
+        ${isMax ? '<span class="gp-cost-max">فول</span>' : `<span class="gp-cost-num">${cost}</span>${coinIconHtml('gp-coin-img')}`}
+      </span>
     `;
-    row.querySelector('button').addEventListener('click', () => {
+    row.addEventListener('click', () => {
       if (upgradeBikePart(garageInspectBikeId, meta.key)) {
         applyPlayerLoadout();
         renderGarage();
@@ -402,11 +409,11 @@ function handleStageFinished() {
       <div class="res-row"><span>زمان مرحله:</span><strong>${t.toFixed(2)} ثانیه</strong></div>
       <div class="res-row"><span>هدف (${obj.label}):</span><strong>${objectiveMet ? 'انجام شد ✓' : 'ناتمام ✕'}</strong></div>
       ${ghostLine}
-      <div class="res-row"><span>سکه‌های مسیر:</span><strong>+${trackCoins} 🪙</strong></div>
-      <div class="res-row"><span>جایزه تک‌چرخ (${gameplay.wheelieTime.toFixed(1)}s):</span><strong>+${wheelieBonus} 🪙</strong></div>
-      <div class="res-row"><span>جایزه پشتک و استاپی (${gameplay.flipCount} پشتک):</span><strong>+${trickBonus} 🪙</strong></div>
-      <div class="res-row"><span>جایزه پایان مرحله:</span><strong>+${finishReward} 🪙</strong></div>
-      <div class="res-row res-total"><span>جمع کل دریافتی:</span><span>+${totalEarned} 🪙</span></div>
+      <div class="res-row"><span>سکه‌های مسیر:</span><strong class="coin-inline-wrap">+${trackCoins} ${coinIconHtml()}</strong></div>
+      <div class="res-row"><span>جایزه تک‌چرخ (${gameplay.wheelieTime.toFixed(1)}s):</span><strong class="coin-inline-wrap">+${wheelieBonus} ${coinIconHtml()}</strong></div>
+      <div class="res-row"><span>جایزه پشتک و استاپی (${gameplay.flipCount} پشتک):</span><strong class="coin-inline-wrap">+${trickBonus} ${coinIconHtml()}</strong></div>
+      <div class="res-row"><span>جایزه پایان مرحله:</span><strong class="coin-inline-wrap">+${finishReward} ${coinIconHtml()}</strong></div>
+      <div class="res-row res-total"><span>جمع کل دریافتی:</span><span class="coin-inline-wrap">+${totalEarned} ${coinIconHtml()}</span></div>
     `;
 
     const curIdx = LEVELS.findIndex((l) => l.id === currentLevelDef.id);
@@ -547,8 +554,8 @@ function renderShop() {
       <h4>🎁 هدیه روزانه ${getWeekdayLabel()}</h4>
       <p>هر روز با سر زدن به فروشگاه گاراژ، ۱۵۰ سکه رایگان دریافت کن!</p>
     </div>
-    <button id="btnClaimDaily" class="primary-btn" type="button" ${giftClaimed ? 'disabled' : ''}>
-      ${giftClaimed ? 'دریافت شد ✓' : 'دریافت +۱۵۰ 🪙'}
+    <button id="btnClaimDaily" class="primary-btn coin-inline-wrap" type="button" ${giftClaimed ? 'disabled' : ''}>
+      ${giftClaimed ? 'دریافت شد ✓' : `دریافت +۱۵۰ ${coinIconHtml()}`}
     </button>
   `;
   dailyEl.querySelector('#btnClaimDaily').addEventListener('click', () => {
@@ -566,8 +573,8 @@ function renderShop() {
         <strong>${item.title}</strong>
         <span>${item.desc}</span>
       </div>
-      <button class="primary-btn" type="button" ${(owned || save.coins < item.cost) ? 'disabled' : ''}>
-        ${owned ? 'فعال ✓' : `${item.cost} 🪙`}
+      <button class="primary-btn coin-inline-wrap" type="button" ${(owned || save.coins < item.cost) ? 'disabled' : ''}>
+        ${owned ? 'فعال ✓' : `${item.cost} ${coinIconHtml()}`}
       </button>
     `;
     row.querySelector('button').addEventListener('click', () => {

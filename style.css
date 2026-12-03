@@ -1,9 +1,18 @@
 @font-face {
-  font-family: 'Vazirmatn';
-  src: url('./assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-family: 'Lalezar';
+  src: url('./assets/fonts/Lalezar-Arabic.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Lalezar';
+  src: url('./assets/fonts/Lalezar-Latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,7 +20,7 @@ html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: #0c111a; touch-action: none;
   user-select: none; -webkit-user-select: none;
-  font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  font-family: 'Lalezar', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
   font-weight: 700;
   color: #e2e8f0;
 }
@@ -36,7 +45,12 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 }
 #speedVal { font-variant-numeric: tabular-nums; font-size: 15px; color: #38bdf8; }
 .unit { font-size: 9.5px; font-weight: 600; color: #94a3b8; }
-.coin-pill { color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+.coin-pill { color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); gap: 5px; }
+.coin-inline-wrap { display: inline-flex; align-items: center; gap: 4px; }
+.coin-inline-ico {
+  width: 15px; height: 15px; object-fit: contain; display: inline-block; flex: none; vertical-align: middle;
+}
+.coin-inline-ico.hud-coin { width: 16px; height: 16px; }
 .time-pill { color: #cbd5e1; font-variant-numeric: tabular-nums; }
 #objBadge { color: #a7f3d0; border-color: rgba(56, 211, 159, 0.35); }
 
@@ -201,6 +215,30 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 }
 .main-menu-backdrop.open { display: flex; }
 
+.bp-coin-bar {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 6;
+  width: clamp(138px, 18.5vw, 200px);
+  aspect-ratio: 662 / 199;
+  pointer-events: none;
+  user-select: none;
+}
+.bp-coin-bar-bg {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.bp-coin-val {
+  position: absolute;
+  left: 33%; right: 11%; top: 16%; bottom: 14%;
+  display: flex; align-items: center; justify-content: center;
+  color: #FFF8EB;
+  font-size: clamp(16px, 2.25vw, 25px);
+  font-weight: 700;
+  line-height: 1;
+  direction: ltr;
+}
+
 @media (min-aspect-ratio: 19 / 10) and (orientation: landscape) {
   .main-menu-backdrop {
     background-position: center 55%;
@@ -286,30 +324,30 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   background: transparent;
   border-style: solid;
   border-color: transparent;
-  border-width: clamp(11px, 1.8vh, 15px) clamp(14px, 2.0vw, 18px);
-  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203c');
-  border-image-slice: 104 118 104 118 fill;
+  border-width: clamp(11px, 1.85vh, 14px) clamp(15px, 2.1vw, 18px);
+  border-image-source: url('./assets/sprites/btn_plate_teal.webp?v=20261203h');
+  border-image-slice: 108 118 108 118 fill;
   border-image-repeat: stretch;
-  filter: drop-shadow(0 5px 0 #141110);
+  filter: drop-shadow(0 4px 0 #141110);
   padding: 2px 6px;
   min-height: clamp(44px, 7.2vh, 56px);
   color: #FFF8EB;
-  text-shadow: 0 2px 0 #141110, 0 0 8px rgba(10, 14, 18, 0.45);
-  font-size: clamp(12.5px, 1.65vw, 16.5px);
-  font-weight: 900; line-height: 1.15;
+  text-shadow: 0 2px 0 #141110;
+  font-size: clamp(14px, 1.8vw, 18.5px);
+  font-weight: 700; line-height: 1.15;
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s ease, filter 0.10s ease;
 }
 .bp-btn.bp-gas {
-  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203c');
-  border-image-slice: 106 118 106 118 fill;
+  border-image-source: url('./assets/sprites/btn_plate_gold.webp?v=20261203h');
+  border-image-slice: 108 118 108 118 fill;
   min-height: clamp(50px, 8.4vh, 64px);
   color: #141110;
-  text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.55);
-  font-size: clamp(14.5px, 1.9vw, 19px);
+  text-shadow: none;
+  font-size: clamp(16px, 2.05vw, 21px);
 }
 .bp-btn.bp-util, .bp-btn.bp-shop {
-  font-size: clamp(12px, 1.5vw, 15px);
+  font-size: clamp(13px, 1.6vw, 16.5px);
 }
 @media (hover: hover) {
   .bp-btn:hover {
@@ -361,6 +399,11 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     background-position: center 55%;
     padding: 6px 24px 6px 14px;
   }
+  .bp-coin-bar {
+    top: 6px; left: 8px;
+    width: clamp(112px, 14.2vw, 136px);
+  }
+  .bp-coin-val { font-size: clamp(13px, 1.8vw, 16px); }
   .bp-menu-layout {
     grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
     gap: 8px;
@@ -371,10 +414,10 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     max-height: 100%;
     height: 100%;
     justify-content: flex-end;
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
   .bp-rig-stage {
-    width: min(445px, 50vw, calc((100vh - 20px) * 1.44));
+    width: min(425px, 48vw, calc((100vh - 32px) * 1.44));
   }
   .bp-controls-col { max-width: min(275px, 34.5vw); justify-self: start; align-self: center; margin-left: 0; }
   .bp-game-logo { max-height: 33vh; margin-bottom: 3px; }
@@ -632,9 +675,10 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 }
 .gp-panel-header h3 { font-size: clamp(13px, 1.4vw, 15.5px); font-weight: 700; color: #FFF8EB; margin: 0; text-shadow: none; }
 .gp-coin-mini {
+  display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 9px; border-radius: 999px;
   background: rgba(14, 17, 20, 0.84); border: 1.5px solid #141110;
-  color: #F7B538; font-size: 11.5px; font-weight: 700; white-space: nowrap; text-shadow: none;
+  color: #F7B538; font-size: 12.5px; font-weight: 700; white-space: nowrap; text-shadow: none; direction: ltr;
 }
 
 .gp-upgrade-list {
@@ -642,6 +686,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
 }
 .gp-upg-card {
+  width: 100%; font: inherit; text-align: inherit;
   display: grid; grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: center; gap: 7px;
   padding: 1px 2px;
@@ -649,11 +694,22 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   border-style: solid;
   border-color: transparent;
   border-width: 8px 14px;
-  border-image-source: url('./assets/sprites/garage_card_yellow.webp?v=20261203g');
+  border-image-source: url('./assets/sprites/garage_card_yellow.webp?v=20261203h');
   border-image-slice: 45 78 45 78 fill;
   border-image-width: 8px 14px;
   border-image-repeat: stretch;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.1s ease;
 }
+@media (hover: hover) {
+  .gp-upg-card:hover:not(:disabled) { filter: brightness(1.06); }
+}
+.gp-upg-card:active:not(:disabled) { transform: translateY(1.5px) scale(0.985); filter: brightness(0.95); }
+.gp-upg-card:disabled { opacity: 1; cursor: default; }
+.gp-upg-card:not(.is-max):disabled .gp-upg-buy-btn {
+  color: #4a3510; opacity: 0.78;
+}
+.gp-upg-card:not(.is-max):disabled { cursor: not-allowed; }
 .gp-upg-icon {
   width: 38px; height: 38px;
   display: flex; align-items: center; justify-content: center;
@@ -671,7 +727,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   display: flex; flex-direction: column; justify-content: center; gap: 4px;
 }
 .upg-info strong {
-  display: block; font-size: 13px; font-weight: 700; color: #141110;
+  display: block; font-size: 14px; font-weight: 700; color: #141110;
   line-height: 1.15; text-shadow: none;
 }
 .upg-pips { display: flex; align-items: center; gap: 3px; }
@@ -690,19 +746,13 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   padding: 3px 3px; min-width: 44px;
   background: transparent; border: none; box-shadow: none;
-  color: #141110; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  color: #141110; font-size: 13.5px; font-weight: 700;
   text-shadow: none;
 }
-.gp-upg-buy-btn:hover:not(:disabled) { transform: scale(1.06); }
-.gp-upg-buy-btn:active:not(:disabled) { transform: scale(0.95) translateY(1px); }
-.gp-upg-buy-btn:disabled {
-  background: transparent; border: none; box-shadow: none;
-  color: #4a3510; opacity: 0.78; cursor: not-allowed;
-}
 .gp-upg-buy-btn.is-max {
-  color: #141110; opacity: 1; font-size: 12.5px;
+  color: #141110; opacity: 1; font-size: 13.5px;
 }
-.gp-coin-svg { display: block; flex: none; }
+.gp-coin-img { width: 16px; height: 16px; object-fit: contain; display: block; flex: none; }
 .gp-cost-num { direction: ltr; line-height: 1; }
 
 @media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (orientation: portrait) {
@@ -748,9 +798,9 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   .upg-info strong { font-size: 11px; }
   .upg-pips { gap: 2.5px; }
   .pip { width: 13px; height: 5.5px; }
-  .gp-upg-buy-btn { padding: 2px 2px; min-width: 40px; font-size: 11px; gap: 3px; }
-  .gp-upg-buy-btn.is-max { font-size: 11px; }
-  .gp-coin-svg { width: 13px; height: 13px; }
+  .gp-upg-buy-btn { padding: 2px 2px; min-width: 40px; font-size: 12px; gap: 3px; }
+  .gp-upg-buy-btn.is-max { font-size: 12px; }
+  .gp-coin-img { width: 14px; height: 14px; }
 }
 
 /* 3-Frame Illustrated Micro-Comics */
