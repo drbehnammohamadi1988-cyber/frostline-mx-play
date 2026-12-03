@@ -9,7 +9,7 @@ import { LEVELS, BONUS_SHOWCASE_LEVEL, buildLevelRuntime } from './levels.js';
 import {
   initRenderer, setRendererLevel, renderFrame, snapCameraImmediate,
   setMenuPreviewMode, drawMenuBikeShowcase
-} from './renderer.js?v=20261203d';
+} from './renderer.js?v=20261203e';
 import {
   UPGRADE_COSTS, PEJMAN_PHASE_COSTS, getSave, getWeekdayLabel,
   addCoins, selectBike, buyBike, upgradeBikePart, upgradePejmanFitness,
@@ -145,8 +145,8 @@ let garagePreviewCfg = null;
 function syncMainMenuShowcase() {
   const save = getSave();
 
-  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203d`;
-  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203d`)) {
+  const targetSrc = `./assets/sprites/pejman_menu_${save.pejmanPhase}.webp?v=20261203e`;
+  if (!mmPejmanStandEl.getAttribute('src')?.endsWith(`pejman_menu_${save.pejmanPhase}.webp?v=20261203e`)) {
     mmPejmanStandEl.src = targetSrc;
   }
 
@@ -285,7 +285,7 @@ function renderGarage() {
   const upgEl = document.getElementById('upgradeList');
   upgEl.innerHTML = '';
 
-  const coinBadgeSvg = `<svg class="gp-coin-svg" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="8.8" fill="#F7B538" stroke="#141110" stroke-width="2"/><circle cx="10" cy="10" r="5.3" fill="#FFE44D" stroke="#B45309" stroke-width="1.2"/></svg>`;
+  const coinBadgeSvg = `<svg class="gp-coin-svg" viewBox="0 0 22 22" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="9.4" fill="#FFCE33" stroke="#141110" stroke-width="2.2"/><circle cx="11" cy="11" r="5.6" fill="#FFE875" stroke="#78350F" stroke-width="1.3"/><rect x="9.9" y="7.8" width="2.2" height="6.4" rx="1" fill="#78350F"/></svg>`;
 
   for (const meta of UPGRADE_META) {
     const lvl = curUpgrades[meta.key] || 0;
@@ -300,7 +300,7 @@ function renderGarage() {
     row.className = 'gp-upg-card';
     row.innerHTML = `
       <div class="gp-upg-icon">
-        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203d" alt="${partName}" />
+        <img class="gp-upg-img" src="./assets/sprites/upg_icon_${meta.key}.webp?v=20261203e" alt="${partName}" />
       </div>
       <div class="upg-info">
         <strong>${partName}</strong>

@@ -18,7 +18,7 @@ const SPRITE_KEYS = [
   'pejman3_pelvis', 'pejman3_thigh', 'pejman3_shin', 'pejman3_boot',
   'pejman4_head', 'pejman4_torso', 'pejman4_upperArm', 'pejman4_forearm',
   'pejman4_pelvis', 'pejman4_thigh', 'pejman4_shin', 'pejman4_boot',
-  'menu_garage_bg', 'garage_interior_bg', 'garage_panel_bg', 'menu_logo_esi',
+  'menu_garage_bg', 'garage_interior_bg', 'garage_panel_bg', 'garage_card_yellow', 'menu_logo_esi',
   'pejman_menu_1', 'pejman_menu_2', 'pejman_menu_3', 'pejman_menu_4',
   'btn_plate_gold', 'btn_plate_teal',
   'upg_icon_engine', 'upg_icon_suspension', 'upg_icon_tires', 'upg_icon_chassis'
@@ -31,7 +31,7 @@ export const MENU_PEJMAN_KEYS = {
   4: 'pejman_menu_4'
 };
 
-const SPRITE_VERSION = '20261203d';
+const SPRITE_VERSION = '20261203e';
 export const SPRITES = Object.create(null);
 let preloadStarted = false;
 

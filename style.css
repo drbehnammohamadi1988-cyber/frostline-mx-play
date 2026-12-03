@@ -600,13 +600,13 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   flex: 1; min-height: 0; overflow-y: auto;
   display: flex; flex-direction: column; gap: 6px;
   padding: 2px 4px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: transparent;
   border-style: solid;
   border-color: transparent;
   border-width: 22px 20px;
-  border-image-source: url('./assets/sprites/garage_panel_bg.webp?v=20261203d');
-  border-image-slice: 80 74 80 74 fill;
+  border-image-source: url('./assets/sprites/garage_panel_bg.webp?v=20261203e');
+  border-image-slice: 78 76 78 76 fill;
   border-image-width: 22px 20px;
   border-image-repeat: stretch;
   filter: drop-shadow(0 5px 0 rgba(10, 12, 14, 0.88));
@@ -628,63 +628,70 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 
 .gp-upgrade-list {
   flex: 1;
-  display: flex; flex-direction: column; justify-content: space-evenly; gap: 7px;
+  display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px;
 }
 .gp-upg-card {
-  display: grid; grid-template-columns: 46px minmax(0, 1fr) auto;
-  align-items: center; gap: 9px;
-  padding: 7px 9px; border-radius: 10px;
-  background: rgba(12, 26, 30, 0.78);
-  border: 1.5px solid #141110;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 0 rgba(10, 12, 14, 0.72);
+  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center; gap: 8px;
+  padding: 1px 2px;
+  background: transparent;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 10px 16px;
+  border-image-source: url('./assets/sprites/garage_card_yellow.webp?v=20261203e');
+  border-image-slice: 45 78 45 78 fill;
+  border-image-width: 10px 16px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 3px 0 #141110);
 }
 .gp-upg-icon {
-  width: 46px; height: 46px;
+  width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;
-  padding: 4px;
-  border-radius: 9px;
-  background: rgba(15, 24, 28, 0.92);
-  border: 1.5px solid #141110;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 .gp-upg-img {
   width: 100%; height: 100%;
   object-fit: contain; display: block;
+  filter: drop-shadow(0 1.5px 1px rgba(20, 17, 16, 0.45));
 }
 .upg-info {
   min-width: 0;
-  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
 }
 .upg-info strong {
-  display: block; font-size: 13.5px; font-weight: 900; color: #FFF8EB;
-  line-height: 1.15; text-shadow: 0 1.5px 0 #141110;
+  display: block; font-size: 13.5px; font-weight: 900; color: #141110;
+  line-height: 1.15; text-shadow: 0 1px 0 rgba(255, 248, 214, 0.45);
 }
-.upg-pips { display: flex; align-items: center; gap: 3.5px; }
+.upg-pips { display: flex; align-items: center; gap: 3px; }
 .pip {
-  width: 18px; height: 8px; border-radius: 2px;
-  background: rgba(4, 6, 7, 0.78);
-  border: 1.5px solid #050607;
-  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(245, 235, 214, 0.24);
+  width: 17px; height: 7.5px; border-radius: 2px;
+  background: rgba(20, 17, 16, 0.48);
+  border: 1.8px solid #141110;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55);
 }
 .pip.on {
-  background: linear-gradient(180deg, #FFE44D 0%, #F7B538 100%);
-  border: 1.5px solid #141110;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 1px 0 rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, #FFF799 0%, #FFE033 100%);
+  border: 1.8px solid #141110;
+  box-shadow: 0 1px 0 rgba(20, 17, 16, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 .gp-upg-buy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  padding: 5px 8px; min-width: 60px; border-radius: 8px;
-  border: 2px solid #141110; box-shadow: 0 2.5px 0 #141110;
-  background: linear-gradient(180deg, #FFD24C 0%, #E89D24 100%);
-  color: #141110; font-size: 11.5px; font-weight: 900; cursor: pointer;
+  padding: 2px 3px; min-width: 48px;
+  background: transparent; border: none; box-shadow: none;
+  color: #141110; font-size: 13px; font-weight: 900; cursor: pointer;
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.4);
 }
-.gp-upg-buy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #141110; }
+.gp-upg-buy-btn:hover:not(:disabled) { transform: scale(1.06); }
+.gp-upg-buy-btn:active:not(:disabled) { transform: scale(0.95) translateY(1px); }
 .gp-upg-buy-btn:disabled {
-  background: rgba(16, 22, 26, 0.92); color: #F7B538;
-  border-color: #141110; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.65); opacity: 0.85; cursor: not-allowed;
+  background: transparent; border: none; box-shadow: none;
+  color: #4a3510; opacity: 0.72; cursor: not-allowed;
 }
 .gp-upg-buy-btn.is-max {
-  background: rgba(15, 48, 42, 0.94); color: #6ee7b7; opacity: 1;
+  color: #064e3b; opacity: 1; font-size: 13px;
 }
 .gp-coin-svg { display: block; flex: none; }
 .gp-cost-num { direction: ltr; line-height: 1; }
@@ -745,18 +752,20 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   .gp-panel-header { gap: 3px; padding-bottom: 3px; }
   .gp-panel-header h3 { font-size: 12px; }
   .gp-coin-mini { font-size: 10px; padding: 1.5px 6px; }
-  .gp-upgrade-list { gap: 4px; }
+  .gp-upgrade-list { gap: 3px; }
   .gp-upg-card {
-    grid-template-columns: 33px minmax(0, 1fr) auto;
-    padding: 3.5px 6px; gap: 6px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    border-width: 8px 13px; border-image-width: 8px 13px;
+    padding: 0 2px; gap: 6px;
   }
-  .gp-upg-icon { width: 33px; height: 33px; padding: 2px; }
-  .upg-info { gap: 3px; }
+  .gp-upg-icon { width: 32px; height: 32px; padding: 0; }
+  .upg-info { gap: 2.5px; }
   .upg-info strong { font-size: 11px; }
   .upg-pips { gap: 2.5px; }
   .pip { width: 13px; height: 6px; }
-  .gp-upg-buy-btn { padding: 4px 6px; min-width: 52px; font-size: 10px; gap: 3px; }
-  .gp-coin-svg { width: 12px; height: 12px; }
+  .gp-upg-buy-btn { padding: 1px 2px; min-width: 42px; font-size: 11.5px; gap: 3px; }
+  .gp-upg-buy-btn.is-max { font-size: 11.5px; }
+  .gp-coin-svg { width: 13px; height: 13px; }
   .gp-spec-cell { padding: 2.5px 6px; font-size: 9px; }
   .gp-blueprint-footer { padding: 2px 5px; font-size: 9.5px; }
 }
